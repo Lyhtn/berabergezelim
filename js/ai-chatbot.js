@@ -100,9 +100,7 @@ function formatGeminiReply(text) {
     const linkTokens = [];
     const makeLink = (href, label) => {
         const idx = linkTokens.length;
-        linkTokens.push(
-            `<a href='${href}' class='qa-link' style='color:#dfc391;font-weight:600;text-decoration:underline;'>${label} →</a>`
-        );
+        linkTokens.push(`<a href='${href}' class='qa-link'>${label} →</a>`);
         return `@@LINK_${idx}@@`;
     };
 
@@ -179,24 +177,156 @@ async function queryGeminiProxy(rawQuestion) {
     }
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    const chatTrigger = document.getElementById("chatbot-trigger");
+const QUICK_PROMPTS = [
+    { label: "1 Günlük Romantik Rota", text: "Denizli'de 1 günlük romantik gezi rotası öner, ulaşım hatlarını da ekle." },
+    { label: "Pamukkale Ulaşım", text: "Pamukkale ve Karahayıt'a merkezden hangi otobüs veya minibüsle giderim?" },
+    { label: "Termal Rotalar", text: "Denizli'de termal ve şifalı su rotalarını karşılaştırır mısın?" },
+    { label: "Ne Yenir?", text: "Denizli'de mutlaka denenmesi gereken yöresel yemekler ve nerede yenir?" }
+];
+
+const WELCOME_MESSAGE_HTML =
+    "Merhaba! Ben <strong>Beraber Gezelim</strong>'in Denizli yapay zeka rehberiyim. Sana özel günlük rota planlayabilir, güncel belediye otobüs hatlarını ve yöresel durakları önerebilirim. Ne keşfetmek istersin?";
+
+const SPARKLE_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/><path d="M19 3v3"/><path d="M20.5 4.5h-3"/><path d="M5 17v2.5"/><path d="M6.25 18.25H3.75"/></svg>`;
+const CLOSE_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>`;
+const RESET_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`;
+const SEND_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>`;
+
+function upgradeChatbotUI() {
+    const legacyTrigger = document.getElementById("chatbot-trigger");
     const chatPopup = document.getElementById("chatbot-popup");
-    const closeChat = document.getElementById("close-chatbot");
+    const chatbox = document.getElementById("chatbox");
     const userInput = document.getElementById("userInput");
+    if (!chatPopup || !chatbox) return;
 
-    if (chatTrigger && chatPopup && closeChat) {
-        chatTrigger.addEventListener("click", function () {
-            const isOpen = chatPopup.style.display === "flex";
-            chatPopup.style.display = isOpen ? "none" : "flex";
-            if (!isOpen && userInput) userInput.focus();
+    // 1) Eski <img> tetikleyiciyi modern mimari kapsül butona dönüştür
+    let modernTrigger = document.getElementById("grAiTrigger");
+    if (!modernTrigger) {
+        modernTrigger = document.createElement("button");
+        modernTrigger.type = "button";
+        modernTrigger.id = "grAiTrigger";
+        modernTrigger.className = "gr-ai-trigger";
+        modernTrigger.setAttribute("aria-label", "Denizli Gezi Asistanı'nı aç");
+        modernTrigger.setAttribute("aria-expanded", "false");
+        modernTrigger.setAttribute("aria-controls", "chatbot-popup");
+        modernTrigger.setAttribute("data-cursor", "ASİSTAN");
+        modernTrigger.innerHTML = `
+            <span class="gr-ai-trigger-dot" aria-hidden="true"></span>
+            <span class="gr-ai-trigger-icon" id="grAiTriggerIcon">${SPARKLE_ICON_SVG}</span>
+            <span>Gezi Asistanı</span>
+            <span class="gr-ai-trigger-badge">AI</span>
+        `;
+        if (legacyTrigger) {
+            legacyTrigger.classList.add("gr-ai-legacy-hidden");
+            legacyTrigger.setAttribute("aria-hidden", "true");
+            legacyTrigger.insertAdjacentElement("afterend", modernTrigger);
+        } else {
+            document.body.appendChild(modernTrigger);
+        }
+    }
+
+    // 2) Başlığı editoryal concierge header'a yükselt
+    const header = chatPopup.querySelector(".chatbot-header");
+    if (header && !header.dataset.upgraded) {
+        header.dataset.upgraded = "1";
+        header.innerHTML = `
+            <div class="gr-ai-header-brand">
+                <span class="gr-ai-eyebrow"><span class="gr-ai-eyebrow-dot" aria-hidden="true"></span>DENİZLİ CONCIERGE · GEMINI AI</span>
+                <h3>Gezi Asistanı</h3>
+            </div>
+            <div class="gr-ai-header-actions">
+                <button type="button" class="gr-ai-icon-btn" id="reset-chatbot" title="Sohbeti sıfırla" aria-label="Sohbeti sıfırla">${RESET_ICON_SVG}</button>
+                <button type="button" id="close-chatbot" title="Kapat" aria-label="Asistanı kapat">${CLOSE_ICON_SVG}</button>
+            </div>
+        `;
+    }
+
+    // 3) Hızlı soru önerileri şeridi ekle
+    if (!chatPopup.querySelector(".gr-ai-suggestions")) {
+        const bar = document.createElement("div");
+        bar.className = "gr-ai-suggestions";
+        bar.setAttribute("aria-label", "Hızlı rota soruları");
+        QUICK_PROMPTS.forEach((item) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "gr-ai-chip";
+            chip.textContent = item.label;
+            chip.addEventListener("click", () => {
+                if (isSending || !userInput) return;
+                userInput.value = item.text;
+                sendMessage();
+            });
+            bar.appendChild(chip);
         });
+        if (header) header.insertAdjacentElement("afterend", bar);
+    }
 
-        closeChat.addEventListener("click", function () {
-            chatPopup.style.display = "none";
+    // 4) İlk karşılama mesajını güncelle
+    const firstBot = chatbox.querySelector(".bot-message");
+    if (firstBot && chatbox.children.length === 1) {
+        firstBot.innerHTML = WELCOME_MESSAGE_HTML;
+    }
+
+    // 5) Input & gönder butonunu keskin mimariye uyarla
+    if (userInput) {
+        userInput.placeholder = "Örn: 1 günlük Pamukkale & Teleferik rotası...";
+    }
+    const sendBtn = chatPopup.querySelector(".send-button");
+    if (sendBtn) {
+        sendBtn.innerHTML = SEND_ICON_SVG;
+    }
+
+    if (!chatPopup.querySelector(".gr-ai-footnote")) {
+        const foot = document.createElement("div");
+        foot.className = "gr-ai-footnote";
+        foot.textContent = "BERABER GEZELİM · DENİZLİ AI REHBERİ";
+        chatPopup.appendChild(foot);
+    }
+
+    // Inline display:none stilini kaldırıp sınıf bazlı animasyonlu aç/kapa yönet
+    chatPopup.style.display = "";
+
+    const setChatOpen = (open) => {
+        chatPopup.classList.toggle("is-open", open);
+        modernTrigger.classList.toggle("is-open", open);
+        modernTrigger.setAttribute("aria-expanded", String(open));
+        const iconSlot = document.getElementById("grAiTriggerIcon");
+        if (iconSlot) iconSlot.innerHTML = open ? CLOSE_ICON_SVG : SPARKLE_ICON_SVG;
+        if (open && userInput) {
+            setTimeout(() => userInput.focus(), 80);
+        }
+    };
+
+    modernTrigger.addEventListener("click", () => {
+        setChatOpen(!chatPopup.classList.contains("is-open"));
+    });
+
+    const closeBtn = document.getElementById("close-chatbot");
+    if (closeBtn) {
+        closeBtn.addEventListener("click", () => setChatOpen(false));
+    }
+
+    const resetBtn = document.getElementById("reset-chatbot");
+    if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+            if (isSending) return;
+            previousInteractionId = null;
+            chatbox.innerHTML = `<div class="message bot-message">${WELCOME_MESSAGE_HTML}</div>`;
+            if (userInput) userInput.focus();
         });
     }
 
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && chatPopup.classList.contains("is-open")) {
+            setChatOpen(false);
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    upgradeChatbotUI();
+
+    const userInput = document.getElementById("userInput");
     if (userInput) {
         userInput.addEventListener("keydown", function (e) {
             if (e.key === "Enter") {
@@ -211,12 +341,14 @@ async function sendMessage() {
     if (isSending) return;
     const userInput = document.getElementById("userInput");
     const chatbox = document.getElementById("chatbox");
+    const sendBtn = document.querySelector("#chatbot-popup .send-button");
     if (!userInput || !chatbox) return;
 
     const raw = (userInput.value || "").trim();
     if (!raw) return;
 
     isSending = true;
+    if (sendBtn) sendBtn.disabled = true;
     chatbox.innerHTML += `<div class="message user-message">${escapeHtml(raw)}</div>`;
     userInput.value = "";
     chatbox.innerHTML += `<div class="typing-indicator" id="typingIndicator"><span></span><span></span><span></span></div>`;
@@ -232,5 +364,6 @@ async function sendMessage() {
         chatbox.scrollTop = chatbox.scrollHeight;
     } finally {
         isSending = false;
+        if (sendBtn) sendBtn.disabled = false;
     }
 }
