@@ -1541,12 +1541,39 @@ header.site-header nav.main-nav a,
   color: var(--text-muted-dark);
 }
 
-/* ---------- 10. Slate (#2f3d48) Dönüşüm / Ulaşım / İletişim Bandı ---------- */
+/* ---------- 10. Kırık Beyaz Traverten (#eee8dd) Otobüs / Ulaşım / İletişim Bandı ---------- */
 .slate-booking-section {
-  background: var(--bg-slate) !important;
-  color: var(--text-light) !important;
+  background: #eee8dd !important;
+  color: var(--text-dark) !important;
   padding: clamp(6rem, 10vw, 9.5rem) 0;
-  border-top: 1px solid var(--hairline-dark);
+  border-top: 1px solid var(--hairline-light);
+  border-bottom: 1px solid var(--hairline-light);
+}
+
+.slate-booking-section .micro-eyebrow {
+  color: var(--accent-bronze-light);
+}
+
+.slate-booking-section .editorial-display {
+  color: var(--text-dark);
+}
+
+.slate-booking-section .editorial-display .display-serif {
+  color: var(--accent-bronze-light);
+}
+
+.slate-booking-section .portal-desc {
+  color: rgba(22, 20, 18, 0.76);
+}
+
+.slate-booking-section > .gr-container .portal-actions .cta-outline {
+  color: var(--text-dark);
+  border-color: rgba(22, 20, 18, 0.3);
+}
+
+.slate-booking-section > .gr-container .portal-actions .cta-outline:hover {
+  border-color: var(--accent-bronze-light);
+  color: var(--accent-bronze-light);
 }
 
 .buy {
@@ -1561,22 +1588,22 @@ header.site-header nav.main-nav a,
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   margin-top: 2.2rem;
-  background: var(--hairline-dark);
-  border: 1px solid var(--hairline-dark);
+  background: rgba(22, 20, 18, 0.12);
+  border: 1px solid rgba(22, 20, 18, 0.14);
 }
 
 .transport-spec-item {
-  background: rgba(17, 17, 18, 0.46);
+  background: #faf7f2;
   padding: 1.5rem;
   transition: background-color 0.3s ease;
 }
 
 .transport-spec-item:hover {
-  background: rgba(17, 17, 18, 0.72);
+  background: #ffffff;
 }
 
 .transport-spec-item i {
-  color: var(--accent-champagne);
+  color: var(--accent-bronze-light);
   font-size: 1.15rem;
   margin-bottom: 0.85rem;
   display: inline-block;
@@ -1588,25 +1615,47 @@ header.site-header nav.main-nav a,
   font-weight: 700;
   font-size: 0.96rem;
   text-transform: uppercase;
-  color: var(--text-light);
+  color: var(--text-dark);
 }
 
 .transport-spec-item p {
   margin: 0;
   font-size: 0.86rem;
   line-height: 1.6;
-  color: rgba(244, 241, 234, 0.76);
+  color: rgba(22, 20, 18, 0.74);
+}
+
+.slate-booking-section .transport-spec-item .bus-badge {
+  background: rgba(150, 73, 36, 0.09);
+  border-color: rgba(150, 73, 36, 0.34);
+  color: #8c411e;
+}
+
+.slate-booking-section .transport-spec-item .bus-badge.is-peron {
+  background: rgba(22, 106, 120, 0.09);
+  border-color: rgba(22, 106, 120, 0.34);
+  color: #166a78;
 }
 
 .price-card {
   position: relative;
   z-index: 1;
-  background: rgba(16, 15, 14, 0.9);
-  border: 1px solid rgba(220, 142, 98, 0.28);
+  background: #161412;
+  color: var(--text-light);
+  border: 1px solid rgba(22, 20, 18, 0.16);
+  box-shadow: 0 24px 60px rgba(22, 20, 18, 0.13);
   border-radius: 0;
   padding: 1.85rem;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+}
+
+.price-card .cta-outline {
+  color: var(--text-light);
+  border-color: rgba(246, 242, 234, 0.28);
+}
+
+.price-card .cta-outline:hover {
+  border-color: var(--accent-champagne);
+  color: var(--accent-champagne-hover);
 }
 
 .price-card-map {
@@ -2644,15 +2693,15 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
   }
 }
 
-/* İletişim Formu (Keskin Mimari Inputlar) */
+/* İletişim Formu (Kırık Beyaz Zemin Üzerinde Mimari Inputlar) */
 .gr-contact-form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   margin-top: 2rem;
   padding: 1.75rem;
-  background: rgba(14, 16, 19, 0.72);
-  border: 1px solid var(--hairline-dark);
+  background: #faf7f2;
+  border: 1px solid rgba(22, 20, 18, 0.14);
 }
 
 .gr-form-row {
@@ -2669,10 +2718,11 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
 
 .gr-field label {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-champagne);
+  color: var(--accent-bronze-light);
 }
 
 .gr-field input,
@@ -2680,10 +2730,10 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
 .gr-field textarea {
   width: 100%;
   padding: 0.78rem 0.95rem;
-  background: var(--bg-darker);
-  border: 1px solid var(--hairline-dark);
+  background: #ffffff;
+  border: 1px solid rgba(22, 20, 18, 0.18);
   border-radius: 0;
-  color: var(--text-light);
+  color: var(--text-dark);
   font-family: var(--font-sans);
   font-size: 16px;
   outline: none;
@@ -2698,7 +2748,7 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
 .gr-field input:focus,
 .gr-field select:focus,
 .gr-field textarea:focus {
-  border-color: var(--accent-champagne);
+  border-color: var(--accent-bronze-light);
 }
 
 .gr-form-status {
@@ -2706,7 +2756,7 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
-  color: var(--accent-ok);
+  color: var(--accent-ok-light);
   min-height: 1.2em;
 }
 
