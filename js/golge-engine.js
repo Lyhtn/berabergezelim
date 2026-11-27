@@ -710,10 +710,17 @@
     document.body.appendChild(intelScript);
   }
 
-  // PWA Service Worker kaydı
-  if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+  // Eski Service Worker önbelleklerini temizle (Cloudflare CDN her zaman en güncel sayfayı sunsun)
+  if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.unregister().catch(() => {}));
+      }).catch(() => {});
+      if ("caches" in window) {
+        caches.keys().then((keys) => {
+          keys.forEach((k) => caches.delete(k).catch(() => {}));
+        }).catch(() => {});
+      }
     });
   }
 })();
