@@ -703,6 +703,31 @@
     const priceCard = document.querySelector("#ulasim .price-card");
     if (!priceCard) return;
 
+    // 3b) Gömülü harita çerçevesine telemetri koordinat şeridi & Koyu/Klasik görünüm anahtarı ekle
+    const mapWrap = priceCard.querySelector(".price-card-map");
+    if (mapWrap && !mapWrap.querySelector(".map-telemetry-bar")) {
+      const bar = document.createElement("div");
+      bar.className = "map-telemetry-bar";
+      bar.innerHTML = `
+        <span class="map-telemetry-coords">
+          <span class="map-telemetry-dot" aria-hidden="true"></span>
+          ${route.lat.toFixed(4)}° K · ${route.lng.toFixed(4)}° D
+        </span>
+        <span class="map-telemetry-actions">
+          <button type="button" class="map-mode-toggle" aria-pressed="false" title="Harita temasını değiştir">Klasik Mod</button>
+        </span>
+      `;
+      mapWrap.prepend(bar);
+      const toggleBtn = bar.querySelector(".map-mode-toggle");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          const isLight = mapWrap.classList.toggle("is-light-map");
+          toggleBtn.setAttribute("aria-pressed", String(isLight));
+          toggleBtn.textContent = isLight ? "Koyu Mod" : "Klasik Mod";
+        });
+      }
+    }
+
     const firstLi = priceCard.querySelector("ul li:first-child");
     if (firstLi && !firstLi.querySelector(".bus-badge-row")) {
       firstLi.innerHTML = `<strong>Ana Hat / Peron:</strong><div class="bus-badge-row" style="margin-top:0.45rem;">${renderBusBadges(route.lines)}</div>`;

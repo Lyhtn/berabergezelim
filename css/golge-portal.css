@@ -1598,26 +1598,118 @@ header.site-header nav.main-nav a,
 .price-card {
   position: relative;
   z-index: 1;
-  background: rgba(14, 16, 19, 0.86);
-  border: 1px solid rgba(244, 241, 234, 0.18);
+  background: rgba(16, 15, 14, 0.9);
+  border: 1px solid rgba(220, 142, 98, 0.28);
   border-radius: 0;
-  padding: 2rem;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  padding: 1.85rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .price-card-map {
-  border: 1px solid var(--hairline-dark);
+  position: relative;
+  border: 1px solid rgba(220, 142, 98, 0.34);
+  background: var(--bg-darker);
   overflow: hidden;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.45rem;
 }
 
-.price-card-map iframe {
+.price-card-map::before,
+.price-card-map::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: var(--accent-champagne);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.price-card-map::before {
+  top: 0;
+  left: 0;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.price-card-map::after {
+  right: 0;
+  bottom: 0;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.map-telemetry-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.52rem 0.78rem;
+  background: rgba(12, 11, 10, 0.96);
+  border-bottom: 1px solid rgba(246, 242, 234, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 234, 0.78);
+}
+
+.map-telemetry-coords {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-telemetry-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-mineral);
+  box-shadow: 0 0 0 3px rgba(108, 194, 207, 0.2);
+  flex-shrink: 0;
+}
+
+.map-telemetry-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.map-mode-toggle {
+  padding: 0.22rem 0.5rem;
+  background: rgba(220, 142, 98, 0.12);
+  border: 1px solid rgba(220, 142, 98, 0.36);
+  border-radius: 0;
+  color: var(--accent-champagne-hover);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.map-mode-toggle:hover {
+  background: var(--accent-champagne);
+  border-color: var(--accent-champagne);
+  color: #14110f;
+}
+
+.price-card-map iframe,
+body.gr-subpage .map-wrap iframe {
   display: block;
   width: 100%;
-  height: 225px;
+  height: 235px;
   border: 0;
-  filter: grayscale(0.35) contrast(1.05);
+  filter: invert(91%) hue-rotate(180deg) saturate(0.72) contrast(0.96) brightness(0.92);
+  transition: filter 0.35s ease;
+}
+
+.price-card-map.is-light-map iframe {
+  filter: contrast(1.03) saturate(0.95);
 }
 
 .price-card h4 {
