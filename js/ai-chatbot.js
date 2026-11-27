@@ -541,7 +541,7 @@ function upgradeChatbotUI() {
     }
 
     if (userInput) {
-        userInput.placeholder = "Örn: Konumumdan Pamukkale'ye nasıl giderim?";
+        userInput.placeholder = "Rota, mekan veya otobüs sor...";
     }
     const sendBtn = chatPopup.querySelector(".send-button");
     if (sendBtn) {
