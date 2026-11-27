@@ -59,20 +59,83 @@ function escapeHtml(s) {
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+const PAGE_LINK_MAP = {
+    "index.html": { href: "index.html", label: "Anasayfa" },
+    "nasilgiderim.html": { href: "nasilgiderim.html", label: "Nasıl Giderim?" },
+    "nasılgiderim.html": { href: "nasilgiderim.html", label: "Nasıl Giderim?" },
+    "termal-turizm.html": { href: "termal-turizm.html", label: "Termal Rotalar" },
+    "hakkinda.html": { href: "hakkinda.html", label: "Hakkında" },
+    "iletisim.html": { href: "iletisim.html", label: "İletişim" },
+    "pamukkale.html": { href: "pamukkale.html", label: "Pamukkale Rehberi" },
+    "teleferik.html": { href: "teleferik.html", label: "Teleferik & Bağbaşı" },
+    "camlik.html": { href: "camlik.html", label: "Çamlık Parkı" },
+    "seyirtepesi.html": { href: "seyirtepesi.html", label: "Seyir Tepesi" },
+    "kaleici.html": { href: "kaleici.html", label: "Kaleiçi Çarşısı" },
+    "bayramyeri.html": { href: "bayramyeri.html", label: "Bayramyeri" },
+    "atatürk.html": { href: "atatürk.html", label: "Atatürk Müzesi" },
+    "ataturk.html": { href: "atatürk.html", label: "Atatürk Müzesi" },
+    "kentmuzesi.html": { href: "kentmuzesi.html", label: "Kent Müzesi" },
+    "babadaglı.html": { href: "babadaglı.html", label: "Babadağlılar Çarşısı" },
+    "babadagli.html": { href: "babadaglı.html", label: "Babadağlılar Çarşısı" },
+    "vakiflarhamami.html": { href: "vakiflarhamami.html", label: "Vakıflar Hamamı" },
+    "denizli-horozcam-heykeli.html": { href: "denizli-horozcam-heykeli.html", label: "Cam Horoz Heykeli" },
+    "mavievosmanlikonagi.html": { href: "mavievosmanlikonagi.html", label: "Mavi Ev Konağı" },
+    "gazi-ilkokulu-denizli.html": { href: "gazi-ilkokulu-denizli.html", label: "Gazi İlkokulu" },
+    "kaklikmagrası.html": { href: "kaklikmagrası.html", label: "Kaklık Mağarası" },
+    "kaklikmagrasi.html": { href: "kaklikmagrası.html", label: "Kaklık Mağarası" },
+    "keleglan-magrasi.html": { href: "keleglan-magrasi.html", label: "Keloğlan Mağarası" },
+    "keloglan-magrasi.html": { href: "keleglan-magrasi.html", label: "Keloğlan Mağarası" },
+    "acipayamkanyonu.html": { href: "acipayamkanyonu.html", label: "Acıpayam Kanyonu" },
+    "suleymanligolu.html": { href: "suleymanligolu.html", label: "Süleymanlı Yayla Gölü" },
+    "gunayselalesi.html": { href: "gunayselalesi.html", label: "Güney Şelalesi" },
+    "sakizciler-selalesi.html": { href: "sakizciler-selalesi.html", label: "Sakızcılar Şelalesi" },
+    "topuklu-yaylasi.html": { href: "topuklu-yaylasi.html", label: "Topuklu Yaylası" },
+    "kartal-golu.html": { href: "kartal-golu.html", label: "Kartal Gölü" },
+    "salvan-cami.html": { href: "salvan-cami.html", label: "Salvan Camii" },
+    "ucari-goleti.html": { href: "ucari-goleti.html", label: "Uçarı Göleti" }
+};
+
 function formatGeminiReply(text) {
     let safe = escapeHtml(text);
-    // Satır başı Markdown madde işaretlerini (* veya -) temiz nokta (•) yap
+    const linkTokens = [];
+    const makeLink = (href, label) => {
+        const idx = linkTokens.length;
+        linkTokens.push(
+            `<a href='${href}' class='qa-link' style='color:#dfc391;font-weight:600;text-decoration:underline;'>${label} →</a>`
+        );
+        return `@@LINK_${idx}@@`;
+    };
+
+    // 1) Markdown [Etiket](dosya.html) biçimini güvenli yer tutucuya çevir
+    safe = safe.replace(
+        /\[([^\]]+)\]\((`?[a-z0-9ğüşöçıİ\-]+\.html`?)\)/gi,
+        function (_, customLabel, rawFile) {
+            const cleanFile = rawFile.replace(/`/g, "").toLowerCase();
+            const entry = PAGE_LINK_MAP[cleanFile];
+            const href = entry ? entry.href : rawFile.replace(/`/g, "");
+            return makeLink(href, customLabel);
+        }
+    );
+    // 2) Satır başı Markdown madde işaretlerini (* veya -) temiz nokta (•) yap
     safe = safe.replace(/^[ \t]*[\*\-][ \t]+/gm, "• ");
-    // **kalın** ve *italik* metinleri güvenli HTML yap
+    // 3) **kalın** ve *italik* metinleri güvenli HTML yap
     safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     safe = safe.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
-    // Yerel .html sayfa adlarını tıklanabilir link yap
+    // 4) Kalan ham .html dosya adlarını (varsa etrafındaki ` işaretleriyle) okunaklı Türkçe rota linkine çevir
     safe = safe.replace(
-        /\b([a-z0-9ğüşöçı\-]+\.html)\b/gi,
-        "<a href='$1' class='qa-link' style='color:#dfc391;font-weight:600;text-decoration:underline;'>$1</a>"
+        /`?([a-z0-9ğüşöçıİ\-]+\.html)`?/gi,
+        function (match, rawFile) {
+            const key = rawFile.toLowerCase();
+            const entry = PAGE_LINK_MAP[key];
+            if (!entry) return match;
+            return makeLink(entry.href, entry.label);
+        }
     );
-    // Satır sonlarını <br> yap
+    // 5) Kalan tekil backtick işaretlerini temizle ve satır sonlarını <br> yap
+    safe = safe.replace(/`([^`\n]+)`/g, "$1");
     safe = safe.replace(/\n/g, "<br>");
+    // 6) Link yer tutucularını geri koy (href içine tekrar eşleşme olmasın)
+    safe = safe.replace(/@@LINK_(\d+)@@/g, (_, idx) => linkTokens[Number(idx)] || "");
     return safe;
 }
 

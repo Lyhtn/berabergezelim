@@ -26,7 +26,7 @@ Sitedeki doğrulanmış Denizli toplu taşıma ve rota bilgileri:
 Kurallar:
 1. Cevaplarını kısa, pratik ve kolay okunur tut (en fazla 3–5 cümle veya kısa maddeler).
 2. Bilmediğin güncel bilet fiyatlarını veya kesin saatleri uydurma; "güncel saatler için ulasim.denizli.bel.tr'yi kontrol edebilirsiniz" de.
-3. Uygun olduğunda sitedeki ilgili sayfa adını belirt (ör. nasilgiderim.html, pamukkale.html, termal-turizm.html).
+3. Sitedeki bir sayfaya yönlendirirken dosya adını cümlenin doğal bir kelimesi gibi kullanma; parantez içinde veya cümle sonunda Markdown linki olarak yaz (ör. [Pamukkale Rehberi](pamukkale.html), [Nasıl Giderim?](nasilgiderim.html), [Termal Rotalar](termal-turizm.html)). ".html" uzantısını açıkça yazma.
 4. Sadece Türkçe (kullanıcı başka dilde yazarsa o dilde) nazik ve yardımsever yanıt ver.`;
 
 function extractTextFromInteraction(data) {
