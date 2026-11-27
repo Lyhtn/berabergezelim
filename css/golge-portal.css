@@ -1566,14 +1566,15 @@ header.site-header nav.main-nav a,
   color: rgba(22, 20, 18, 0.76);
 }
 
-.slate-booking-section .cta-outline {
-  color: var(--text-dark);
+.slate-booking-section .cta-pill.cta-outline {
+  color: var(--text-dark) !important;
   border-color: rgba(22, 20, 18, 0.34);
 }
 
-.slate-booking-section .cta-outline:hover {
+.slate-booking-section .cta-pill.cta-outline:hover {
   border-color: var(--accent-bronze-light);
-  color: var(--accent-bronze-light);
+  color: var(--accent-bronze-light) !important;
+  background: rgba(150, 73, 36, 0.08);
 }
 
 .buy {
@@ -1648,14 +1649,14 @@ header.site-header nav.main-nav a,
   padding: 1.85rem;
 }
 
-.slate-booking-section .price-card .cta-outline {
-  color: var(--text-light);
+.slate-booking-section .price-card .cta-pill.cta-outline {
+  color: var(--text-light) !important;
   border-color: rgba(246, 242, 234, 0.28);
 }
 
-.slate-booking-section .price-card .cta-outline:hover {
+.slate-booking-section .price-card .cta-pill.cta-outline:hover {
   border-color: var(--accent-champagne);
-  color: var(--accent-champagne-hover);
+  color: var(--accent-champagne-hover) !important;
 }
 
 .price-card-map {
