@@ -25,10 +25,10 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   border: 1px solid rgba(220, 142, 98, 0.45);
   border-radius: 0;
   color: #f6f2ea;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.64rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -153,7 +153,7 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   box-shadow:
     0 34px 90px rgba(0, 0, 0, 0.72),
     0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #f6f2ea;
   transform-origin: bottom right;
 }
@@ -209,9 +209,10 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.56rem;
-  letter-spacing: 0.18em;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #dc8e62;
 }
@@ -252,7 +253,7 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   border: 1px solid rgba(246, 242, 234, 0.12);
   border-radius: 0;
   color: rgba(246, 242, 234, 0.76);
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
@@ -294,10 +295,11 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(246, 242, 234, 0.13);
   border-radius: 0;
-  color: rgba(246, 242, 234, 0.82);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
+  color: rgba(246, 242, 234, 0.86);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   cursor: pointer;
   white-space: nowrap;
   transition: border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease;
@@ -360,11 +362,12 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 .message::before {
   display: block;
   margin-bottom: 0.38rem;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.52rem;
-  letter-spacing: 0.18em;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.72;
+  opacity: 0.78;
 }
 
 .bot-message {
@@ -415,10 +418,10 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   background: rgba(220, 142, 98, 0.13);
   border: 1px solid rgba(220, 142, 98, 0.42);
   color: #e9a37b !important;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.71rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: none !important;
   line-height: 1.85;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -441,9 +444,10 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 }
 
 .gr-ai-route-actions-head {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.52rem;
-  letter-spacing: 0.14em;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(108, 194, 207, 0.92);
 }
@@ -458,12 +462,12 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   display: inline-flex;
   align-items: center;
   gap: 0.32rem;
-  padding: 0.38rem 0.62rem;
+  padding: 0.42rem 0.68rem;
   border-radius: 0;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.56rem;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.64rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
@@ -537,10 +541,11 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 .typing-indicator::after {
   content: "ROTA HAZIRLANIYOR";
   margin-left: 0.25rem;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.54rem;
-  letter-spacing: 0.16em;
-  color: rgba(233, 163, 123, 0.85);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(233, 163, 123, 0.88);
 }
 
 @keyframes grTypingPulse {
@@ -563,9 +568,10 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   padding: 0.45rem 1rem;
   background: rgba(108, 194, 207, 0.1);
   border-top: 1px solid rgba(108, 194, 207, 0.28);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.57rem;
-  letter-spacing: 0.1em;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: #6cc2cf;
 }
 
@@ -577,7 +583,7 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   background: transparent;
   border: 0;
   color: rgba(246, 242, 234, 0.65);
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
   font-size: 0.78rem;
   cursor: pointer;
   padding: 0 0.2rem;
@@ -679,11 +685,12 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 .gr-ai-footnote {
   padding: 0 1rem 0.65rem;
   background: rgba(14, 13, 12, 0.96);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.52rem;
-  letter-spacing: 0.16em;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(246, 242, 234, 0.36);
+  color: rgba(246, 242, 234, 0.42);
   text-align: center;
 }
 
