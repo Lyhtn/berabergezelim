@@ -6,35 +6,36 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Unbounded:wght@400;500;700;800;900&display=swap");
 
 :root {
-  /* 4 Bölgeli Yüzey Paleti */
-  --bg-dark: #111112;
-  --bg-darker: #0a0a0b;
-  --bg-ivory: #f4f1ea;
-  --bg-slate: #2f3d48;
+  /* 4 Bölgeli Denizli Lüks Dergi Paleti (Bazalt · Traverten · Mineral Slate · Karahayıt Bakır) */
+  --bg-dark: #100f0e;
+  --bg-darker: #090807;
+  --bg-ivory: #f6f2ea;
+  --bg-slate: #24333b;
 
   /* Yükseltilmiş Yüzeyler */
-  --surface-dark: #161719;
-  --surface-dark-2: #1c1e21;
-  --surface-ivory: #ebe6db;
+  --surface-dark: #171513;
+  --surface-dark-2: #201d1a;
+  --surface-ivory: #ede6da;
 
   /* Metin Hiyerarşisi */
-  --text-light: #f4f1ea;
-  --text-muted-dark: rgba(244, 241, 234, 0.62);
-  --text-dark: #141416;
-  --text-muted-light: rgba(20, 20, 22, 0.64);
+  --text-light: #f6f2ea;
+  --text-muted-dark: rgba(246, 242, 234, 0.64);
+  --text-dark: #161412;
+  --text-muted-light: rgba(22, 20, 18, 0.66);
 
-  /* İmza Vurgu Renkleri */
-  --accent-champagne: #dfc391;
-  --accent-champagne-hover: #ebd3a6;
-  --accent-gold: #c8a56e;
-  --accent-bronze-light: #7c5f34;
+  /* İmza Vurgu Renkleri (Karahayıt Bakırı & Pamukkale Mineral Turkuazı) */
+  --accent-champagne: #dc8e62;
+  --accent-champagne-hover: #e9a37b;
+  --accent-gold: #c6764a;
+  --accent-bronze-light: #964924;
+  --accent-mineral: #6cc2cf;
   --accent-poppy: #e2594b;
-  --accent-ok: #7fd0a0;
+  --accent-ok: #78cfa2;
   --accent-ok-light: #2e8b57;
 
   /* 1px Mimari Saç Çizgileri */
-  --hairline-dark: rgba(244, 241, 234, 0.14);
-  --hairline-light: rgba(20, 20, 22, 0.14);
+  --hairline-dark: rgba(246, 242, 234, 0.14);
+  --hairline-light: rgba(22, 20, 18, 0.14);
 
   /* 4 Font Ailesi */
   --font-display: "Unbounded", system-ui, -apple-system, sans-serif;
@@ -278,7 +279,7 @@ body::after {
   background: linear-gradient(
     115deg,
     transparent 35%,
-    rgba(223, 195, 145, 0.14) 50%,
+    rgba(220, 142, 98, 0.14) 50%,
     transparent 65%
   );
   transform: translateX(-100%);
@@ -547,7 +548,7 @@ header.site-header[data-theme="light"].is-scrolled,
   height: 7px;
   border-radius: 50%;
   background: var(--accent-champagne);
-  box-shadow: 0 0 12px rgba(223, 195, 145, 0.65);
+  box-shadow: 0 0 12px rgba(220, 142, 98, 0.65);
 }
 
 .site-header[data-theme="light"] .brand-mark-dot {
@@ -720,7 +721,7 @@ header.site-header nav.main-nav a,
   transform: translateY(-2px);
   background: var(--accent-champagne-hover);
   border-color: var(--accent-champagne-hover);
-  box-shadow: 0 12px 28px rgba(223, 195, 145, 0.24);
+  box-shadow: 0 12px 28px rgba(220, 142, 98, 0.24);
 }
 
 .cta-pill.cta-outline {
@@ -732,7 +733,7 @@ header.site-header nav.main-nav a,
 .cta-pill.cta-outline:hover {
   border-color: var(--accent-champagne);
   color: var(--accent-champagne) !important;
-  background: rgba(223, 195, 145, 0.08);
+  background: rgba(220, 142, 98, 0.08);
   box-shadow: none;
 }
 
@@ -853,7 +854,7 @@ header.site-header nav.main-nav a,
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   padding: 0.32rem 0.72rem;
-  border: 1px solid rgba(223, 195, 145, 0.28);
+  border: 1px solid rgba(220, 142, 98, 0.28);
   align-self: flex-start;
 }
 
@@ -1389,7 +1390,7 @@ header.site-header nav.main-nav a,
 .day-index-row.is-active,
 .day-index-row:focus-visible {
   padding-left: 1.3rem;
-  border-bottom-color: rgba(223, 195, 145, 0.38);
+  border-bottom-color: rgba(220, 142, 98, 0.38);
 }
 
 .day-idx-num {
@@ -1514,7 +1515,7 @@ header.site-header nav.main-nav a,
 
 .arch-card-dark:hover {
   transform: translateY(-4px);
-  border-color: rgba(223, 195, 145, 0.48);
+  border-color: rgba(220, 142, 98, 0.48);
 }
 
 .arch-card-dark .arch-card-kicker {
@@ -1922,7 +1923,7 @@ body.gr-subpage .destination {
 }
 
 body.gr-subpage .destination:hover {
-  border-color: rgba(223, 195, 145, 0.42) !important;
+  border-color: rgba(220, 142, 98, 0.42) !important;
 }
 
 body.gr-subpage .destination img.responsive-img,
@@ -1998,7 +1999,7 @@ body.gr-subpage .card {
 
 body.gr-subpage .card:hover {
   transform: translateY(-4px) !important;
-  border-color: rgba(223, 195, 145, 0.48) !important;
+  border-color: rgba(220, 142, 98, 0.48) !important;
 }
 
 body.gr-subpage .card img {
@@ -2083,8 +2084,8 @@ body.gr-subpage .video-wrap iframe {
 }
 
 body.gr-subpage .top-highlight {
-  background: rgba(223, 195, 145, 0.08) !important;
-  border-color: rgba(223, 195, 145, 0.34) !important;
+  background: rgba(220, 142, 98, 0.08) !important;
+  border-color: rgba(220, 142, 98, 0.34) !important;
   text-align: left !important;
   max-width: none !important;
   padding: 1.35rem 1.6rem !important;
@@ -2134,8 +2135,8 @@ body.gr-subpage .status-chip {
 }
 
 body.gr-subpage .anchor-menu a {
-  border-color: rgba(223, 195, 145, 0.32) !important;
-  background: rgba(223, 195, 145, 0.06) !important;
+  border-color: rgba(220, 142, 98, 0.32) !important;
+  background: rgba(220, 142, 98, 0.06) !important;
   color: var(--accent-champagne) !important;
 }
 
@@ -2153,9 +2154,9 @@ body.gr-subpage .status-chip.active {
 }
 
 body.gr-subpage .status-chip.pending {
-  background: rgba(223, 195, 145, 0.12) !important;
+  background: rgba(220, 142, 98, 0.12) !important;
   color: var(--accent-champagne) !important;
-  border-color: rgba(223, 195, 145, 0.35) !important;
+  border-color: rgba(220, 142, 98, 0.35) !important;
 }
 
 body.gr-subpage .accordion-button,
@@ -2352,8 +2353,8 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
   gap: 0.45rem;
   margin-top: 0.95rem;
   padding: 0.42rem 0.75rem;
-  background: rgba(223, 195, 145, 0.08);
-  border: 1px solid rgba(223, 195, 145, 0.28);
+  background: rgba(220, 142, 98, 0.08);
+  border: 1px solid rgba(220, 142, 98, 0.28);
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.12em;
@@ -2602,7 +2603,256 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
   }
 }
 
-/* ---------- 16. Azaltılmış Hareket (Prefers Reduced Motion) ---------- */
+/* ---------- 16. Rota Hızlı Bilgi Kartı, Otobüs Hat Rozetleri & GPS Konum Hesaplayıcı ---------- */
+.route-quick-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 1.45rem;
+}
+
+.rqf-item {
+  padding: 0.82rem 0.92rem;
+  background: rgba(22, 20, 18, 0.04);
+  border: 1px solid var(--hairline-light);
+  border-top: 2px solid var(--accent-bronze-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.rqf-label {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-bronze-light);
+}
+
+.rqf-value {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.35;
+}
+
+/* Otobüs & Peron Hat Rozetleri */
+.bus-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-top: 0.72rem;
+}
+
+.bus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.24rem 0.62rem;
+  background: rgba(220, 142, 98, 0.14);
+  border: 1px solid rgba(220, 142, 98, 0.48);
+  color: var(--accent-champagne-hover);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.bus-badge.is-peron {
+  background: rgba(108, 194, 207, 0.13);
+  border-color: rgba(108, 194, 207, 0.46);
+  color: var(--accent-mineral);
+}
+
+.bus-badge.is-inline {
+  padding: 0.08rem 0.44rem;
+  margin: 0 0.12rem;
+  font-size: 0.72rem;
+  vertical-align: baseline;
+}
+
+/* GPS Konuma Göre Otobüs & Rota Hesaplayıcı */
+.geo-transit-box {
+  margin: 1.15rem 0 1.2rem;
+  padding: 1rem 1.05rem;
+  background: rgba(9, 8, 7, 0.46);
+  border: 1px solid rgba(220, 142, 98, 0.32);
+  border-left: 2px solid var(--accent-mineral);
+}
+
+.geo-transit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.72rem;
+}
+
+.geo-transit-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-mineral);
+}
+
+.geo-transit-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.geo-locate-btn {
+  flex: 1 1 180px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.66rem 0.9rem;
+  background: var(--accent-champagne);
+  color: #14110f;
+  border: 1px solid var(--accent-champagne);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.22s ease, opacity 0.22s ease;
+}
+
+.geo-locate-btn:hover {
+  background: var(--accent-champagne-hover);
+  transform: translateY(-1px);
+}
+
+.geo-locate-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.geo-district-select {
+  flex: 1 1 165px;
+  min-width: 0;
+  padding: 0.62rem 0.72rem;
+  background: rgba(16, 15, 14, 0.92);
+  border: 1px solid var(--hairline-dark);
+  border-radius: 0;
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  outline: none;
+  cursor: pointer;
+}
+
+.geo-district-select:focus {
+  border-color: var(--accent-mineral);
+}
+
+.geo-transit-result {
+  margin-top: 0.85rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--hairline-dark);
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: rgba(246, 242, 234, 0.9);
+  display: none;
+}
+
+.geo-transit-result.is-visible {
+  display: block;
+}
+
+.geo-metric-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.geo-metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.6rem;
+  background: rgba(108, 194, 207, 0.12);
+  border: 1px solid rgba(108, 194, 207, 0.34);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-mineral);
+}
+
+.geo-transit-advice {
+  margin: 0;
+  font-size: 0.83rem;
+  color: rgba(246, 242, 234, 0.86);
+}
+
+.geo-transit-advice strong {
+  color: var(--text-light);
+}
+
+/* Nasıl Giderim ana sayfasındaki GPS üst araç şeridi */
+.geo-hub-banner {
+  margin: 0 0 2rem;
+  padding: 1.2rem 1.4rem;
+  background: linear-gradient(135deg, rgba(36, 51, 59, 0.55), rgba(16, 15, 14, 0.85));
+  border: 1px solid rgba(220, 142, 98, 0.34);
+  border-left: 3px solid var(--accent-mineral);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.geo-hub-copy h3 {
+  margin: 0.25rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+  color: var(--text-light);
+}
+
+.geo-hub-copy p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted-dark);
+}
+
+.geo-card-distance {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  padding: 0.26rem 0.6rem;
+  background: rgba(108, 194, 207, 0.12);
+  border: 1px solid rgba(108, 194, 207, 0.36);
+  color: var(--accent-mineral);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 560px) {
+  .route-quick-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 17. Azaltılmış Hareket (Prefers Reduced Motion) ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

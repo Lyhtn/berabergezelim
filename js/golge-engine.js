@@ -691,4 +691,12 @@
   window.addEventListener("pagehide", () => {
     if (rafId) cancelAnimationFrame(rafId);
   });
+
+  // Rota İstihbaratı, Hızlı Bilgi Kartları, Otobüs Rozetleri & GPS Konum Motorunu yükle
+  if (!window.BERABER_GEZELIM_INTEL && !document.querySelector('script[src*="route-intel.js"]')) {
+    const intelScript = document.createElement("script");
+    intelScript.src = "js/route-intel.js";
+    intelScript.defer = true;
+    document.body.appendChild(intelScript);
+  }
 })();

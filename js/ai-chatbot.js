@@ -3,6 +3,7 @@
 const CHAT_API_ENDPOINT = "/api/chat";
 let previousInteractionId = null;
 let isSending = false;
+let activeUserLocation = null;
 
 const qaPairs = {
     "merhaba": "Merhaba! Beraber Gezelim'e hoş geldiniz. Denizli rotaları, otobüs hatları (230, 130, 250, 110...) veya termal duraklar hakkında soru sorabilirsiniz.",
@@ -163,13 +164,17 @@ async function queryGeminiProxy(rawQuestion) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 14000);
     try {
+        const payload = {
+            message: rawQuestion,
+            previous_interaction_id: previousInteractionId,
+        };
+        if (activeUserLocation) {
+            payload.user_location = activeUserLocation;
+        }
         const res = await fetch(CHAT_API_ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                message: rawQuestion,
-                previous_interaction_id: previousInteractionId,
-            }),
+            body: JSON.stringify(payload),
             signal: controller.signal,
         });
         clearTimeout(timer);
@@ -199,6 +204,29 @@ const SPARKLE_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
 const CLOSE_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>`;
 const RESET_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`;
 const SEND_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>`;
+const LOC_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>`;
+
+function resolveDenizliLocationMeta(lat, lng) {
+    const intel = window.BERABER_GEZELIM_INTEL;
+    if (intel && typeof intel.findNearestHub === "function") {
+        const res = intel.findNearestHub(lat, lng);
+        const outside = res.hubDistKm > 45;
+        return {
+            lat: Number(lat.toFixed(5)),
+            lng: Number(lng.toFixed(5)),
+            area_label: outside ? "Denizli dışı" : `${res.hub.name} çevresi`,
+            is_outside_denizli: outside,
+            hub_distance_km: Number(res.hubDistKm.toFixed(1))
+        };
+    }
+    return {
+        lat: Number(lat.toFixed(5)),
+        lng: Number(lng.toFixed(5)),
+        area_label: `${lat.toFixed(3)}, ${lng.toFixed(3)}`,
+        is_outside_denizli: false,
+        hub_distance_km: 0
+    };
+}
 
 function upgradeChatbotUI() {
     const legacyTrigger = document.getElementById("chatbot-trigger");
@@ -275,9 +303,74 @@ function upgradeChatbotUI() {
         firstBot.innerHTML = WELCOME_MESSAGE_HTML;
     }
 
-    // 5) Input & gönder butonunu keskin mimariye uyarla
+    // 5) Input, GPS konum butonu & gönder butonunu keskin mimariye uyarla
+    const inputWrap = chatPopup.querySelector(".chatbot-input-container");
+    let locBar = chatPopup.querySelector(".gr-ai-loc-bar");
+    if (!locBar && inputWrap) {
+        locBar = document.createElement("div");
+        locBar.className = "gr-ai-loc-bar";
+        locBar.id = "grAiLocBar";
+        locBar.innerHTML = `<span id="grAiLocText"></span><button type="button" class="gr-ai-loc-clear" id="grAiLocClear" title="Konumu kapat" aria-label="Konumu kapat">×</button>`;
+        inputWrap.insertAdjacentElement("beforebegin", locBar);
+    }
+
+    let locBtn = chatPopup.querySelector("#grAiLocBtn");
+    if (!locBtn && inputWrap && userInput) {
+        locBtn = document.createElement("button");
+        locBtn.type = "button";
+        locBtn.id = "grAiLocBtn";
+        locBtn.className = "gr-ai-loc-btn";
+        locBtn.title = "Konumuma göre otobüs öner";
+        locBtn.setAttribute("aria-label", "Konumumu paylaş");
+        locBtn.innerHTML = LOC_ICON_SVG;
+        inputWrap.insertBefore(locBtn, userInput);
+    }
+
+    const updateLocUI = (labelText, isActive) => {
+        const txt = document.getElementById("grAiLocText");
+        if (txt) txt.textContent = labelText || "";
+        if (locBar) locBar.classList.toggle("is-visible", Boolean(labelText));
+        if (locBtn) locBtn.classList.toggle("is-active", Boolean(isActive));
+    };
+
+    if (locBtn && !locBtn.dataset.bound) {
+        locBtn.dataset.bound = "1";
+        locBtn.addEventListener("click", () => {
+            if (activeUserLocation) {
+                activeUserLocation = null;
+                updateLocUI("", false);
+                return;
+            }
+            if (!navigator.geolocation) {
+                updateLocUI("Tarayıcı GPS konumunu desteklemiyor", false);
+                return;
+            }
+            updateLocUI("GPS konumu alınıyor...", false);
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    activeUserLocation = resolveDenizliLocationMeta(pos.coords.latitude, pos.coords.longitude);
+                    updateLocUI(`KONUM AKTİF: ${activeUserLocation.area_label}`, true);
+                },
+                () => {
+                    activeUserLocation = null;
+                    updateLocUI("Konum izni alınamadı — sorunda semtini yazabilirsin", false);
+                },
+                { enableHighAccuracy: false, timeout: 9000, maximumAge: 120000 }
+            );
+        });
+    }
+
+    const locClearBtn = document.getElementById("grAiLocClear");
+    if (locClearBtn && !locClearBtn.dataset.bound) {
+        locClearBtn.dataset.bound = "1";
+        locClearBtn.addEventListener("click", () => {
+            activeUserLocation = null;
+            updateLocUI("", false);
+        });
+    }
+
     if (userInput) {
-        userInput.placeholder = "Örn: 1 günlük Pamukkale & Teleferik rotası...";
+        userInput.placeholder = "Örn: Konumumdan Pamukkale'ye nasıl giderim?";
     }
     const sendBtn = chatPopup.querySelector(".send-button");
     if (sendBtn) {

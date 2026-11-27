@@ -66,11 +66,22 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Empty message" });
   }
 
+  let inputText = message;
+  const loc = req.body?.user_location;
+  if (loc && typeof loc === "object" && typeof loc.area_label === "string" && loc.area_label.trim()) {
+    const safeArea = loc.area_label.trim().slice(0, 80);
+    const coords =
+      typeof loc.lat === "number" && typeof loc.lng === "number"
+        ? ` (${loc.lat.toFixed(4)}, ${loc.lng.toFixed(4)})`
+        : "";
+    inputText = `[Kullanıcının canlı GPS konumu: ${safeArea}${coords}. Ulaşım ve otobüs/aktarma önerilerini bu başlangıç noktasına göre özelleştir.]\n\n${message}`;
+  }
+
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const payload = {
     model,
     system_instruction: SYSTEM_INSTRUCTION,
-    input: message,
+    input: inputText,
     generation_config: {
       max_output_tokens: 550,
     },

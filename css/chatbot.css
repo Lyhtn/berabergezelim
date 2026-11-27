@@ -1,6 +1,6 @@
 /* ============================================================================
-   BERABER GEZELİM — GÖLGE ROTALAR EDİTORYAL AI CONCIERGE (CHATBOT)
-   Obsidian (#0a0a0b), Şampanya Altın (#dfc391), Keskin Mimari Çizgiler
+   BERABER GEZELİM — DENİZLİ LÜKS EDİTORYAL AI CONCIERGE (CHATBOT)
+   Sıcak Bazalt (#100f0e), Karahayıt Bakır (#dc8e62), Mineral Turkuaz (#6cc2cf)
    ============================================================================ */
 
 /* Eski <img> tetikleyiciyi gizle; yerine modern mimari kapsül buton gelir */
@@ -19,12 +19,12 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   gap: 0.7rem;
   height: 48px;
   padding: 0 1.15rem 0 0.9rem;
-  background: rgba(11, 12, 14, 0.9);
+  background: rgba(14, 13, 12, 0.92);
   backdrop-filter: blur(18px) saturate(135%);
   -webkit-backdrop-filter: blur(18px) saturate(135%);
-  border: 1px solid rgba(223, 195, 145, 0.42);
+  border: 1px solid rgba(220, 142, 98, 0.45);
   border-radius: 0;
-  color: #f4f1ea;
+  color: #f6f2ea;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.64rem;
   font-weight: 500;
@@ -45,7 +45,7 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   position: absolute;
   width: 7px;
   height: 7px;
-  border-color: #dfc391;
+  border-color: #dc8e62;
   border-style: solid;
   pointer-events: none;
   transition: opacity 0.25s ease;
@@ -65,26 +65,26 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 
 .gr-ai-trigger:hover {
   transform: translateY(-2px);
-  border-color: #dfc391;
-  background: rgba(16, 17, 20, 0.96);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.64), 0 0 0 1px rgba(223, 195, 145, 0.16);
+  border-color: #dc8e62;
+  background: rgba(20, 18, 16, 0.96);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.64), 0 0 0 1px rgba(220, 142, 98, 0.18);
 }
 
 .gr-ai-trigger.is-open {
-  border-color: #dfc391;
-  background: #dfc391;
-  color: #121214;
+  border-color: #dc8e62;
+  background: #dc8e62;
+  color: #14110f;
 }
 
 .gr-ai-trigger.is-open .gr-ai-trigger-dot {
-  background: #121214;
+  background: #14110f;
   box-shadow: none;
 }
 
 .gr-ai-trigger.is-open .gr-ai-trigger-badge {
-  background: rgba(18, 18, 20, 0.14);
-  border-color: rgba(18, 18, 20, 0.28);
-  color: #121214;
+  background: rgba(20, 17, 15, 0.14);
+  border-color: rgba(20, 17, 15, 0.28);
+  color: #14110f;
 }
 
 .gr-ai-trigger-icon {
@@ -106,17 +106,17 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #7fd0a0;
-  box-shadow: 0 0 0 4px rgba(127, 208, 160, 0.18);
+  background: #6cc2cf;
+  box-shadow: 0 0 0 4px rgba(108, 194, 207, 0.2);
   animation: grAiPulse 2.4s ease-in-out infinite;
   flex-shrink: 0;
 }
 
 .gr-ai-trigger-badge {
   padding: 0.16rem 0.42rem;
-  background: rgba(223, 195, 145, 0.12);
-  border: 1px solid rgba(223, 195, 145, 0.34);
-  color: #dfc391;
+  background: rgba(220, 142, 98, 0.14);
+  border: 1px solid rgba(220, 142, 98, 0.38);
+  color: #e9a37b;
   font-size: 0.56rem;
   letter-spacing: 0.14em;
   line-height: 1;
@@ -125,11 +125,11 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 @keyframes grAiPulse {
   0%, 100% {
     opacity: 0.9;
-    box-shadow: 0 0 0 3px rgba(127, 208, 160, 0.16);
+    box-shadow: 0 0 0 3px rgba(108, 194, 207, 0.18);
   }
   50% {
     opacity: 1;
-    box-shadow: 0 0 0 6px rgba(127, 208, 160, 0.05);
+    box-shadow: 0 0 0 6px rgba(108, 194, 207, 0.05);
   }
 }
 
@@ -139,22 +139,22 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   right: 26px;
   bottom: 84px;
   width: min(416px, calc(100vw - 32px));
-  height: min(600px, calc(100vh - 116px));
-  max-height: 640px;
+  height: min(610px, calc(100vh - 116px));
+  max-height: 650px;
   z-index: 6900;
   display: none;
   flex-direction: column;
   overflow: hidden;
   border-radius: 0;
-  background: linear-gradient(180deg, rgba(13, 14, 17, 0.96) 0%, rgba(10, 10, 12, 0.98) 100%);
+  background: linear-gradient(180deg, rgba(18, 16, 14, 0.97) 0%, rgba(11, 10, 9, 0.985) 100%);
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
-  border: 1px solid rgba(223, 195, 145, 0.28);
+  border: 1px solid rgba(220, 142, 98, 0.3);
   box-shadow:
     0 34px 90px rgba(0, 0, 0, 0.72),
     0 0 0 1px rgba(255, 255, 255, 0.04) inset;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #f4f1ea;
+  color: #f6f2ea;
   transform-origin: bottom right;
 }
 
@@ -163,7 +163,6 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   animation: grPanelIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Üst şampanya ince ışık hattı */
 #chatbot-popup::before {
   content: "";
   position: absolute;
@@ -171,7 +170,7 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(223, 195, 145, 0.7) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(220, 142, 98, 0.78) 50%, transparent 100%);
   pointer-events: none;
   z-index: 2;
 }
@@ -195,8 +194,8 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 1rem 1.15rem 0.95rem;
-  background: rgba(18, 19, 23, 0.92);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(23, 21, 19, 0.94);
+  border-bottom: 1px solid rgba(246, 242, 234, 0.1);
 }
 
 .gr-ai-header-brand {
@@ -214,14 +213,14 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   font-size: 0.56rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #dfc391;
+  color: #dc8e62;
 }
 
 .gr-ai-eyebrow-dot {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #7fd0a0;
+  background: #6cc2cf;
   flex-shrink: 0;
 }
 
@@ -231,7 +230,7 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #f4f1ea;
+  color: #f6f2ea;
   line-height: 1.25;
 }
 
@@ -250,9 +249,9 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(246, 242, 234, 0.12);
   border-radius: 0;
-  color: rgba(244, 241, 234, 0.76);
+  color: rgba(246, 242, 234, 0.76);
   font-family: "JetBrains Mono", monospace;
   font-size: 1rem;
   line-height: 1;
@@ -268,9 +267,9 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 
 .gr-ai-icon-btn:hover,
 #close-chatbot:hover {
-  border-color: rgba(223, 195, 145, 0.65);
-  background: rgba(223, 195, 145, 0.1);
-  color: #dfc391;
+  border-color: rgba(220, 142, 98, 0.68);
+  background: rgba(220, 142, 98, 0.12);
+  color: #e9a37b;
 }
 
 /* 4. Hızlı Soru Önerileri Şeridi */
@@ -280,8 +279,8 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   gap: 0.45rem;
   padding: 0.65rem 1.05rem;
   overflow-x: auto;
-  background: rgba(10, 10, 12, 0.68);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(11, 10, 9, 0.72);
+  border-bottom: 1px solid rgba(246, 242, 234, 0.08);
   scrollbar-width: none;
 }
 
@@ -293,9 +292,9 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   flex: 0 0 auto;
   padding: 0.38rem 0.72rem;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(246, 242, 234, 0.13);
   border-radius: 0;
-  color: rgba(244, 241, 234, 0.8);
+  color: rgba(246, 242, 234, 0.82);
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.58rem;
   letter-spacing: 0.08em;
@@ -305,9 +304,9 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 }
 
 .gr-ai-chip:hover {
-  border-color: rgba(223, 195, 145, 0.6);
-  background: rgba(223, 195, 145, 0.1);
-  color: #dfc391;
+  border-color: rgba(220, 142, 98, 0.64);
+  background: rgba(220, 142, 98, 0.12);
+  color: #e9a37b;
 }
 
 /* 5. Mesaj Akışı */
@@ -319,9 +318,9 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  color: #f4f1ea;
+  color: #f6f2ea;
   scrollbar-width: thin;
-  scrollbar-color: rgba(223, 195, 145, 0.35) transparent;
+  scrollbar-color: rgba(220, 142, 98, 0.35) transparent;
 }
 
 #chatbox::-webkit-scrollbar {
@@ -333,7 +332,7 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 }
 
 #chatbox::-webkit-scrollbar-thumb {
-  background: rgba(223, 195, 145, 0.32);
+  background: rgba(220, 142, 98, 0.35);
 }
 
 .message {
@@ -371,39 +370,39 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 .bot-message {
   margin-right: auto;
   background: rgba(255, 255, 255, 0.036);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-left: 2px solid #dfc391;
-  color: rgba(244, 241, 234, 0.93);
+  border: 1px solid rgba(246, 242, 234, 0.09);
+  border-left: 2px solid #dc8e62;
+  color: rgba(246, 242, 234, 0.93);
   box-shadow: none;
 }
 
 .bot-message::before {
   content: "ASİSTAN · DENİZLİ AI";
-  color: #dfc391;
+  color: #dc8e62;
 }
 
 .bot-message strong {
-  color: #f9f6ef;
+  color: #fbf8f2;
   font-weight: 600;
 }
 
 .bot-message em {
-  color: #dfc391;
+  color: #e9a37b;
   font-style: italic;
 }
 
 .user-message {
   margin-left: auto;
-  background: rgba(223, 195, 145, 0.12);
-  border: 1px solid rgba(223, 195, 145, 0.34);
-  color: #f8f5ee;
+  background: rgba(220, 142, 98, 0.14);
+  border: 1px solid rgba(220, 142, 98, 0.36);
+  color: #faf6ef;
   box-shadow: none;
 }
 
 .user-message::before {
   content: "SEN";
   text-align: right;
-  color: rgba(223, 195, 145, 0.9);
+  color: rgba(233, 163, 123, 0.92);
 }
 
 /* Chatbot içi şık tıklanabilir rota çipleri */
@@ -413,9 +412,9 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   -webkit-box-decoration-break: clone;
   margin: 0 0.1rem;
   padding: 0.14rem 0.5rem;
-  background: rgba(223, 195, 145, 0.11);
-  border: 1px solid rgba(223, 195, 145, 0.38);
-  color: #dfc391 !important;
+  background: rgba(220, 142, 98, 0.13);
+  border: 1px solid rgba(220, 142, 98, 0.42);
+  color: #e9a37b !important;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.71rem;
   font-weight: 500;
@@ -426,9 +425,9 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 }
 
 #chatbox a.qa-link:hover {
-  background: #dfc391;
-  border-color: #dfc391;
-  color: #121214 !important;
+  background: #dc8e62;
+  border-color: #dc8e62;
+  color: #14110f !important;
 }
 
 /* 6. Yazıyor / Rota Hazırlanıyor Göstergesi */
@@ -440,8 +439,8 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   margin-right: auto;
   padding: 0.65rem 0.9rem;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-left: 2px solid #dfc391;
+  border: 1px solid rgba(246, 242, 234, 0.09);
+  border-left: 2px solid #dc8e62;
   border-radius: 0;
   box-shadow: none;
 }
@@ -450,7 +449,7 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #dfc391;
+  background: #dc8e62;
   display: inline-block;
   opacity: 0.35;
 }
@@ -473,7 +472,7 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.54rem;
   letter-spacing: 0.16em;
-  color: rgba(223, 195, 145, 0.82);
+  color: rgba(233, 163, 123, 0.85);
 }
 
 @keyframes grTypingPulse {
@@ -487,37 +486,97 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   }
 }
 
-/* 7. Giriş Alanı (Birleşik Mimari Kutu) */
+/* Aktif GPS Konum Şeridi (Chatbot içi) */
+.gr-ai-loc-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  background: rgba(108, 194, 207, 0.1);
+  border-top: 1px solid rgba(108, 194, 207, 0.28);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.57rem;
+  letter-spacing: 0.1em;
+  color: #6cc2cf;
+}
+
+.gr-ai-loc-bar.is-visible {
+  display: flex;
+}
+
+.gr-ai-loc-clear {
+  background: transparent;
+  border: 0;
+  color: rgba(246, 242, 234, 0.65);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0 0.2rem;
+}
+
+.gr-ai-loc-clear:hover {
+  color: #f6f2ea;
+}
+
+/* 7. Giriş Alanı (Birleşik Mimari Kutu + GPS Konum Düğmesi) */
 .chatbot-input-container {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.8rem 1rem 0.65rem;
-  background: rgba(12, 13, 16, 0.96);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 0.45rem;
+  padding: 0.78rem 0.95rem 0.65rem;
+  background: rgba(14, 13, 12, 0.96);
+  border-top: 1px solid rgba(246, 242, 234, 0.1);
+}
+
+.gr-ai-loc-btn {
+  width: 42px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(246, 242, 234, 0.15);
+  border-radius: 0;
+  color: rgba(246, 242, 234, 0.76);
+  cursor: pointer;
+  transition: border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease;
+}
+
+.gr-ai-loc-btn:hover {
+  border-color: rgba(108, 194, 207, 0.65);
+  color: #6cc2cf;
+  background: rgba(108, 194, 207, 0.1);
+}
+
+.gr-ai-loc-btn.is-active {
+  border-color: #6cc2cf;
+  background: rgba(108, 194, 207, 0.18);
+  color: #6cc2cf;
 }
 
 #userInput {
   flex: 1;
   min-width: 0;
   height: 44px;
-  padding: 0 0.9rem;
+  padding: 0 0.85rem;
   background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(246, 242, 234, 0.14);
   border-radius: 0;
   outline: none;
-  color: #f4f1ea;
+  color: #f6f2ea;
   font-family: "Inter", sans-serif;
   font-size: 0.88rem;
   transition: border-color 0.22s ease, background-color 0.22s ease;
 }
 
 #userInput::placeholder {
-  color: rgba(244, 241, 234, 0.42);
+  color: rgba(246, 242, 234, 0.42);
 }
 
 #userInput:focus {
-  border-color: rgba(223, 195, 145, 0.72);
+  border-color: rgba(220, 142, 98, 0.74);
   background: rgba(255, 255, 255, 0.055);
 }
 
@@ -528,9 +587,9 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #dfc391;
-  color: #121214;
-  border: 1px solid #dfc391;
+  background: #dc8e62;
+  color: #14110f;
+  border: 1px solid #dc8e62;
   border-radius: 0;
   cursor: pointer;
   font-size: 0.92rem;
@@ -539,7 +598,7 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 }
 
 .send-button:hover {
-  background: #ecd4a8;
+  background: #e9a37b;
   transform: translateY(-1px);
 }
 
@@ -551,12 +610,12 @@ img#chatbot-trigger.gr-ai-legacy-hidden {
 
 .gr-ai-footnote {
   padding: 0 1rem 0.65rem;
-  background: rgba(12, 13, 16, 0.96);
+  background: rgba(14, 13, 12, 0.96);
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.52rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(244, 241, 234, 0.36);
+  color: rgba(246, 242, 234, 0.36);
   text-align: center;
 }
 

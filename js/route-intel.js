@@ -1,0 +1,910 @@
+// js/route-intel.js — Beraber Gezelim Doğrulanmış Denizli Rota İstihbaratı, Hızlı Bilgi Kartı, Otobüs Rozetleri & GPS Konuma Göre Ulaşım Motoru
+(() => {
+  "use strict";
+
+  // Denizli'nin 8 ana ulaşım bölgesi (gerçek koordinat + doğrulanmış otobüs/aktarma ağı)
+  const DENIZLI_HUBS = [
+    {
+      id: "cinar",
+      name: "Delikliçınar Meydanı (Merkez)",
+      lat: 37.7745,
+      lng: 29.0865,
+      toOtogar: "110, 140 veya 210 hatlarıyla ~10 dk'da Otogar'a geçebilirsiniz.",
+      toBayramyeri: "110, 120 veya 140 hatlarıyla 5 dk'da (veya 12 dk yürüyerek) Bayramyeri'ne ulaşabilirsiniz.",
+      toCinar: "Zaten Delikliçınar merkezindesiniz; yürüyerek birkaç dakikada ulaşabilirsiniz.",
+      toTeleferik: "Gazi Bulvarı'ndan doğrudan 130 numaralı belediye otobüsüyle ~18 dk'da Teleferik durağına gidersiniz.",
+      toCamlik: "Gazi Bulvarı'ndan 120 veya 300 numaralı otobüslerle ~15 dk'da Çamlık'a çıkabilirsiniz.",
+      toSeyir: "120, 130 veya 190 hatlarıyla Seyir Tepesi yönüne doğrudan geçebilirsiniz."
+    },
+    {
+      id: "pau",
+      name: "Pamukkale Üniversitesi / Kınıklı",
+      lat: 37.7405,
+      lng: 29.1028,
+      toOtogar: "120, 250 veya Kınıklı–Otogar minibüsleriyle ~20 dk'da Denizli Otogarı'na inebilirsiniz.",
+      toBayramyeri: "120 veya 140 hatlarıyla doğrudan Bayramyeri / Kaleiçi'ne (~18 dk) inebilirsiniz.",
+      toCinar: "130, 190 veya 300 hatlarıyla ~14 dk'da Delikliçınar Meydanı'na ulaşabilirsiniz.",
+      toTeleferik: "PAÜ / Kınıklı hattından doğrudan 130 numaralı belediye otobüsüyle ~12 dk'da Teleferik'e varırsınız.",
+      toCamlik: "120, 250 veya 300 hatlarıyla ~8 dk'da Çamlık Parkı'na ulaşabilirsiniz.",
+      toSeyir: "120, 122, 130 veya 190 hatları ve Kınıklı minibüsleriyle ~10 dk'da Seyir Tepesi'ndesiniz."
+    },
+    {
+      id: "otogar",
+      name: "Denizli Otogarı (İstasyon / Peronlar)",
+      lat: 37.7852,
+      lng: 29.0894,
+      toOtogar: "Zaten Denizli Otogarı'ndasınız — alt kat (bodrum kat) ilçe peronlarından doğrudan binebilirsiniz.",
+      toBayramyeri: "110, 140, 210 veya 240 hatlarıyla ~8 dk'da Bayramyeri'ndesiniz.",
+      toCinar: "110, 140 veya 210 hatlarıyla ~10 dk'da Delikliçınar Meydanı'na ulaşabilirsiniz.",
+      toTeleferik: "Önce 110/140 ile Gazi Bulvarı'na geçip 130 veya 131 numaralı Teleferik otobüsüne aktarma yapabilirsiniz.",
+      toCamlik: "250 veya 300 numaralı hatlarla ~18 dk'da Çamlık yönüne çıkabilirsiniz.",
+      toSeyir: "Merkez hatlarıyla (140/250) Çınar veya Çamlık üzerinden 120/130/190 ile ulaşabilirsiniz."
+    },
+    {
+      id: "bayramyeri",
+      name: "Bayramyeri & Kaleiçi",
+      lat: 37.7824,
+      lng: 29.0812,
+      toOtogar: "110, 210 veya 240 hatlarıyla ~6–8 dk'da (veya yürüyerek ~15 dk) Otogar'a geçebilirsiniz.",
+      toBayramyeri: "Zaten Bayramyeri & Kaleiçi bölgesindesiniz; kısa bir yürüyüşle ulaşabilirsiniz.",
+      toCinar: "110, 120 veya 140 hatlarıyla 5 dk'da Delikliçınar'a geçebilirsiniz.",
+      toTeleferik: "Çınar üzerinden 130 veya 131 numaralı otobüsle ~20 dk'da Teleferik durağına çıkabilirsiniz.",
+      toCamlik: "Bayramyeri'nden 120 numaralı otobüsle doğrudan Çamlık Parkı'na (~18 dk) çıkabilirsiniz.",
+      toSeyir: "120 numaralı hatla doğrudan Seyir Tepesi yönüne çıkabilirsiniz."
+    },
+    {
+      id: "forum",
+      name: "Forum Çamlık & Çamlık Bulvarı",
+      lat: 37.7524,
+      lng: 29.0926,
+      toOtogar: "250 veya 120 hatlarıyla ~15–18 dk'da Denizli Otogarı'na inebilirsiniz.",
+      toBayramyeri: "120 numaralı hatla ~14 dk'da Bayramyeri / Kaleiçi'ne inebilirsiniz.",
+      toCinar: "120, 300 veya 350 hatlarıyla ~10 dk'da Delikliçınar Meydanı'na ulaşabilirsiniz.",
+      toTeleferik: "130 veya 131 hatlarına geçerek ~12–15 dk'da Teleferik alt istasyonuna varabilirsiniz.",
+      toCamlik: "120, 250, 300 veya 350 hatlarıyla ~5 dk'da (veya yürüyerek) Çamlık Parkı'ndasınız.",
+      toSeyir: "120 veya 130 hatlarıyla ~10 dk'da Seyir Tepesi Şehir Ormanı'na ulaşabilirsiniz."
+    },
+    {
+      id: "servergazi",
+      name: "Servergazi & Yenişehir",
+      lat: 37.7689,
+      lng: 29.0410,
+      toOtogar: "220 veya 240 hatlarıyla Bayramyeri / Otogar yönüne (~20 dk) inip ilgili perondan aktarma yapabilirsiniz.",
+      toBayramyeri: "240 veya 220 hatlarıyla doğrudan Bayramyeri'ne (~15 dk) inebilirsiniz.",
+      toCinar: "300 veya 320 hatlarıyla Gazi Bulvarı / Delikliçınar'a (~15 dk) ulaşabilirsiniz.",
+      toTeleferik: "300/320 ile Delikliçınar'a geçip 130 veya 131 Teleferik otobüsüne aktarma yapabilirsiniz.",
+      toCamlik: "300 numaralı hatla Çınar üzerinden Çamlık Parkı'na ulaşabilirsiniz.",
+      toSeyir: "Delikliçınar aktarmasıyla 120, 130 veya 190 hatlarına geçebilirsiniz."
+    },
+    {
+      id: "adalet",
+      name: "Adalet & İncilipınar",
+      lat: 37.7668,
+      lng: 29.1066,
+      toOtogar: "250 veya merkez hatlarıyla ~12–15 dk'da Denizli Otogarı'na geçebilirsiniz.",
+      toBayramyeri: "140 veya 250 hatlarıyla ~12 dk'da Bayramyeri'ne inebilirsiniz.",
+      toCinar: "190, 380 veya 390 hatlarıyla ~8–10 dk'da Delikliçınar'a ulaşabilirsiniz.",
+      toTeleferik: "Gazi Bulvarı veya Kınıklı üzerinden 130/131 ile Teleferik'e geçebilirsiniz.",
+      toCamlik: "250 numaralı otobüsle ~10–12 dk'da Çamlık Parkı'na ulaşabilirsiniz.",
+      toSeyir: "190 numaralı hatla Seyir Tepesi yönüne geçebilirsiniz."
+    },
+    {
+      id: "pamukkale-hub",
+      name: "Pamukkale & Karahayıt Bölgesi",
+      lat: 37.9204,
+      lng: 29.1210,
+      toOtogar: "Pamukkale–Denizli minibüsleri (Peron 76 hattı) veya 230 otobüsüyle ~25–30 dk'da Denizli Otogarı'na inebilirsiniz.",
+      toBayramyeri: "230 otobüsü veya Pamukkale minibüsüyle Otogar'a inip 110/210 ile Bayramyeri'ne geçebilirsiniz.",
+      toCinar: "Pamukkale minibüsüyle Otogar'a inip 110/140 ile Delikliçınar'a ulaşabilirsiniz.",
+      toTeleferik: "Pamukkale'den Otogar'a inip merkezden 130/131 Teleferik hattına aktarma yapabilirsiniz.",
+      toCamlik: "Pamukkale'den Otogar'a inip 250 veya 300 ile Çamlık'a çıkabilirsiniz.",
+      toSeyir: "Pamukkale'den Otogar'a inip Çınar aktarmasıyla 120/130/190 hatlarını kullanabilirsiniz."
+    }
+  ];
+
+  // Tüm 23 doğrulanmış Denizli rotası: GPS koordinatları, Hızlı Bilgi Kartı, Otobüs Rozetleri & 2. Açı Görseli
+  const ROUTE_INTEL = {
+    "pamukkale.html": {
+      name: "Pamukkale & Hierapolis",
+      lat: 37.9204,
+      lng: 29.1210,
+      mapsQuery: "Pamukkale Travertenleri, Denizli",
+      zone: "pamukkale",
+      secondImg: "img/pamukkale-hierapolis.jpg",
+      secondAlt: "Hierapolis Antik Tiyatrosu — Pamukkale, Denizli",
+      lines: [
+        { label: "OTOBÜS 230", kind: "bus" },
+        { label: "OTOGAR PERON 76", kind: "peron" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "08:00–10:00 veya gün batımı" },
+        { label: "GEZİ SÜRESİ", value: "3 – 4 saat" },
+        { label: "GİRİŞ / KART", value: "MüzeKart geçerli (Antik Havuz ayrı)" },
+        { label: "KONSEPT", value: "UNESCO Mirası · Termal · Çift & Aile" }
+      ]
+    },
+    "teleferik.html": {
+      name: "Denizli Teleferik & Bağbaşı Yaylası",
+      lat: 37.7347,
+      lng: 29.1361,
+      mapsQuery: "Denizli Teleferik ve Bağbaşı Yaylası, Denizli",
+      zone: "teleferik",
+      secondImg: "img/teleferik-manzara.jpg",
+      secondAlt: "Bağbaşı Yaylası ve Denizli Teleferik panoramik seyir manzarası",
+      lines: [
+        { label: "OTOBÜS 130", kind: "bus" },
+        { label: "OTOBÜS 131", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Öğleden sonra & gün batımı" },
+        { label: "GEZİ SÜRESİ", value: "2 – 3 saat (yayla dahil)" },
+        { label: "GİRİŞ / KART", value: "Belediye teleferik bileti" },
+        { label: "KONSEPT", value: "1400m Rakım · Manzara & Yayla" }
+      ]
+    },
+    "kaleici.html": {
+      name: "Tarihi Kaleiçi Çarşısı",
+      lat: 37.7819,
+      lng: 29.0835,
+      mapsQuery: "Kaleiçi Çarşısı, Denizli",
+      zone: "bayramyeri",
+      secondImg: "img/kaleici-carsi.jpg",
+      secondAlt: "Denizli Tarihi Kaleiçi Arasta Camii ve çarşı dokusu",
+      lines: [
+        { label: "OTOBÜS 110", kind: "bus" },
+        { label: "OTOBÜS 120", kind: "bus" },
+        { label: "OTOBÜS 140", kind: "bus" },
+        { label: "OTOBÜS 460", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "11:00–17:00 (öğle kebabı + çarşı)" },
+        { label: "GEZİ SÜRESİ", value: "1,5 – 2 saat" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz açık çarşı" },
+        { label: "KONSEPT", value: "Denizli Kebabı · Zanaat & Bakırcılar" }
+      ]
+    },
+    "camlik.html": {
+      name: "Çamlık Parkı",
+      lat: 37.7458,
+      lng: 29.0869,
+      mapsQuery: "Çamlık Parkı, Denizli",
+      zone: "camlik",
+      lines: [
+        { label: "OTOBÜS 120", kind: "bus" },
+        { label: "OTOBÜS 250", kind: "bus" },
+        { label: "OTOBÜS 300", kind: "bus" },
+        { label: "OTOBÜS 350", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Sabah yürüyüşü veya serin akşamüstü" },
+        { label: "GEZİ SÜRESİ", value: "1,5 – 2,5 saat" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz şehir ormanı" },
+        { label: "KONSEPT", value: "Kızılçam · Koşu, Piknik & Kahve" }
+      ]
+    },
+    "seyirtepesi.html": {
+      name: "Seyir Tepesi Şehir Ormanı",
+      lat: 37.7376,
+      lng: 29.1185,
+      mapsQuery: "Denizli Seyir Tepesi Şehir Ormanı",
+      zone: "seyir",
+      secondImg: "img/seyirtepesi-panorama.jpg",
+      secondAlt: "Denizli yamaçlarından panoramik şehir silueti",
+      lines: [
+        { label: "OTOBÜS 120", kind: "bus" },
+        { label: "OTOBÜS 122", kind: "bus" },
+        { label: "OTOBÜS 130", kind: "bus" },
+        { label: "OTOBÜS 190", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Gün batımı & gece şehir ışıkları" },
+        { label: "GEZİ SÜRESİ", value: "1,5 – 2 saat" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz seyir parkı" },
+        { label: "KONSEPT", value: "Panoramik Manzara · Çift & Aile" }
+      ]
+    },
+    "bayramyeri.html": {
+      name: "Bayramyeri Meydanı",
+      lat: 37.7824,
+      lng: 29.0812,
+      mapsQuery: "Bayramyeri Meydanı, Denizli",
+      zone: "bayramyeri",
+      secondImg: "img/bayramyeri-meydan.jpg",
+      secondAlt: "Bayramyeri çevresi Denizli Ulu Camii ve tarihi meydan",
+      lines: [
+        { label: "OTOBÜS 110", kind: "bus" },
+        { label: "OTOBÜS 210", kind: "bus" },
+        { label: "OTOBÜS 240", kind: "bus" },
+        { label: "OTOBÜS 460", kind: "bus" },
+        { label: "OTOBÜS 470", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "10:00–19:00 (canlı çarşı saatleri)" },
+        { label: "GEZİ SÜRESİ", value: "1 – 1,5 saat" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz kent meydanı" },
+        { label: "KONSEPT", value: "Tarihi Merkez · Alışveriş & Ulaşım" }
+      ]
+    },
+    "atatürk.html": {
+      name: "Atatürk ve Etnografya Müzesi",
+      lat: 37.7797,
+      lng: 29.0837,
+      mapsQuery: "Denizli Atatürk ve Etnografya Müzesi",
+      zone: "bayramyeri",
+      lines: [
+        { label: "OTOBÜS 110", kind: "bus" },
+        { label: "OTOBÜS 120", kind: "bus" },
+        { label: "OTOBÜS 140", kind: "bus" },
+        { label: "OTOBÜS 460", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "09:30–16:30 (Pazartesi kapalı olabilir)" },
+        { label: "GEZİ SÜRESİ", value: "45 – 60 dakika" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz (Kültür Bakanlığı müzesi)" },
+        { label: "KONSEPT", value: "Cumhuriyet Mirası · Tarihi Konak" }
+      ]
+    },
+    "kentmuzesi.html": {
+      name: "Denizli Kent Müzesi",
+      lat: 37.7751,
+      lng: 29.0867,
+      mapsQuery: "Denizli Büyükşehir Belediyesi Kent Müzesi",
+      zone: "cinar",
+      lines: [
+        { label: "OTOBÜS 130", kind: "bus" },
+        { label: "OTOBÜS 140", kind: "bus" },
+        { label: "OTOBÜS 190", kind: "bus" },
+        { label: "OTOBÜS 300", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "10:00–17:00" },
+        { label: "GEZİ SÜRESİ", value: "1 – 1,5 saat" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz belediye müzesi" },
+        { label: "KONSEPT", value: "Şehir Tarihi · Etkileşimli Sergi" }
+      ]
+    },
+    "babadaglı.html": {
+      name: "Babadağlılar İşhanı & Tekstil Çarşısı",
+      lat: 37.7810,
+      lng: 29.0825,
+      mapsQuery: "Babadağlılar İşhanı, Denizli",
+      zone: "bayramyeri",
+      secondImg: "img/babadagdokuma.jpg",
+      secondAlt: "Denizli geleneksel pamuk dokuma tezgahları ve tekstil mirası",
+      lines: [
+        { label: "OTOBÜS 110", kind: "bus" },
+        { label: "OTOBÜS 120", kind: "bus" },
+        { label: "OTOBÜS 140", kind: "bus" },
+        { label: "OTOBÜS 210", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "10:00–18:00 (Pazar kapalı olabilir)" },
+        { label: "GEZİ SÜRESİ", value: "1 – 1,5 saat" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz çarşı girişi" },
+        { label: "KONSEPT", value: "Havlu · Bornoz · Buldan Bezi" }
+      ]
+    },
+    "vakiflarhamami.html": {
+      name: "Tarihi Vakıflar (Kaleiçi) Hamamı",
+      lat: 37.7827,
+      lng: 29.0828,
+      mapsQuery: "Tarihi Kaleiçi Hamamı, Denizli",
+      zone: "bayramyeri",
+      lines: [
+        { label: "OTOBÜS 110", kind: "bus" },
+        { label: "OTOBÜS 120", kind: "bus" },
+        { label: "OTOBÜS 140", kind: "bus" },
+        { label: "OTOBÜS 460", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Gündüz (kadın/erkek günlerini teyit edin)" },
+        { label: "GEZİ SÜRESİ", value: "1 – 2 saat" },
+        { label: "GİRİŞ / KART", value: "Hamam giriş tarifesi" },
+        { label: "KONSEPT", value: "Tarihi Hamam · Osmanlı Mimarisi" }
+      ]
+    },
+    "denizli-horozcam-heykeli.html": {
+      name: "Delikliçınar Cam Horoz Heykeli",
+      lat: 37.7745,
+      lng: 29.0865,
+      mapsQuery: "Delikliçınar Meydanı Cam Horoz Heykeli, Denizli",
+      zone: "cinar",
+      secondImg: "img/denizlihorozuhediyelik.jpg",
+      secondAlt: "Denizli'nin simgesi horoz motifi ve meydan atmosferi",
+      lines: [
+        { label: "OTOBÜS 130", kind: "bus" },
+        { label: "OTOBÜS 140", kind: "bus" },
+        { label: "OTOBÜS 190", kind: "bus" },
+        { label: "OTOBÜS 300", kind: "bus" },
+        { label: "OTOBÜS 380", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Akşam ışıklandırması & fotoğraf saati" },
+        { label: "GEZİ SÜRESİ", value: "20 – 30 dakika" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz meydan simgesi" },
+        { label: "KONSEPT", value: "Şehir Simgesi · Buluşma Noktası" }
+      ]
+    },
+    "mavievosmanlikonagi.html": {
+      name: "Mavi Ev (Osmanlı Konağı)",
+      lat: 37.7804,
+      lng: 29.0846,
+      mapsQuery: "Mavi Ev Konağı, Denizli",
+      zone: "bayramyeri",
+      lines: [
+        { label: "OTOBÜS 110", kind: "bus" },
+        { label: "OTOBÜS 120", kind: "bus" },
+        { label: "OTOBÜS 140", kind: "bus" },
+        { label: "OTOBÜS 460", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "10:00–17:00" },
+        { label: "GEZİ SÜRESİ", value: "30 – 45 dakika" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz dış mimari & kültür alanı" },
+        { label: "KONSEPT", value: "Osmanlı Sivil Mimarisi · Fotoğraf" }
+      ]
+    },
+    "gazi-ilkokulu-denizli.html": {
+      name: "Tarihi Gazi İlkokulu",
+      lat: 37.7756,
+      lng: 29.0856,
+      mapsQuery: "Gazi İlkokulu, Denizli",
+      zone: "cinar",
+      lines: [
+        { label: "OTOBÜS 130", kind: "bus" },
+        { label: "OTOBÜS 140", kind: "bus" },
+        { label: "OTOBÜS 190", kind: "bus" },
+        { label: "OTOBÜS 300", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Gündüz (dış cephe & bulvar yürüyüşü)" },
+        { label: "GEZİ SÜRESİ", value: "20 – 30 dakika" },
+        { label: "GİRİŞ / KART", value: "Aktif okul (dış mimari inceleme)" },
+        { label: "KONSEPT", value: "Erken Cumhuriyet Mimarisi" }
+      ]
+    },
+    "kaklikmagrası.html": {
+      name: "Kaklık Mağarası",
+      lat: 37.8555,
+      lng: 29.3852,
+      mapsQuery: "Kaklık Mağarası, Honaz, Denizli",
+      zone: "district",
+      secondImg: "img/kaklik-traverten.jpg",
+      secondAlt: "Kaklık Mağarası yeraltı traverten basamakları ve turkuaz havuz",
+      lines: [
+        { label: "OTOGAR HONAZ/KAKLIK", kind: "peron" },
+        { label: "KAKLIK TAKSİ 3 KM", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "10:00–15:00 (gün ışığı mağaraya vururken)" },
+        { label: "GEZİ SÜRESİ", value: "1 – 1,5 saat" },
+        { label: "GİRİŞ / KART", value: "Belediye gişe bileti" },
+        { label: "KONSEPT", value: "Yeraltı Pamukkalesi · Kükürtlü Su" }
+      ]
+    },
+    "keleglan-magrasi.html": {
+      name: "Keloğlan Mağarası (Dodurgalar)",
+      lat: 37.3924,
+      lng: 29.4712,
+      mapsQuery: "Keloğlan Mağarası, Acıpayam, Denizli",
+      zone: "district",
+      secondImg: "img/keloglan-sarkit.jpg",
+      secondAlt: "Keloğlan Mağarası doğal sarkıt, dikit ve sütun galerisi",
+      lines: [
+        { label: "OTOGAR ACIPAYAM", kind: "peron" },
+        { label: "DODURGALAR MİNİBÜS", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "10:00–16:30 (yazın doğal serinlik)" },
+        { label: "GEZİ SÜRESİ", value: "45 – 60 dakika" },
+        { label: "GİRİŞ / KART", value: "Gişe giriş bileti" },
+        { label: "KONSEPT", value: "Sarkıt & Dikit · Doğa Harikası" }
+      ]
+    },
+    "acipayamkanyonu.html": {
+      name: "Acıpayam Kanyonu",
+      lat: 37.3596,
+      lng: 29.3621,
+      mapsQuery: "Acıpayam Kanyonu, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR ACIPAYAM", kind: "peron" },
+        { label: "İLÇE TAKSİ / ARAÇ", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "İlkbahar – Sonbahar, sabah saatleri" },
+        { label: "GEZİ SÜRESİ", value: "2 – 3 saat" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz doğal kanyon" },
+        { label: "KONSEPT", value: "Doğa Yürüyüşü · Kanyon & Fotoğraf" }
+      ]
+    },
+    "suleymanligolu.html": {
+      name: "Süleymanlı Yayla Gölü (Buldan)",
+      lat: 38.0558,
+      lng: 28.7652,
+      mapsQuery: "Süleymanlı Yayla Gölü, Buldan, Denizli",
+      zone: "district",
+      secondImg: "img/suleymanli-buldan.jpg",
+      secondAlt: "Buldan yüksekleri ve geleneksel Ege dokusu",
+      lines: [
+        { label: "OTOGAR BULDAN", kind: "peron" },
+        { label: "BULDAN TAKSİ 8 KM", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Mayıs – Eylül, sabah sis ve kuş gözlemi" },
+        { label: "GEZİ SÜRESİ", value: "2 – 3 saat (+ Buldan çarşısı)" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz tabiat alanı" },
+        { label: "KONSEPT", value: "Nilüfer Gölü · Piknik & Buldan Bezi" }
+      ]
+    },
+    "gunayselalesi.html": {
+      name: "Güney Şelalesi",
+      lat: 38.1202,
+      lng: 29.0642,
+      mapsQuery: "Güney Şelalesi, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR GÜNEY", kind: "peron" },
+        { label: "GÜNEY TAKSİ 4 KM", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Nisan – Haziran (su debisi en yüksek)" },
+        { label: "GEZİ SÜRESİ", value: "1,5 – 2 saat" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz tabiat anıtı" },
+        { label: "KONSEPT", value: "Şelale · Serin Vadi & Fotoğraf" }
+      ]
+    },
+    "sakizciler-selalesi.html": {
+      name: "Sakızcılar (Ağlayan Kaya) Şelalesi",
+      lat: 38.0195,
+      lng: 29.4931,
+      mapsQuery: "Sakızcılar Ağlayan Kaya Şelalesi, Çal, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR ÇAL", kind: "peron" },
+        { label: "ÇAL – SAKIZCILAR", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "İlkbahar & yaz öğle sıcağında serin kaçış" },
+        { label: "GEZİ SÜRESİ", value: "2 saat (alabalık molası dahil)" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz doğal alan" },
+        { label: "KONSEPT", value: "Ağlayan Kaya · Yeşil Vadi & Alabalık" }
+      ]
+    },
+    "topuklu-yaylasi.html": {
+      name: "Topuklu Yaylası (Beyağaç)",
+      lat: 37.1636,
+      lng: 28.8315,
+      mapsQuery: "Topuklu Yaylası, Beyağaç, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR BEYAĞAÇ", kind: "peron" },
+        { label: "YAYLA ARACI / ÖZEL ARAÇ", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Haziran – Eylül (yayla & yıldız gözlemi)" },
+        { label: "GEZİ SÜRESİ", value: "Yarım gün veya kamp konaklama" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz yayla alanı" },
+        { label: "KONSEPT", value: "1700m Karaçam · Kamp & Gökyüzü" }
+      ]
+    },
+    "kartal-golu.html": {
+      name: "Kartal Gölü (1903m)",
+      lat: 37.0955,
+      lng: 28.8648,
+      mapsQuery: "Kartal Gölü, Beyağaç, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR BEYAĞAÇ", kind: "peron" },
+        { label: "SON ETAP 4X4 ARAÇ ŞART", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Haziran – Ekim (kışın karla kapalı)" },
+        { label: "GEZİ SÜRESİ", value: "Tam gün doğa keşfi" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz koruma alanı" },
+        { label: "KONSEPT", value: "1903m Buzul Gölü · Anıt Karaçam" }
+      ]
+    },
+    "salvan-cami.html": {
+      name: "Tarihi Savran (Salvan) Camii",
+      lat: 37.9432,
+      lng: 29.5554,
+      mapsQuery: "Savran Camii, Çal, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR ÇAL / BEKİLLİ", kind: "peron" },
+        { label: "ÖZEL ARAÇ ÖNERİLİR", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Gündüz vakitleri (ibadet saatleri dışı)" },
+        { label: "GEZİ SÜRESİ", value: "30 – 45 dakika" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz tarihi yapı" },
+        { label: "KONSEPT", value: "Ahşap Direkli Tarihi Cami · Kültür" }
+      ]
+    },
+    "ucari-goleti.html": {
+      name: "Uçarı Göleti",
+      lat: 37.3389,
+      lng: 29.3810,
+      mapsQuery: "Uçarı Göleti, Acıpayam, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR ACIPAYAM", kind: "peron" },
+        { label: "ÖZEL ARAÇ / TAKSİ", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "İlkbahar & sonbahar sabah saatleri" },
+        { label: "GEZİ SÜRESİ", value: "1,5 – 2 saat" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz doğal gölet" },
+        { label: "KONSEPT", value: "Sakin Doğa · Piknik & Manzara" }
+      ]
+    }
+  };
+
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLng = ((lng2 - lng1) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos((lat1 * Math.PI) / 180) *
+        Math.cos((lat2 * Math.PI) / 180) *
+        Math.sin(dLng / 2) *
+        Math.sin(dLng / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function findNearestHub(lat, lng) {
+    let best = DENIZLI_HUBS[0];
+    let bestDist = Infinity;
+    for (const h of DENIZLI_HUBS) {
+      const d = haversineKm(lat, lng, h.lat, h.lng);
+      if (d < bestDist) {
+        bestDist = d;
+        best = h;
+      }
+    }
+    return { hub: best, hubDistKm: bestDist };
+  }
+
+  function buildTransitAdvice(originLat, originLng, route, manualHub = null) {
+    const distKm = haversineKm(originLat, originLng, route.lat, route.lng);
+    const roadEstKm = Math.max(0.5, distKm * 1.28);
+    const transitMin = Math.max(6, Math.round((roadEstKm / 26) * 60 + 6));
+    const driveMin = Math.max(4, Math.round((roadEstKm / 42) * 60 + 3));
+
+    const nearest = manualHub
+      ? { hub: manualHub, hubDistKm: 0 }
+      : findNearestHub(originLat, originLng);
+
+    const isOutsideDenizli = !manualHub && nearest.hubDistKm > 45;
+    let adviceHtml = "";
+
+    if (isOutsideDenizli) {
+      adviceHtml =
+        `Şu an <strong>Denizli şehir merkezi dışındasınız</strong> (hedefe kuş uçuşu ~${Math.round(distKm)} km). ` +
+        `Denizli Otogarı'na ulaştıktan sonra bu rota için ana bağlantı: <strong>${route.lines.map((l) => l.label).join(" · ")}</strong>.`;
+    } else if (distKm < 0.75) {
+      adviceHtml =
+        `Harika haber — <strong>${route.name}</strong> hedefine zaten çok yakınsınız (~${Math.round(distKm * 1000)} m)! ` +
+        `Toplu taşımaya gerek kalmadan birkaç dakikada yürüyerek ulaşabilirsiniz.`;
+    } else {
+      const h = nearest.hub;
+      let stepText = "";
+      if (route.zone === "pamukkale") {
+        stepText =
+          h.id === "pamukkale-hub"
+            ? "Zaten Pamukkale bölgesindesiniz; kısa yürüyüş veya köy içi minibüsle giriş kapısına ulaşabilirsiniz."
+            : h.id === "otogar"
+            ? "Otogar alt kat <strong>Peron 76</strong> Pamukkale minibüsleri veya <strong>230</strong> numaralı belediye otobüsüyle doğrudan ~25–30 dk'da gidebilirsiniz."
+            : `${h.toOtogar} Ardından Otogar alt kat <strong>Peron 76</strong> minibüsü veya <strong>230</strong> otobüsüyle ~25–30 dk'da Pamukkale'desiniz.`;
+      } else if (route.zone === "teleferik") {
+        stepText = h.toTeleferik;
+      } else if (route.zone === "camlik") {
+        stepText = h.toCamlik;
+      } else if (route.zone === "seyir") {
+        stepText = h.toSeyir;
+      } else if (route.zone === "bayramyeri") {
+        stepText = h.toBayramyeri;
+      } else if (route.zone === "cinar") {
+        stepText = h.toCinar;
+      } else {
+        stepText =
+          h.id === "otogar"
+            ? `Otogar alt kat ilçe peronlarından <strong>${route.lines[0].label}</strong> minibüsüne doğrudan binebilirsiniz.`
+            : `${h.toOtogar} Ardından ilçe peronlarından <strong>${route.lines.map((l) => l.label).join(" + ")}</strong> bağlantısıyla devam edin.`;
+      }
+      adviceHtml = `<strong>${h.name}</strong> çıkışlı öneri: ${stepText}`;
+    }
+
+    const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originLat.toFixed(5)},${originLng.toFixed(5)}&destination=${encodeURIComponent(route.mapsQuery)}&travelmode=transit`;
+
+    return {
+      distKm,
+      roadEstKm,
+      transitMin,
+      driveMin,
+      areaLabel: isOutsideDenizli ? "Denizli Dışı" : nearest.hub.name,
+      adviceHtml,
+      mapsUrl
+    };
+  }
+
+  function renderBusBadges(lines) {
+    return lines
+      .map(
+        (l) =>
+          `<span class="bus-badge ${l.kind === "peron" ? "is-peron" : ""}">` +
+          `<i class="fa-solid ${l.kind === "peron" ? "fa-signs-post" : "fa-bus"}" aria-hidden="true"></i> ${l.label}` +
+          `</span>`
+      )
+      .join("");
+  }
+
+  function getCurrentFile() {
+    try {
+      const raw = decodeURIComponent(window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+      if (!raw) return "index.html";
+      return raw.endsWith(".html") ? raw : `${raw}.html`;
+    } catch {
+      return "index.html";
+    }
+  }
+
+  // Global paylaşım (ai-chatbot.js de aynı Denizli semt motorunu kullanabilsin!)
+  window.BERABER_GEZELIM_INTEL = {
+    hubs: DENIZLI_HUBS,
+    routes: ROUTE_INTEL,
+    haversineKm,
+    findNearestHub
+  };
+
+  function enhanceRouteDetailPage(file) {
+    const route = ROUTE_INTEL[file];
+    if (!route) return;
+
+    // 1) Aynı fotoğraf tekrarını kaldır: 2. açı fotoğrafı varsa Bölüm 1 görselini güncelle
+    if (route.secondImg) {
+      const seamImg = document.querySelector("#kesif .seam-media-frame img");
+      if (seamImg) {
+        seamImg.src = route.secondImg;
+        if (route.secondAlt) seamImg.alt = route.secondAlt;
+      }
+    }
+
+    // 2) Bölüm 1 sol sütunundaki standart jenerik metni rotaya özel Hızlı Bilgi Kartı ile değiştir
+    const firstCol = document.querySelector("#kesif .seam-layout > div:first-child");
+    if (firstCol && route.quickFacts && !firstCol.querySelector(".route-quick-facts")) {
+      const genericP = firstCol.querySelector("p.showcase-body");
+      const factsEl = document.createElement("div");
+      factsEl.className = "route-quick-facts";
+      factsEl.innerHTML = route.quickFacts
+        .map(
+          (f) =>
+            `<div class="rqf-item"><span class="rqf-label">${f.label}</span><span class="rqf-value">${f.value}</span></div>`
+        )
+        .join("");
+      if (genericP) {
+        genericP.replaceWith(factsEl);
+      } else {
+        firstCol.appendChild(factsEl);
+      }
+    }
+
+    // 3) #ulasim içindeki ilk otobüs kutusuna ve sağ özet kartına şık Otobüs/Peron Hat Rozetleri ekle
+    const firstSpec = document.querySelector("#ulasim .transport-spec-item");
+    if (firstSpec && !firstSpec.querySelector(".bus-badge-row")) {
+      const row = document.createElement("div");
+      row.className = "bus-badge-row";
+      row.innerHTML = renderBusBadges(route.lines);
+      firstSpec.appendChild(row);
+    }
+
+    const priceCard = document.querySelector("#ulasim .price-card");
+    if (!priceCard) return;
+
+    const firstLi = priceCard.querySelector("ul li:first-child");
+    if (firstLi && !firstLi.querySelector(".bus-badge-row")) {
+      firstLi.innerHTML = `<strong>Ana Hat / Peron:</strong><div class="bus-badge-row" style="margin-top:0.45rem;">${renderBusBadges(route.lines)}</div>`;
+    }
+
+    // 4) Sağdaki harita kartına "📍 Konumuma Göre Otobüs & Rota Hesapla" etkileşimli modülü ekle
+    if (priceCard.querySelector(".geo-transit-box")) return;
+
+    const mapsCta = priceCard.querySelector('.portal-actions a[href*="google.com/maps/dir"]');
+    const geoBox = document.createElement("div");
+    geoBox.className = "geo-transit-box";
+    const optionsHtml = DENIZLI_HUBS.map(
+      (h) => `<option value="${h.id}">${h.name}</option>`
+    ).join("");
+
+    geoBox.innerHTML = `
+      <div class="geo-transit-head">
+        <span class="geo-transit-eyebrow"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> KONUMUNA GÖRE CANLI ROTA</span>
+      </div>
+      <div class="geo-transit-controls">
+        <button type="button" class="geo-locate-btn" id="geoLocateBtn" data-cursor="KONUM">
+          <i class="fa-solid fa-location-arrow" aria-hidden="true"></i> Konumumdan Hesapla
+        </button>
+        <select class="geo-district-select" id="geoDistrictSelect" aria-label="Veya Denizli semti seç">
+          <option value="">Veya semt seç...</option>
+          ${optionsHtml}
+        </select>
+      </div>
+      <div class="geo-transit-result" id="geoTransitResult" aria-live="polite"></div>
+    `;
+
+    const actionsWrap = priceCard.querySelector(".portal-actions");
+    if (actionsWrap) {
+      actionsWrap.insertAdjacentElement("beforebegin", geoBox);
+    } else {
+      priceCard.appendChild(geoBox);
+    }
+
+    const locateBtn = geoBox.querySelector("#geoLocateBtn");
+    const selectEl = geoBox.querySelector("#geoDistrictSelect");
+    const resultEl = geoBox.querySelector("#geoTransitResult");
+
+    const showResult = (info) => {
+      const kmText = info.roadEstKm < 1 ? `${Math.round(info.distKm * 1000)} m` : `~${info.roadEstKm.toFixed(1)} km`;
+      resultEl.innerHTML = `
+        <div class="geo-metric-strip">
+          <span class="geo-metric-pill"><i class="fa-solid fa-route" aria-hidden="true"></i> ${kmText}</span>
+          <span class="geo-metric-pill"><i class="fa-solid fa-bus" aria-hidden="true"></i> Toplu Taşıma ~${info.transitMin} dk</span>
+          <span class="geo-metric-pill"><i class="fa-solid fa-car" aria-hidden="true"></i> Araç ~${info.driveMin} dk</span>
+        </div>
+        <p class="geo-transit-advice">${info.adviceHtml}</p>
+      `;
+      resultEl.classList.add("is-visible");
+      if (mapsCta) {
+        mapsCta.href = info.mapsUrl;
+        mapsCta.textContent = "Konumundan Otobüs Yol Tarifi Aç →";
+      }
+    };
+
+    locateBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        resultEl.innerHTML = `<p class="geo-transit-advice">Tarayıcınız GPS konumunu desteklemiyor. Sağdaki listeden Denizli semtinizi seçebilirsiniz.</p>`;
+        resultEl.classList.add("is-visible");
+        return;
+      }
+      const prevHtml = locateBtn.innerHTML;
+      locateBtn.disabled = true;
+      locateBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Konum alınıyor...`;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          locateBtn.disabled = false;
+          locateBtn.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i> Konum Güncellendi`;
+          const info = buildTransitAdvice(pos.coords.latitude, pos.coords.longitude, route, null);
+          showResult(info);
+        },
+        () => {
+          locateBtn.disabled = false;
+          locateBtn.innerHTML = prevHtml;
+          resultEl.innerHTML = `<p class="geo-transit-advice">Konum izni alınamadı. Dilerseniz sağdaki menüden bulunduğunuz <strong>Denizli semtini</strong> seçerek aynı hesabı anında görebilirsiniz.</p>`;
+          resultEl.classList.add("is-visible");
+        },
+        { enableHighAccuracy: false, timeout: 9000, maximumAge: 120000 }
+      );
+    });
+
+    selectEl.addEventListener("change", () => {
+      const hub = DENIZLI_HUBS.find((h) => h.id === selectEl.value);
+      if (!hub) return;
+      const info = buildTransitAdvice(hub.lat, hub.lng, route, hub);
+      showResult(info);
+    });
+  }
+
+  // nasilgiderim.html: En yakın rotaları GPS/semte göre sıralama ve tüm kartlara gerçek mesafe + direkt yol tarifi ekleme!
+  function enhanceNasilGiderimHub(file) {
+    if (file !== "nasilgiderim.html") return;
+    const filterBar = document.querySelector(".route-filter-bar");
+    const grid = document.getElementById("routesGrid") || document.querySelector(".dark-collection-grid");
+    if (!filterBar || !grid || document.getElementById("geoHubBanner")) return;
+
+    const optionsHtml = DENIZLI_HUBS.map((h) => `<option value="${h.id}">${h.name}</option>`).join("");
+    const banner = document.createElement("div");
+    banner.id = "geoHubBanner";
+    banner.className = "geo-hub-banner";
+    banner.innerHTML = `
+      <div class="geo-hub-copy">
+        <span class="geo-transit-eyebrow"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> KONUMUNA GÖRE AKILLI SIRALAMA</span>
+        <h3>Sana En Yakın Denizli Rotalarını &amp; Otobüslerini Gör</h3>
+        <p id="geoHubStatus">Konumunu paylaş veya bulunduğun Denizli semtini seç — tüm 23 rota yakınlık sırasına göre dizilsin ve Google Haritalar rotaları senin konumundan açılsın.</p>
+      </div>
+      <div class="geo-transit-controls" style="min-width: min(100%, 370px);">
+        <button type="button" class="geo-locate-btn" id="hubGeoBtn" data-cursor="KONUM">
+          <i class="fa-solid fa-location-arrow" aria-hidden="true"></i> Konumuma Göre Sırala
+        </button>
+        <select class="geo-district-select" id="hubDistrictSelect" aria-label="Denizli semti seç">
+          <option value="">Veya semt seç...</option>
+          ${optionsHtml}
+        </select>
+      </div>
+    `;
+    filterBar.insertAdjacentElement("beforebegin", banner);
+
+    const statusEl = banner.querySelector("#geoHubStatus");
+    const btn = banner.querySelector("#hubGeoBtn");
+    const selectEl = banner.querySelector("#hubDistrictSelect");
+
+    const applyOriginToAllCards = (lat, lng, label) => {
+      const cards = Array.from(grid.querySelectorAll("article"));
+      const scored = cards.map((card) => {
+        const detailLink = card.querySelector('a[href$=".html"]');
+        const href = (detailLink?.getAttribute("href") || "").toLowerCase();
+        const route = ROUTE_INTEL[href];
+        if (!route) return { card, dist: 9999 };
+        const km = haversineKm(lat, lng, route.lat, route.lng);
+        const roadKm = Math.max(0.4, km * 1.28);
+        const min = Math.max(5, Math.round((roadKm / 26) * 60 + 5));
+
+        let badge = card.querySelector(".geo-card-distance");
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.className = "geo-card-distance";
+          const transitTag = card.querySelector(".route-transit-tag");
+          if (transitTag) {
+            transitTag.insertAdjacentElement("afterend", badge);
+          } else {
+            card.querySelector(".arch-card-body")?.appendChild(badge);
+          }
+        }
+        badge.innerHTML = `<i class="fa-solid fa-location-dot" aria-hidden="true"></i> ~${roadKm.toFixed(1)} KM · OTOBÜS ~${min} DK`;
+
+        const mapsBtn = card.querySelector('a[href*="google.com/maps/dir"]');
+        if (mapsBtn) {
+          mapsBtn.href = `https://www.google.com/maps/dir/?api=1&origin=${lat.toFixed(5)},${lng.toFixed(5)}&destination=${encodeURIComponent(route.mapsQuery)}&travelmode=transit`;
+        }
+        return { card, dist: km };
+      });
+
+      scored.sort((a, b) => a.dist - b.dist);
+      scored.forEach((s) => grid.appendChild(s.card));
+      statusEl.innerHTML = `<strong>${label}</strong> konumuna göre tüm 23 rota en yakından uzağa sıralandı ve harita butonları konumundan açılacak şekilde güncellendi.`;
+    };
+
+    btn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        statusEl.textContent = "Tarayıcınız GPS konumunu desteklemiyor; sağdan semt seçebilirsiniz.";
+        return;
+      }
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Konum alınıyor...`;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i> Konuma Göre Sıralandı`;
+          const nearest = findNearestHub(pos.coords.latitude, pos.coords.longitude);
+          const lbl = nearest.hubDistKm > 45 ? "Mevcut GPS Konumun" : `${nearest.hub.name} çevresi`;
+          applyOriginToAllCards(pos.coords.latitude, pos.coords.longitude, lbl);
+        },
+        () => {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-location-arrow" aria-hidden="true"></i> Konumuma Göre Sırala`;
+          statusEl.textContent = "Konum izni alınamadı; sağdaki menüden bulunduğun Denizli semtini seçebilirsin.";
+        },
+        { enableHighAccuracy: false, timeout: 9000, maximumAge: 120000 }
+      );
+    });
+
+    selectEl.addEventListener("change", () => {
+      const hub = DENIZLI_HUBS.find((h) => h.id === selectEl.value);
+      if (!hub) return;
+      applyOriginToAllCards(hub.lat, hub.lng, hub.name);
+    });
+  }
+
+  function init() {
+    const file = getCurrentFile();
+    enhanceRouteDetailPage(file);
+    enhanceNasilGiderimHub(file);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

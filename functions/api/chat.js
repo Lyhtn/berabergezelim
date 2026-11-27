@@ -76,11 +76,22 @@ export async function onRequestPost(context) {
     return new Response(JSON.stringify({ error: "Empty message" }), { status: 400, headers });
   }
 
+  let inputText = message;
+  const loc = body?.user_location;
+  if (loc && typeof loc === "object" && typeof loc.area_label === "string" && loc.area_label.trim()) {
+    const safeArea = loc.area_label.trim().slice(0, 80);
+    const coords =
+      typeof loc.lat === "number" && typeof loc.lng === "number"
+        ? ` (${loc.lat.toFixed(4)}, ${loc.lng.toFixed(4)})`
+        : "";
+    inputText = `[Kullanıcının canlı GPS konumu: ${safeArea}${coords}. Ulaşım ve otobüs/aktarma önerilerini bu başlangıç noktasına göre özelleştir.]\n\n${message}`;
+  }
+
   const model = env?.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const payload = {
     model,
     system_instruction: SYSTEM_INSTRUCTION,
-    input: message,
+    input: inputText,
     generation_config: {
       max_output_tokens: 550,
     },
