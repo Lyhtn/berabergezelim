@@ -1,87 +1,128 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hakkında</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" type="image/png" href="img/icon.png">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/chatbot.css">
-    <link rel="stylesheet" href="css/premium-style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hakkında | Beraber Gezelim</title>
+  <link rel="icon" type="image/png" href="img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Unbounded:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+  <link rel="stylesheet" href="css/golge-portal.css" />
 </head>
-<body>
-    <nav>
-        <a href="index.html">
-            <img src="img/icon.png" alt="Anasayfa İkonu" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;">
-            Anasayfa
-        </a>
-  <a href="nasilgiderim.html">Nasıl Giderim</a>
-  <a href="hakkinda.html">Hakkında</a>
-  <a href="termal-turizm.html">Termal Turizm</a>
-  <a href="iletisim.html">İletişim</a>
-    </nav>
+<body class="gr-subpage">
 
-    <header class="has-hero">
-      <section class="hero" style="position:relative;">
-        <div class="hero-iframe-wrap" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;z-index:0;">
-          <iframe
-            src="https://www.youtube.com/embed/LqRUELsltj4?autoplay=1&mute=1&controls=0&loop=1&playlist=LqRUELsltj4&modestbranding=1&rel=0&playsinline=1"
-            frameborder="0"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            style="position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;transform:translate(-50%,-50%);pointer-events:none;border:0;"
-          ></iframe>
-        </div>
-        <div class="hero-overlay" aria-hidden="true" style="position:relative;z-index:1;"></div>
-        <div class="hero-content" style="position:relative;z-index:2;">
-          <h1>Hakkında</h1>
-          <p>Proje hakkında bilgi edinin ve tasarımın arkasındaki fikirleri keşfedin.</p>
-        </div>
-      </section>
-    </header>
-
-    <main>
-        <h2>Proje Hakkında</h2>
-        <p>
-            Bu proje, bir okul projesi olarak planladım ve hayata geçirmeye çalıştım. Amacım, Denizli'nin toplu taşıma kullanarak gezilecek popüler yerlerini keşfetmek isteyenlere kolay ve etkili bir rehber sunmak. Projem, basit bir web arayüzü üzerinden kullanıcıların hedef noktalarına nasıl ulaşabileceklerini öğrenmelerini sağlamayı hedefliyor.
-        </p>
-        <p>
-            Dijitalleşen dünyada, böyle bir sistemin gerçek hayatta uygulanabilirliği oldukça kolaydır. Toplu taşıma verilerinin dijital platformlara entegre edilmesi, hem yerel halkın hem de turistlerin zamandan tasarruf etmesini sağlayabilir. Ancak bu proje, aynı zamanda öğrenciler için daha rahat bir keşif ve gezme imkanı yaratmayı amaçlıyor.
-        </p>
-        <p>
-            Bu projeyi şu ana kadar elimden geldiğince tek başıma geliştirdim ve ileride destek alarak daha kapsamlı bir hale getirmeyi düşünüyorum. Örneğin, gerçek zamanlı otobüs saatleri ve durak bilgileri gibi dinamik veriler ekleyerek, projeyi mobil cihazlarla uyumlu bir uygulama haline getirmeyi planlıyorum. Bu sayede, toplu taşıma ile şehir içi seyahatler herkes için daha erişilebilir hale gelebilir.
-        </p>
-        <p>
-            Projede kullanılan teknolojiler arasında HTML5 ve CSS3 yer almakta. Tüm tasarım şimdilik geçici bir şekilde oluşturuldu ve ilerleyen aşamalarda daha da geliştirilmesi planlanıyor. Bu proje, hem öğrenciler için bir rehber hem de teknik becerileri geliştirmek için harika bir öğrenme süreci sundu.
-        </p>
-    </main>
-
-    <footer>
-        <p>&copy; 2024 Hakkında Sayfası. Tüm hakları saklıdır.</p>
-    </footer>
-
-    <!-- Chatbot iconu -->
-    <img id="chatbot-trigger" src="img/chatboticon.png" alt="Chatbot" style="width: 60px; height: 60px; position: fixed; bottom: 30px; right: 30px; cursor: pointer; z-index: 200;">
-
-    <!-- Chatbot kutusu -->
-    <div id="chatbot-popup" style="display:none;">
-      <div class="chatbot-header">
-        <h3><i class="fas fa-robot"></i> Gezi Asistanı</h3>
-        <button id="close-chatbot">x</button>
-      </div>
-      <div id="chatbox">
-        <div class="message bot-message">
-          Merhaba! Ben Beraber Gezelim'in yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?
-        </div>
-      </div>
-      <div class="chatbot-input-container">
-        <input type="text" id="userInput" placeholder="Bir soru sorun...">
-        <button class="send-button" onclick="sendMessage()">
-          <i class="fas fa-paper-plane"></i>
-        </button>
+  <section class="route-hero" data-hud-theme="dark" data-hud-label="00 / HAKKINDA">
+    <img class="route-hero-bg" src="img/seyirtepesi.jpg" alt="Denizli Seyir Tepesi Panoramik Manzara" />
+    <div class="route-hero-scrim" aria-hidden="true"></div>
+    <div class="route-hero-inner">
+      <span class="micro-eyebrow">00 · PROJE DOSYASI</span>
+      <h1>HAKKINDA</h1>
+      <p>Proje hakkında bilgi edinin ve Beraber Gezelim tasarımının arkasındaki fikirleri keşfedin.</p>
+      <div class="route-hero-meta">
+        <span class="route-pill-tag">TOPLU TAŞIMA REHBERİ</span>
+        <span class="route-pill-tag">DENİZLİ ARŞİVİ</span>
       </div>
     </div>
-    <script src="js/ai-chatbot.js"></script>
-      <script src="js/hero-sync.js"></script>
-  </body>
-  </html>
+  </section>
+
+  <main class="gr-fullbleed">
+    <section class="manifesto-section" data-hud-theme="dark" data-hud-label="01 / VİZYON">
+      <div class="gr-container">
+        <span class="micro-eyebrow">01 · PROJE VİZYONU</span>
+        <p class="manifesto-text" id="manifestoText">
+          Denizli'nin toplu taşıma kullanarak gezilecek popüler yerlerini keşfetmek isteyen herkes için sade, erişilebilir ve sinematik bir şehir rehberi tasarlıyoruz.
+        </p>
+      </div>
+    </section>
+
+    <section class="ivory-section" data-hud-theme="light" data-hud-label="02 / HİKÂYE">
+      <div class="showcase-block">
+        <div class="bg-marquee-track" id="bgMarqueeTrack" aria-hidden="true">
+          <span>BERABER GEZELİM · DENİZLİ · ROTA · KEŞİF · BERABER GEZELİM · </span>
+        </div>
+        <div class="gr-container seam-layout">
+          <div class="reveal-up">
+            <span class="micro-eyebrow">02 · GELİŞTİRME SÜRECİ</span>
+            <h2 class="ivory-subtitle">Bir okul projesinden <em>dijital şehir rehberine.</em></h2>
+          </div>
+
+          <div class="seam-media-frame reveal-up" data-cursor="DENİZLİ">
+            <img src="img/mavievosmanlikonagi.jpg" alt="Mavi Ev Osmanlı Konağı" data-parallax="0.08" loading="lazy" />
+          </div>
+
+          <div class="reveal-up">
+            <span class="outline-numeral" aria-hidden="true">01</span>
+            <h3 class="showcase-title">PROJE HAKKINDA</h3>
+            <p class="showcase-body">
+              Bu projeyi bir okul projesi olarak planladım ve hayata geçirmeye çalıştım. Amacım, Denizli'nin toplu taşıma kullanarak gezilecek popüler yerlerini keşfetmek isteyenlere kolay ve etkili bir rehber sunmak.
+            </p>
+            <p class="showcase-body">
+              Toplu taşıma verilerinin dijital platformlara entegre edilmesi, hem yerel halkın hem de turistlerin zamandan tasarruf etmesini sağlar; öğrenciler için de daha rahat bir keşif ve gezme imkânı yaratır.
+            </p>
+            <p class="showcase-body">
+              Gelecek aşamalarda gerçek zamanlı otobüs saatleri ve durak bilgileri gibi dinamik veriler ekleyerek şehir içi seyahati herkes için daha erişilebilir hâle getirmeyi hedefliyoruz.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slate-booking-section" data-hud-theme="dark" data-hud-label="03 / KEŞFET">
+      <div class="gr-container buy">
+        <div class="reveal-up">
+          <span class="micro-eyebrow">03 · BİR SONRAKİ ADIM</span>
+          <h2 class="editorial-display">
+            <span class="display-sans">ROTANIZI</span>
+            <em class="display-serif">oluşturun.</em>
+          </h2>
+          <p class="portal-desc">
+            Denizli'nin yirmi üçten fazla gezi durağını, ilçe bazlı turizm planlarını ve termal tesis rehberini hemen keşfedin.
+          </p>
+          <div class="portal-actions">
+            <a href="nasilgiderim.html" class="cta-pill" data-cursor="ROTALAR">Nasıl Giderim? →</a>
+            <a href="iletisim.html" class="cta-pill cta-outline" data-cursor="İLETİŞİM">Bize Ulaşın</a>
+          </div>
+        </div>
+        <aside class="price-card reveal-up">
+          <h4>PROJE TEKNOLOJİLERİ</h4>
+          <ul>
+            <li><strong>Mimari:</strong> Modern HTML5, CSS3 Tasarım Token'ları &amp; Vanilla JS rAF Hareket Motoru</li>
+            <li><strong>Etkileşim:</strong> Yapay Zeka Gezi Asistanı, İlçe SWOT Modülleri &amp; Sinematik Rota Portali</li>
+            <li><strong>Erişim:</strong> Tam mobil uyumluluk ve azaltılmış hareket (reduced-motion) desteği</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <img id="chatbot-trigger" src="img/chatboticon.png" alt="Chatbot" data-cursor="ASİSTAN" style="position: fixed; bottom: 58px; right: 34px;" />
+  <div id="chatbot-popup" style="display: none;">
+    <div class="chatbot-header">
+      <h3><i class="fas fa-robot"></i> Gezi Asistanı</h3>
+      <button id="close-chatbot" type="button">×</button>
+    </div>
+    <div id="chatbox">
+      <div class="message bot-message">
+        Merhaba! Ben Beraber Gezelim'in yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?
+      </div>
+    </div>
+    <div class="chatbot-input-container">
+      <input type="text" id="userInput" placeholder="Bir soru sorun..." />
+      <button class="send-button" type="button" onclick="sendMessage()">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/ai-chatbot.js"></script>
+  <script src="js/golge-engine.js"></script>
+</body>
+</html>

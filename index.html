@@ -1,250 +1,626 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anasayfa</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" type="image/png" href="img/icon.png">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/chatbot.css">
-    <link rel="stylesheet" href="css/premium-style.css">
-    <link rel="preload" as="video" href="img/header-video-720.mp4" type="video/mp4">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beraber Gezelim — Denizli Sinematik Rota &amp; Kültür Portali</title>
+  <meta name="description" content="Denizli'nin travertenleri, antik kentleri, kanyonları, termal kaynakları ve yöresel mirası için sinematik keşif rehberi." />
+  <link rel="icon" type="image/png" href="img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Unbounded:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+  <link rel="stylesheet" href="css/golge-portal.css" />
 </head>
-<body>
-    <nav>
-        <a href="index.html">
-            <img src="img/icon.png" alt="Anasayfa İkonu" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;">
-            Anasayfa
-        </a>
-        <a href="nasilgiderim.html">Nasıl Giderim</a>
-      <a href="hakkinda.html">Hakkında</a>
-        <a href="termal-turizm.html">Termal Turizm</a>
-        <a href="iletisim.html">İletişim</a>
+<body class="is-loading">
+
+  <!-- 1. Açılış Perdesi (Curtain Preloader) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <span class="preloader-wordmark">BERABER GEZELİM</span>
+      <div class="preloader-bar"><div class="preloader-progress" id="preloaderProgress"></div></div>
+      <span class="preloader-caption">37.7765° K · 29.0864° D — DENİZLİ ROTA ARŞİVİ</span>
+    </div>
+  </div>
+
+  <!-- 2. Sayfa Geçiş Perdesi -->
+  <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
+
+  <!-- 3. Özel Dairesel Reticle İmleç -->
+  <div class="cursor-reticle" id="cursorReticle" aria-hidden="true">
+    <span class="cursor-dot"></span>
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- 4. 4 Köşeli Mimari Vizör HUD -->
+  <div class="hud-frame" id="hudFrame" data-theme="dark" aria-hidden="true">
+    <span class="hud-corner hud-tl"></span>
+    <span class="hud-corner hud-tr"></span>
+    <span class="hud-corner hud-bl"></span>
+    <span class="hud-corner hud-br"></span>
+    <div class="hud-telemetry">
+      <span id="hudSectionCode">00 / GİRİŞ</span>
+      <span class="hud-divider"></span>
+      <span id="hudScrollPct">00%</span>
+    </div>
+    <div class="hud-coords"><span>BERABER GEZELİM · 37.77°K 29.08°D</span></div>
+  </div>
+
+  <!-- 5. Uyarlanabilir Cam Üst Bar -->
+  <header class="site-header" id="siteHeader" data-theme="dark">
+    <a href="index.html" class="brand-mark" data-cursor="ANA SAHNE">
+      <span class="brand-mark-dot" aria-hidden="true"></span>
+      <span>BERABER GEZELİM</span>
+    </a>
+    <nav class="main-nav" aria-label="Ana gezinme">
+      <a href="index.html" class="is-current" data-cursor="GİT">Anasayfa</a>
+      <a href="nasilgiderim.html" data-cursor="GİT">Nasıl Giderim</a>
+      <a href="termal-turizm.html" data-cursor="GİT">Termal Turizm</a>
+      <a href="hakkinda.html" data-cursor="GİT">Hakkında</a>
+      <a href="iletisim.html" data-cursor="GİT">İletişim</a>
     </nav>
+    <div class="header-actions">
+      <a href="#rotalar" class="cta-pill header-cta-desktop" data-cursor="KEŞFET">Rotaları Keşfet →</a>
+      <button
+        type="button"
+        class="menu-burger"
+        id="menuBurger"
+        aria-label="Menüyü aç"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        data-cursor="MENÜ"
+      >
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
 
-    <header class="has-hero">
-      <section class="hero" style="position:relative;">
-        <!-- YouTube embed as background video (autoplay muted, loop via playlist param) -->
-        <div class="hero-iframe-wrap" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;z-index:0;">
-          <iframe
-            src="https://www.youtube.com/embed/LqRUELsltj4?autoplay=1&mute=1&controls=0&loop=1&playlist=LqRUELsltj4&modestbranding=1&rel=0&playsinline=1"
-            frameborder="0"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            style="position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;transform:translate(-50%,-50%);pointer-events:none;border:0;"
-          ></iframe>
-        </div>
-        <div class="hero-overlay" aria-hidden="true" style="position:relative;z-index:1;"></div>
-        <div class="hero-content" style="position:relative;z-index:2;">
-          <h1>Beraber Geziyoruz</h1>
-          <p>Denizli'nin en güzel noktalarını keşfedin!</p>
-        </div>
-      </section>
-    </header>
+  <!-- Mobil Çekmece -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="index.html">Anasayfa<span>01</span></a>
+    <a href="nasilgiderim.html">Nasıl Giderim<span>02</span></a>
+    <a href="termal-turizm.html">Termal Turizm<span>03</span></a>
+    <a href="hakkinda.html">Hakkında<span>04</span></a>
+    <a href="iletisim.html">İletişim<span>05</span></a>
+  </div>
 
-    <main>
-      <!-- Denizli Hakkında (Yeniden Tasarlandı) -->
-      <section id="hakkinda" class="about-section container">
-        <h2>Denizli Hakkında</h2>
-        <div class="about-inner">
-          <div class="about-media">
-            <img src="img/pamukkale_new.jpg" alt="Pamukkale travertenleri" loading="lazy">
-          </div>
+  <!-- ========================================================================
+       BÖLÜM 1 (DARK): 3 AŞAMALI YAPIŞKAN SİNEMATİK KAYDIRMA PORTALİ
+       ======================================================================== -->
+  <section class="portal-section" id="portal" data-hud-theme="dark" data-hud-label="00 / GİRİŞ">
+    <div class="portal-sticky">
 
-          <div class="about-content">
-            <p><strong>Denizli</strong>, Ege Bölgesi'nin iç kısımlarında yer alan; termal kaynakları, Pamukkale travertenleri, zengin tarihî mirası ve güçlü tekstil geleneğiyle tanınan bir ildir. Doğa ve kültür turizmi açısından birçok keşif noktası sunar.</p>
-
-            <p>Kısa tarihçe: Bölge antik çağlardan beri yerleşime açıktır; Hierapolis ve Laodikeia gibi antik kentlerle bağlantılıdır. Osmanlı döneminde ticaret ve zanaat gelişmiş, günümüzde turizm ve tekstil öne çıkan sektörler arasındadır.</p>
-
-            <h4>Öne çıkan özellikler</h4>
-            <ul class="about-highlights">
-              <li>Pamukkale ve Hierapolis antik kentleri</li>
-              <li>Termal kaplıcalar ve sağlık turizmi</li>
-              <li>Zengin el sanatları: havlu, kilim ve tekstil</li>
-              <li>Yerel lezzetler: Tavas baklavası, Honaz kirazı</li>
-            </ul>
-
-            <p class="about-cta">Öneri: Pamukkale'yi sabah erken saatlerde ziyaret edin; ardından Kaleiçi ve Çamlık'ı keşfetmek fotoğraf ve kalabalıktan kaçınmak için idealdir.</p>
-
-            <!-- Detaylı Bilgi butonu kaldırıldı: kullanıcının talebi üzerine -->
-          </div>
-        </div>
-      </section>
-
-      <!-- Meşhur Ürünler (görsel kartlar) -->
-      <section id="urunler" class="container" style="padding:30px 16px;">
-        <h2>Meşhur Ürünler</h2>
-        <div class="card-container">
-          <div class="card">
-            <img src="img/denizlitektsil.jpg" alt="Havlular" loading="lazy">
-            <h3>Havlular</h3>
-            <p>Denizli'nin kaliteli pamuk ve havlu üretimiyle ünlüdür. Yumuşak, emici havlular hediyelik ve ev kullanımı için popülerdir.</p>
-          </div>
-          <div class="card">
-            <img src="img/denizli-kilim.jpeg" alt="Kilim" loading="lazy">
-            <h3>Kilim</h3>
-            <p>El dokuması ve geleneksel motiflere sahip kilimler; çarşı ve atölyelerde özgün örnekleri bulunur.</p>
-          </div>
-          <div class="card">
-            <img src="img/denizlihorozuhediyelik.jpg" alt="Denizli Horoz Hediyelik" loading="lazy">
-            <h3>Denizli Horoz Hediyelik</h3>
-            <p>Şehrin simgesi horoz temalı hediyelik eşyalar ve magnetler; hatıra almak isteyenler için güzel seçenekler.</p>
-          </div>
-        </div>
-      </section>
-
-      <h2 style="text-align: center;">Popüler Destinasyonlar</h2>
-      <div class="card-container">
-        <div class="card">
-          <img src="img/pamukkale_new.jpg" alt="Pamukkale" loading="lazy">
-          <h3>Pamukkale</h3>
-          <p>Travertenleri ve doğal güzellikleriyle ünlü.</p>
-          <a href="pamukkale.html">Daha Fazla</a>
-        </div>
-        <div class="card">
-          <img src="img/kaleici.jpg" alt="Kaleiçi" loading="lazy">
-          <h3>Kaleiçi</h3>
-          <p>Tarihi dokusu ve eşsiz atmosferiyle keşfetmeye değer.</p>
-          <a href="kaleici.html">Daha Fazla</a>
-        </div>
-        <div class="card">
-          <img src="img/camlik.jpg" alt="Çamlık Parkı" loading="lazy">
-          <h3>Çamlık Parkı</h3>
-          <p>Doğa ile iç içe huzurlu bir kaçış noktası.</p>
-          <a href="camlik.html">Daha Fazla</a>
-        </div>
-        <div class="card">
-          <img src="img/kaklikmagrası.jpg" alt="Kaklık Mağarası" loading="lazy">
-          <h3>Kaklık Mağarası</h3>
-          <p>Yer altı oluşumları ve traverten görünümüyle ilginç bir durak.</p>
-          <a href="kaklikmagrası.html">Daha Fazla</a>
-        </div>
-        <div class="card">
-          <img src="img/teleferik.jpeg" alt="Teleferik" loading="lazy">
-          <h3>Teleferik</h3>
-          <p>Şehrin panoramik manzaralarını seyredeceğiniz teleferik hattı.</p>
-          <a href="teleferik.html">Daha Fazla</a>
-        </div>
-        <div class="card">
-          <img src="img/denizlihorozcamheykel.jpg" alt="Denizli Horoz" loading="lazy">
-          <h3>Denizli Horoz Heykeli</h3>
-          <p>Şehrin simgelerinden biri, fotoğraf noktası.</p>
-          <a href="denizli-horozcam-heykeli.html">Daha Fazla</a>
-        </div>
-      </div>
-
-      <!-- Yöresel Lezzetler -->
-      <section id="lezzetler" class="container" style="padding:30px 16px;">
-        <h2>Yöresel Lezzetler</h2>
-        <div class="card-container">
-          <div class="card">
-            <img src="img/denizlikebabi.webp" alt="Denizli Kebabı" loading="lazy">
-            <h3>Denizli Kebabı</h3>
-            <p>Yoğun aromalı, et ağırlıklı yerel kebap; şehir merkezindeki kebapçılarda ve Paşam yolu üzerindeki lokantalarda tadılabilir.</p>
-          </div>
-          
-          <div class="card">
-            <img src="img/honazkirazi.jpg" alt="Honaz Kirazı" loading="lazy">
-            <h3>Honaz Kirazı</h3>
-            <p>Denizli'nin meşhur kirazı; yaz aylarında pazarlarda taze olarak satılır, lezzeti ve aromasıyla bilinir.</p>
-          </div>
-          <div class="card">
-            <img src="img/tavasbaklavasi.jpg" alt="Tavas Baklavası" loading="lazy">
-            <h3>Tavas Baklavası</h3>
-            <p>Denizli'ye özgü, tava usulü hazırlanan baklava çeşidi; geleneksel tatlıcılarında tadılabilir.</p>
-          </div>
-          <div class="card">
-            <img src="img/camelifasulye.jpg" alt="Çameli Fasulye" loading="lazy">
-            <h3>Çameli Fasulye</h3>
-            <p>Çameli yöresine ait kuru fasulye çeşidi; yerel mutfakta öne çıkan lezzetlerden biridir.</p>
-          </div>
-          <div class="card">
-            <img src="img/kalebiberikurusu.jpg" alt="Kale Biberi Kurusu" loading="lazy">
-            <h3>Kale Biberi Kurusu</h3>
-            <p>Denizli'nin Kale ilçesine özgü kurutulmuş biber; yemeklere lezzet katan yöresel bir tat.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Nasıl Giderim (Geliştirilmiş - kısa sürelerle) -->
-      <section id="nasil" class="container" style="padding:30px 16px;">
-        <h2>Nasıl Giderim?</h2>
-        <div class="transport-grid">
-          <div class="transport-col">
-            <article class="transport-item">
-              <i class="fa-solid fa-plane"></i>
-              <h3>Uçak</h3>
-              <p>Denizli Çardak Havalimanı (DNZ) en yakın noktadır. Örnek süreler (yaklaşık): İstanbul'dan 1s 15dk; Ankara'dan ~1s 10dk; İzmir'den ~40–50dk (aktarmalı veya direkt uçuşlara göre değişir). Havalimanından şehir merkezine servis/taksi 30–40 dk sürer.</p>
-            </article>
-
-            <article class="transport-item">
-              <i class="fa-solid fa-bus"></i>
-              <h3>Otobüs</h3>
-              <p>Otogar, birçok ilden direkt sefer alır. Tahmini süreler: İstanbul'dan ~8–10 saat (güzergâha göre), İzmir'den ~3–4 saat, Ankara'dan ~6–7 saat. Gece otobüsleri ekonomik ve yaygındır.</p>
-            </article>
-
-            <article class="transport-item">
-              <i class="fa-solid fa-train"></i>
-              <h3>Tren</h3>
-              <p>Demiryolu ile bölgesel bağlantılar mevcuttur; örneğin Denizli'ye ulaşan bölgesel tren hatları üzerinden aktarma gerekebilir. Şehir içi ulaşıma otobüs veya taksi ile devam edilebilir.</p>
-            </article>
-
-            <article class="transport-item">
-              <i class="fa-solid fa-car"></i>
-              <h3>Özel Araç</h3>
-              <p>İzmir-Denizli ~3 saat; Ankara-Denizli ~4.5–5 saat; İstanbul-Denizli ~6.5–8 saat (trafik/güzergâha göre değişir). Turistik noktalarda ücretli otoparklar bulunur.</p>
-            </article>
-          </div>
-
-          <aside class="transport-aside">
-            <div class="map-embed">
-              <!-- Small map iframe; değiştirilebilir -->
-              <iframe src="https://www.google.com/maps?q=Denizli,Turkey&output=embed" style="border:0;width:100%;height:220px;" loading="lazy"></iframe>
+      <!-- Katman 1: Açılış Ufku -->
+      <div class="portal-layer layer-skyline" id="layerSkyline">
+        <img src="img/pamukkale_new.jpg" alt="Pamukkale Travertenleri" class="portal-img" />
+        <div class="layer-scrim"></div>
+        <div class="hero-intro-content" id="heroIntroContent">
+          <span class="micro-eyebrow">DENİZLİ · EGE KEŞİF &amp; KÜLTÜR PORTALİ</span>
+          <h1 class="hero-wordmark">BERABER<br />GEZELİM</h1>
+          <div class="hero-intro-bottom">
+            <p class="hero-subtitle"><em>Travertenlerden kanyonlara, antik kentlerden termal sulara — Denizli'nin en derin rotalarını keşfedin.</em></p>
+            <div class="scroll-cue">
+              <span class="scroll-cue-text">KEŞFETMEK İÇİN KAYDIRIN</span>
+              <span class="scroll-cue-line"></span>
             </div>
-
-            <div class="quick-tips">
-              <h4>Hızlı İpuçları</h4>
-              <ul>
-                <li><strong>En iyi dönem:</strong> İlkbahar (Nisan–Haziran) ve sonbahar (Eylül–Ekim) — Pamukkale için ideal.</li>
-                <li><strong>Şehir içi ulaşım:</strong> Dolmuş ve belediye otobüsleri ekonomik; taksi kısa mesafelerde pratik.</li>
-                <li><strong>Yanınıza alın:</strong> Rahat yürüyüş ayakkabısı (travertenlerde ve arkeolojik alanlarda faydalı).</li>
-                <li><strong>Daha fazla detay:</strong> <a href="nasilgiderim.html" class="highlight-link">Tam ulaşım rehberi</a> sayfasına bakın.</li>
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2024 Beraber Geziyoruz. Tüm hakları saklıdır.</p>
-    </footer>
-
-    
-
-    <!-- Chatbot iconu -->
-    <img id="chatbot-trigger" src="img/chatboticon.png" alt="Chatbot" style="width: 60px; height: 60px; position: fixed; bottom: 30px; right: 30px; cursor: pointer; z-index: 200;">
-
-    <!-- Chatbot kutusu -->
-    <div id="chatbot-popup" style="display:none;">
-      <div class="chatbot-header">
-        <h3><i class="fas fa-robot"></i> Gezi Asistanı</h3>
-        <button id="close-chatbot">x</button>
-      </div>
-      <div id="chatbox">
-        <div class="message bot-message">
-          Merhaba! Ben Beraber Gezelim'in yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?
+          </div>
         </div>
       </div>
-      <div class="chatbot-input-container">
-        <input type="text" id="userInput" placeholder="Bir soru sorun...">
-        <button class="send-button" onclick="sendMessage()">
-          <i class="fas fa-paper-plane"></i>
-        </button>
+
+      <!-- Katman 2: Derin Yakınlaşma -->
+      <div class="portal-layer layer-tower" id="layerTower">
+        <div class="tower-zoom-rig" id="towerZoomRig">
+          <img src="img/acipayamkanyonu.jpg" alt="Acıpayam Kanyonu" class="portal-img" />
+        </div>
+        <div class="layer-scrim"></div>
+        <div class="portal-copy" id="copyTower">
+          <span class="micro-eyebrow">SAHNE 02 · DOĞA &amp; MİRAS</span>
+          <h2 class="editorial-display">
+            <span class="display-sans">EGE'NİN</span>
+            <em class="display-serif">saklı rotaları.</em>
+          </h2>
+          <p class="portal-desc">
+            Hierapolis'in antik taşlarından Acıpayam Kanyonu'nun serin geçitlerine, yaylalardan yeraltı travertenlerine uzanan canlı bir coğrafya.
+          </p>
+        </div>
+      </div>
+
+      <!-- Katman 3: Diyafram Açılışı + Telemetri HUD -->
+      <div class="portal-layer layer-interior" id="layerInterior">
+        <div class="interior-aperture" id="interiorAperture">
+          <img src="img/kaklikmagrası.jpg" alt="Kaklık Mağarası Yeraltı Travertenleri" class="portal-img interior-parallax-img" id="interiorParallaxImg" />
+          <div class="layer-scrim"></div>
+        </div>
+        <div class="portal-copy copy-interior-mobile" id="copyInterior">
+          <span class="micro-eyebrow">SAHNE 03 · YERİNDE DENEYİM</span>
+          <h2 class="editorial-display">
+            <span class="display-sans">ŞEHRİ</span>
+            <em class="display-serif">adımlayın.</em>
+          </h2>
+          <div class="portal-actions">
+            <a href="#rotalar" class="cta-pill" data-cursor="KEŞFET">Rotaları İncele →</a>
+            <a href="termal-turizm.html" class="cta-pill cta-outline" data-cursor="TERMAL">Termal Turizm</a>
+          </div>
+        </div>
+        <div class="interior-specs-hud" id="interiorSpecsHud">
+          <div class="spec-line"><span class="spec-key">KOORDİNAT</span><span class="spec-val">37.77°K · 29.08°D</span></div>
+          <div class="spec-line"><span class="spec-key">ROTA ARŞİVİ</span><span class="spec-val">23+ DURAK</span></div>
+          <div class="spec-line"><span class="spec-key">KÜLTÜR MİRASI</span><span class="spec-val">UNESCO · PAMUKKALE</span></div>
+          <div class="spec-line"><span class="spec-key">TERMAL SEZON</span><span class="spec-val">4 MEVSİM AÇIK</span></div>
+        </div>
+      </div>
+
+      <!-- Sahne Atlama Seçicisi -->
+      <div class="portal-stepper" role="tablist" aria-label="Sahne seçici">
+        <button type="button" class="step-btn is-active" data-portal-step="0" data-cursor="SAHNE 01"><span>01</span> GİRİŞ</button>
+        <button type="button" class="step-btn" data-portal-step="0.46" data-cursor="SAHNE 02"><span>02</span> KANYON</button>
+        <button type="button" class="step-btn" data-portal-step="0.88" data-cursor="SAHNE 03"><span>03</span> KEŞFET</button>
       </div>
     </div>
-    <script src="js/ai-chatbot.js"></script>
-    <script src="js/hero-sync.js"></script>
-  <script src="js/premium-nav.js" defer></script>
+  </section>
+
+  <!-- ========================================================================
+       BÖLÜM 2 (DARK): KELİME KELİME AYDINLANAN MANİFESTO + 4 SÜTUN METRİK
+       ======================================================================== -->
+  <section class="manifesto-section" id="manifesto" data-hud-theme="dark" data-hud-label="01 / MANİFESTO">
+    <div class="gr-container">
+      <span class="micro-eyebrow">01 · KEŞİF MANİFESTOSU</span>
+      <p class="manifesto-text" id="manifestoText">
+        Denizli yalnızca beyaz travertenlerden ibaret değil; Hierapolis ve Laodikeia'nın antik hafızasını, şifalı termal sularını, yüksek yaylalarını, el dokuması zanaatını ve toplu taşımayla ulaşılabilir yirmi üçten fazla özgün rotayı tek bir arşivde buluşturuyoruz.
+      </p>
+
+      <div class="metrics-grid reveal-up">
+        <article class="metric-cell">
+          <span class="metric-val">23+</span>
+          <span class="metric-label">GEZİ ROTASI</span>
+          <p class="metric-desc">Kanyonlar, mağaralar, göller, antik yapılar ve şehir içi yürüyüş durakları.</p>
+        </article>
+        <article class="metric-cell">
+          <span class="metric-val">36°C+</span>
+          <span class="metric-label">TERMAL KAYNAKLAR</span>
+          <p class="metric-desc">Pamukkale, Karahayıt ve çevresinde yıl boyu sağlık ve kür olanakları.</p>
+        </article>
+        <article class="metric-cell">
+          <span class="metric-val">2200+</span>
+          <span class="metric-label">YILLIK MİRAS</span>
+          <p class="metric-desc">Antik çağlardan Osmanlı çarşılarına uzanan kesintisiz yerleşim ve zanaat.</p>
+        </article>
+        <article class="metric-cell">
+          <span class="metric-val">100%</span>
+          <span class="metric-label">TOPLU TAŞIMA ODAKLI</span>
+          <p class="metric-desc">Doğrulanmış DBB otobüs hatları, Otogar peronları ve tek tıkla Google Haritalar rotaları.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       BÖLÜM 3 (LIGHT — FİLDİŞİ #f4f1ea): OUTLINE MARQUEE + 01 / 02 VİTRİN
+       ======================================================================== -->
+  <section class="ivory-section" id="hakkinda" data-hud-theme="light" data-hud-label="02 / MİRAS & ZANAAT">
+
+    <!-- Vitrin 01: Denizli Hakkında -->
+    <div class="showcase-block seam-block">
+      <div class="bg-marquee-track" id="bgMarqueeTrack" aria-hidden="true">
+        <span>DENİZLİ · PAMUKKALE · HİERAPOLİS · LAODİKEİA · DENİZLİ · PAMUKKALE · </span>
+      </div>
+      <div class="gr-container seam-layout">
+        <div class="reveal-up">
+          <span class="micro-eyebrow">02 · ŞEHİR ARŞİVİ</span>
+          <h2 class="ivory-subtitle">Antik taşların ve sıcak suların <em>kesişim noktası.</em></h2>
+          <p class="showcase-body" style="margin-top: 1.2rem;">
+            Öneri: Pamukkale'yi sabah erken saatlerde ziyaret edin; ardından Kaleiçi ve Çamlık'ı keşfetmek fotoğraf ve kalabalıktan kaçınmak için idealdir.
+          </p>
+        </div>
+
+        <div class="seam-media-frame reveal-up" data-cursor="PAMUKKALE">
+          <img src="img/pamukkale_new.jpg" alt="Pamukkale Travertenleri" data-parallax="0.08" loading="lazy" />
+        </div>
+
+        <div class="reveal-up">
+          <span class="outline-numeral" aria-hidden="true">01</span>
+          <h3 class="showcase-title">DENİZLİ HAKKINDA</h3>
+          <p class="showcase-body">
+            <strong>Denizli</strong>, Ege Bölgesi'nin iç kısımlarında yer alan; termal kaynakları, Pamukkale travertenleri, zengin tarihî mirası ve güçlü tekstil geleneğiyle tanınan bir ildir.
+          </p>
+          <p class="showcase-body">
+            Bölge antik çağlardan beri yerleşime açıktır; Hierapolis ve Laodikeia gibi antik kentlerle bağlantılıdır. Osmanlı döneminde ticaret ve zanaat gelişmiş, günümüzde turizm ve tekstil öne çıkan sektörler olmuştur.
+          </p>
+          <ul class="ivory-list">
+            <li>Pamukkale ve Hierapolis antik kentleri</li>
+            <li>Termal kaplıcalar ve sağlık turizmi</li>
+            <li>Zengin el sanatları: havlu, kilim ve tekstil</li>
+            <li>Yerel lezzetler: Tavas baklavası, Honaz kirazı</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vitrin 02: Meşhur Ürünler & El Sanatları -->
+    <div class="showcase-block" id="urunler">
+      <div class="gr-container">
+        <div class="seam-layout">
+          <div class="reveal-up">
+            <span class="micro-eyebrow">02.B · ZANAAT &amp; DOKUMA</span>
+            <h2 class="ivory-subtitle">Tezgâhlardan dünyaya uzanan <em>pamuk ve motif.</em></h2>
+          </div>
+
+          <div class="seam-media-frame reveal-up" data-cursor="ZANAAT">
+            <img src="img/babadagdokuma.jpg" alt="Denizli Geleneksel Dokuma Tezgahı" data-parallax="-0.06" loading="lazy" />
+          </div>
+
+          <div class="reveal-up">
+            <span class="outline-numeral" aria-hidden="true">02</span>
+            <h3 class="showcase-title">MEŞHUR ÜRÜNLER</h3>
+            <p class="showcase-body">
+              Yüzyıllardır süren dokumacılık geleneği, doğal pamuk ipliği ve özgün Anadolu motifleri Denizli çarşılarında yaşamaya devam ediyor.
+            </p>
+            <a href="babadaglı.html" class="cta-pill cta-outline" data-cursor="ÇARŞI">Babadağlılar Çarşısı →</a>
+          </div>
+        </div>
+
+        <div class="ivory-cards-grid">
+          <article class="arch-card-ivory reveal-up" data-cursor="DOKUMA">
+            <div class="arch-card-media">
+              <img src="img/denizlitektsil.jpg" alt="Denizli Havluları" loading="lazy" />
+            </div>
+            <div class="arch-card-body">
+              <span class="arch-card-kicker">01 · TEKSTİL MİRASI</span>
+              <h3>Havlular</h3>
+              <p>Denizli kaliteli pamuk ve havlu üretimiyle ünlüdür. Yumuşak, emici havlular hediyelik ve ev kullanımı için ilk tercihtir.</p>
+            </div>
+          </article>
+
+          <article class="arch-card-ivory reveal-up" style="transition-delay: 80ms;" data-cursor="EL SANATI">
+            <div class="arch-card-media">
+              <img src="img/denizli-kilim.jpeg" alt="Denizli El Dokuması Kilim" loading="lazy" />
+            </div>
+            <div class="arch-card-body">
+              <span class="arch-card-kicker">02 · GELENEKSEL MOTİF</span>
+              <h3>Kilim</h3>
+              <p>El dokuması ve geleneksel motiflere sahip kilimler; tarihi çarşı ve yerel atölyelerde özgün örnekleriyle bulunur.</p>
+            </div>
+          </article>
+
+          <article class="arch-card-ivory reveal-up" style="transition-delay: 160ms;" data-cursor="SİMGE">
+            <div class="arch-card-media">
+              <img src="img/denizlihorozuhediyelik.jpg" alt="Denizli Horoz Hediyelik" loading="lazy" />
+            </div>
+            <div class="arch-card-body">
+              <span class="arch-card-kicker">03 · ŞEHRİN SİMGESİ</span>
+              <h3>Denizli Horoz Hediyelik</h3>
+              <p>Şehrin sembolü horoz temalı cam heykeller, el yapımı hatıra objeleri ve magnetler ziyaretçiler için seçkin anılar sunar.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       BÖLÜM 4 (DARK): HOVER-ÖNİZLEMELİ EDİTORYAL İNDEKS (POPÜLER DESTİNASYONLAR)
+       ======================================================================== -->
+  <section class="index-section" id="rotalar" data-hud-theme="dark" data-hud-label="03 / ROTALAR">
+    <div class="gr-container">
+      <div class="section-header-row reveal-up">
+        <div>
+          <span class="micro-eyebrow">03 · EDİTORYAL ROTA İNDEKSİ</span>
+          <h2 class="editorial-display">
+            <span class="display-sans">POPÜLER</span>
+            <em class="display-serif">destinasyonlar.</em>
+          </h2>
+        </div>
+        <a href="nasilgiderim.html" class="cta-pill cta-outline" data-cursor="TÜMÜ">Tüm 23+ Rotayı Gör →</a>
+      </div>
+
+      <div class="days-index-stage">
+        <ul class="day-index-list">
+          <li
+            class="day-index-row is-active"
+            tabindex="0"
+            data-cursor="İNCELE"
+            data-preview-img="img/pamukkale_new.jpg"
+            data-preview-code="01 · PAMUKKALE · UNESCO MİRASI"
+            data-preview-desc="Beyaz traverten terasları, antik Hierapolis tiyatrosu ve şifalı termal kaynaklarıyla dünyanın en benzersiz doğa harikası."
+            data-preview-href="pamukkale.html"
+          >
+            <span class="day-idx-num">01</span>
+            <div>
+              <h3 class="day-idx-title">PAMUKKALE</h3>
+              <span class="day-idx-meta">TRAVERTENLER · HİERAPOLİS · OTOBÜS 230 / PERON 76</span>
+            </div>
+            <span class="day-idx-arrow">↗</span>
+          </li>
+
+          <li
+            class="day-index-row"
+            tabindex="0"
+            data-cursor="İNCELE"
+            data-preview-img="img/kaleici.jpg"
+            data-preview-code="02 · KALEİÇİ · TARİHİ ÇARŞI"
+            data-preview-desc="Selçuklu'dan günümüze uzanan zanaat sokakları, bakırcılar, dokuma dükkânları ve şehrin canlı kalbi."
+            data-preview-href="kaleici.html"
+          >
+            <span class="day-idx-num">02</span>
+            <div>
+              <h3 class="day-idx-title">KALEİÇİ</h3>
+              <span class="day-idx-meta">TARİHİ DOKU · ÇARŞI · MERKEZ</span>
+            </div>
+            <span class="day-idx-arrow">↗</span>
+          </li>
+
+          <li
+            class="day-index-row"
+            tabindex="0"
+            data-cursor="İNCELE"
+            data-preview-img="img/camlik.jpg"
+            data-preview-code="03 · ÇAMLIK PARKI · ORMAN NEFESİ"
+            data-preview-desc="Şehrin hemen yanı başında çam kokulu yürüyüş parkurları, seyir alanları ve huzurlu bir doğa kaçış noktası."
+            data-preview-href="camlik.html"
+          >
+            <span class="day-idx-num">03</span>
+            <div>
+              <h3 class="day-idx-title">ÇAMLIK PARKI</h3>
+              <span class="day-idx-meta">DOĞA · YÜRÜYÜŞ · ŞEHİR İÇİ</span>
+            </div>
+            <span class="day-idx-arrow">↗</span>
+          </li>
+
+          <li
+            class="day-index-row"
+            tabindex="0"
+            data-cursor="İNCELE"
+            data-preview-img="img/kaklikmagrası.jpg"
+            data-preview-code="04 · KAKLIK MAĞARASI · YERALTI PAMUKKALESİ"
+            data-preview-desc="Tavan çökmesiyle gün ışığına kavuşan yeraltı traverten basamakları, kükürtlü termal sular ve eşsiz akustik."
+            data-preview-href="kaklikmagrası.html"
+          >
+            <span class="day-idx-num">04</span>
+            <div>
+              <h3 class="day-idx-title">KAKLIK MAĞARASI</h3>
+              <span class="day-idx-meta">JEOLOJİK MİRAS · HONAZ · DOĞA</span>
+            </div>
+            <span class="day-idx-arrow">↗</span>
+          </li>
+
+          <li
+            class="day-index-row"
+            tabindex="0"
+            data-cursor="İNCELE"
+            data-preview-img="img/teleferik.jpeg"
+            data-preview-code="05 · TELEFERİK · BAĞBAŞI YAYLASI"
+            data-preview-desc="1400 metre rakıma panoramik tırmanış; şehrin kuş bakışı manzarası ve dört mevsim serin yayla havası."
+            data-preview-href="teleferik.html"
+          >
+            <span class="day-idx-num">05</span>
+            <div>
+              <h3 class="day-idx-title">TELEFERİK</h3>
+              <span class="day-idx-meta">PANORAMA · 1400M RAKIM · YAYLA</span>
+            </div>
+            <span class="day-idx-arrow">↗</span>
+          </li>
+
+          <li
+            class="day-index-row"
+            tabindex="0"
+            data-cursor="İNCELE"
+            data-preview-img="img/denizlihorozcamheykel.jpg"
+            data-preview-code="06 · HOROZ CAM HEYKELİ · KENT SİMGESİ"
+            data-preview-desc="Denizli'nin ikonik simgesi cam horoz heykeli; kent meydanında modern sanat ve yerel kimliğin buluşma noktası."
+            data-preview-href="denizli-horozcam-heykeli.html"
+          >
+            <span class="day-idx-num">06</span>
+            <div>
+              <h3 class="day-idx-title">HOROZ HEYKELİ</h3>
+              <span class="day-idx-meta">KENT SİMGESİ · FOTOĞRAF · MERKEZ</span>
+            </div>
+            <span class="day-idx-arrow">↗</span>
+          </li>
+        </ul>
+
+        <aside class="preview-card reveal-up" id="previewCard">
+          <div class="preview-card-media">
+            <img id="previewImg" src="img/pamukkale_new.jpg" alt="Pamukkale" />
+          </div>
+          <div class="preview-card-footer">
+            <span class="preview-code" id="previewCode">01 · PAMUKKALE · UNESCO MİRASI</span>
+            <p class="preview-desc" id="previewDesc">
+              Beyaz traverten terasları, antik Hierapolis tiyatrosu ve şifalı termal kaynaklarıyla dünyanın en benzersiz doğa harikası.
+            </p>
+            <div style="margin-top: 0.7rem;">
+              <a href="pamukkale.html" id="previewLink" class="cta-pill" data-cursor="ROTA">Rota Detayına Git →</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       BÖLÜM 4.B (DARK): YÖRESEL LEZZETLER KOLEKSİYONU
+       ======================================================================== -->
+  <section class="index-section" id="lezzetler" data-hud-theme="dark" data-hud-label="04 / GASTRONOMİ">
+    <div class="gr-container">
+      <div class="section-header-row reveal-up">
+        <div>
+          <span class="micro-eyebrow">04 · ANADOLU MUTFAK ARŞİVİ</span>
+          <h2 class="editorial-display">
+            <span class="display-sans">YÖRESEL</span>
+            <em class="display-serif">lezzetler.</em>
+          </h2>
+        </div>
+        <a href="nasilgiderim.html" class="cta-pill cta-outline" data-cursor="ROTALAR">Tüm 23 Rota &amp; Ulaşım →</a>
+      </div>
+
+      <div class="dark-collection-grid">
+        <article class="arch-card-dark reveal-up" data-cursor="TAT">
+          <div class="arch-card-media">
+            <img src="img/denizlikebabi.webp" alt="Denizli Kebabı" loading="lazy" />
+          </div>
+          <div class="arch-card-body">
+            <span class="arch-card-kicker">01 · SAKIZ ODUNU FIRINI</span>
+            <h3>Denizli Kebabı</h3>
+            <p>Yoğun aromalı, kuzu etinden hazırlanan yerel kebap; şehir merkezindeki tarihi kebapçılarda taş fırında servis edilir.</p>
+          </div>
+        </article>
+
+        <article class="arch-card-dark reveal-up" style="transition-delay: 70ms;" data-cursor="TAT">
+          <div class="arch-card-media">
+            <img src="img/honazkirazi.jpg" alt="Honaz Kirazı" loading="lazy" />
+          </div>
+          <div class="arch-card-body">
+            <span class="arch-card-kicker">02 · COĞRAFİ İŞARET</span>
+            <h3>Honaz Kirazı</h3>
+            <p>Denizli'nin meşhur kirazı; yaz aylarında pazarlarda taze olarak satılır, iri tanesi ve yüksek aromasıyla bilinir.</p>
+          </div>
+        </article>
+
+        <article class="arch-card-dark reveal-up" style="transition-delay: 140ms;" data-cursor="TAT">
+          <div class="arch-card-media">
+            <img src="img/tavasbaklavasi.jpg" alt="Tavas Baklavası" loading="lazy" />
+          </div>
+          <div class="arch-card-body">
+            <span class="arch-card-kicker">03 · ZANAAT TATLISI</span>
+            <h3>Tavas Baklavası</h3>
+            <p>Denizli'ye özgü ince açılmış yufka ve yerel cevizle hazırlanan geleneksel tava usulü baklava çeşidi.</p>
+          </div>
+        </article>
+
+        <article class="arch-card-dark reveal-up" style="transition-delay: 210ms;" data-cursor="TAT">
+          <div class="arch-card-media">
+            <img src="img/camelifasulye.jpg" alt="Çameli Fasulye" loading="lazy" />
+          </div>
+          <div class="arch-card-body">
+            <span class="arch-card-kicker">04 · YAYLA HASADI</span>
+            <h3>Çameli Fasulye</h3>
+            <p>Yüksek rakımlı Çameli yaylalarında yetişen, ince kabuklu ve çabuk pişen yerel kuru fasulye çeşidi.</p>
+          </div>
+        </article>
+
+        <article class="arch-card-dark reveal-up" style="transition-delay: 280ms;" data-cursor="TAT">
+          <div class="arch-card-media">
+            <img src="img/kalebiberikurusu.jpg" alt="Kale Biberi Kurusu" loading="lazy" />
+          </div>
+          <div class="arch-card-body">
+            <span class="arch-card-kicker">05 · KALE YÖRESİ</span>
+            <h3>Kale Biberi Kurusu</h3>
+            <p>Denizli'nin Kale ilçesine özgü güneşte kurutulmuş aromatik biber; yerel yemeklere derinlik katan özgün tat.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       BÖLÜM 5 (SLATE #2f3d48): ULAŞIM & SEYAHAT PLANLAMA BANDI
+       ======================================================================== -->
+  <section class="slate-booking-section" id="nasil" data-hud-theme="dark" data-hud-label="05 / ULAŞIM">
+    <div class="gr-container buy">
+      <div class="reveal-up">
+        <span class="micro-eyebrow">05 · ULAŞIM &amp; ERİŞİM REHBERİ</span>
+        <h2 class="editorial-display">
+          <span class="display-sans">NASIL</span>
+          <em class="display-serif">giderim?</em>
+        </h2>
+        <p class="portal-desc">
+          Hava, demiryolu ve karayolu bağlantılarıyla Denizli'ye ve şehir içi toplu taşıma duraklarına kolayca ulaşın.
+        </p>
+
+        <div class="transport-spec-list">
+          <article class="transport-spec-item">
+            <i class="fa-solid fa-plane" aria-hidden="true"></i>
+            <h3>Uçak</h3>
+            <p>Denizli Çardak Havalimanı (DNZ): İstanbul ~1s 15dk, Ankara ~1s 10dk, İzmir ~45dk. Merkez servis/taksi 30–40 dk.</p>
+          </article>
+
+          <article class="transport-spec-item">
+            <i class="fa-solid fa-bus" aria-hidden="true"></i>
+            <h3>Otobüs</h3>
+            <p>Otogar tüm büyük şehirlerden direkt sefer alır. İstanbul ~8–10s, Ankara ~6–7s, İzmir ~3–4s; gece seferleri yaygındır.</p>
+          </article>
+
+          <article class="transport-spec-item">
+            <i class="fa-solid fa-train" aria-hidden="true"></i>
+            <h3>Tren</h3>
+            <p>İzmir–Denizli ve bölgesel demiryolu hatlarıyla doğrudan gar bağlantısı; gar önünden otobüs ve dolmuş erişimi.</p>
+          </article>
+
+          <article class="transport-spec-item">
+            <i class="fa-solid fa-car" aria-hidden="true"></i>
+            <h3>Özel Araç</h3>
+            <p>İzmir ~3s, Ankara ~4.5–5s, İstanbul ~6.5–8s. Tüm ana turistik noktalarda işaretli otopark alanları bulunur.</p>
+          </article>
+        </div>
+      </div>
+
+      <aside class="price-card reveal-up">
+        <div class="price-card-map">
+          <iframe
+            title="Denizli Haritası"
+            src="https://www.google.com/maps?q=Denizli,Turkey&output=embed"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <h4>HIZLI SEYAHAT İPUÇLARI</h4>
+        <ul>
+          <li><strong>En iyi dönem:</strong> İlkbahar (Nisan–Haziran) ve sonbahar (Eylül–Ekim) Pamukkale ve kanyonlar için idealdir.</li>
+          <li><strong>Şehir içi ulaşım:</strong> Belediye otobüsleri ve dolmuşlar ekonomik; kısa mesafelerde taksi pratiktir.</li>
+          <li><strong>Yanınıza alın:</strong> Travertenler ve antik kent yürüyüşleri için rahat tabanlı yürüyüş ayakkabısı.</li>
+        </ul>
+        <div class="portal-actions" style="margin-top: 0;">
+          <a href="nasilgiderim.html" class="cta-pill" data-cursor="REHBER">Tam Ulaşım Rehberi →</a>
+          <a href="termal-turizm.html" class="cta-pill cta-outline" data-cursor="TERMAL">Termal Turizm</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER (#0a0a0b): ANITSAL WORDMARK FOOTER
+       ======================================================================== -->
+  <footer class="site-footer" data-hud-theme="dark" data-hud-label="ARŞİV / SON">
+    <div class="gr-container">
+      <div class="footer-top-bar">
+        <span class="footer-meta">© 2026 BERABER GEZELİM · DENİZLİ KEŞİF &amp; KÜLTÜR PORTALİ</span>
+        <div class="footer-links">
+          <a href="index.html" data-cursor="GİT">Anasayfa</a>
+          <a href="nasilgiderim.html" data-cursor="GİT">Nasıl Giderim</a>
+          <a href="termal-turizm.html" data-cursor="GİT">Termal Turizm</a>
+          <a href="hakkinda.html" data-cursor="GİT">Hakkında</a>
+          <a href="iletisim.html" data-cursor="GİT">İletişim</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-monumental" aria-hidden="true">
+      <span>BERABER GEZELİM</span>
+    </div>
+  </footer>
+
+  <!-- Yapay Zeka Gezi Asistanı (Chatbot) -->
+  <img id="chatbot-trigger" src="img/chatboticon.png" alt="Gezi Asistanı" data-cursor="ASİSTAN" style="position: fixed; bottom: 58px; right: 34px;" />
+  <div id="chatbot-popup" style="display: none;">
+    <div class="chatbot-header">
+      <h3><i class="fas fa-robot"></i> Gezi Asistanı</h3>
+      <button id="close-chatbot" type="button" aria-label="Asistanı kapat">×</button>
+    </div>
+    <div id="chatbox">
+      <div class="message bot-message">
+        Merhaba! Ben Beraber Gezelim'in yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?
+      </div>
+    </div>
+    <div class="chatbot-input-container">
+      <input type="text" id="userInput" placeholder="Bir soru sorun..." />
+      <button class="send-button" type="button" onclick="sendMessage()" aria-label="Gönder">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/ai-chatbot.js"></script>
+  <script src="js/golge-engine.js"></script>
 </body>
-  </html>
+</html>

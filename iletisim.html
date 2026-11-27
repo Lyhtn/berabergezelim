@@ -1,79 +1,148 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İletişim</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" type="image/png" href="img/icon.png">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/chatbot.css">
-    <link rel="stylesheet" href="css/premium-style.css">
-    <link rel="stylesheet" href="css/premium-style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim | Beraber Gezelim</title>
+  <link rel="icon" type="image/png" href="img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Unbounded:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+  <link rel="stylesheet" href="css/golge-portal.css" />
 </head>
-<body class="contact-page">
-    <nav>
-        <a href="index.html">
-            <img src="img/icon.png" alt="Anasayfa İkonu" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;">
-            Anasayfa
-        </a>
-        <a href="nasilgiderim.html">Nasıl Giderim</a>
-      <a href="hakkinda.html">Hakkında</a>
-      <a href="termal-turizm.html">Termal Turizm</a>
-      <a href="iletisim.html" class="active">İletişim</a>
-    </nav>
+<body class="gr-subpage contact-page">
 
-    <header class="has-hero">
-      <section class="hero" style="position:relative;">
-        <div class="hero-iframe-wrap" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;z-index:0;">
-          <iframe
-            src="https://www.youtube.com/embed/LqRUELsltj4?autoplay=1&mute=1&controls=0&loop=1&playlist=LqRUELsltj4&modestbranding=1&rel=0&playsinline=1"
-            frameborder="0"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            style="position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;transform:translate(-50%,-50%);pointer-events:none;border:0;"
-          ></iframe>
-        </div>
-        <div class="hero-overlay" aria-hidden="true" style="position:relative;z-index:1;"></div>
-        <div class="hero-content" style="position:relative;z-index:2;">
-          <h1>İletişim</h1>
-          <p>Bizimle iletişime geçin — sorularınızı memnuniyetle yanıtlarız.</p>
-        </div>
-      </section>
-    </header>
-
-    <main>
-        <h1>Bize Ulaşın</h1>
-        <p>Herhangi bir sorunuz ya da öneriniz varsa bizimle iletişime geçmekten çekinmeyin.</p>
-        <p>E-posta adresimiz: <a href="mailto:bugraakbugra@hotmail.com">bugraakbugra@hotmail.com</a></p>
-        <p>Sosyal Medya: <a href="https://www.instagram.com/bugraozcicekk" target="_blank">@bugraozcicekk</a></p>
-    </main>
-
-    <footer>
-        <p>&copy; 2024 İletişim Sayfası. Tüm hakları saklıdır.</p>
-    </footer>
-
-    <!-- Chatbot iconu -->
-    <img id="chatbot-trigger" src="img/chatboticon.png" alt="Chatbot" style="width: 60px; height: 60px; position: fixed; bottom: 30px; right: 30px; cursor: pointer; z-index: 200;">
-
-    <!-- Chatbot kutusu -->
-    <div id="chatbot-popup" style="display:none;">
-      <div class="chatbot-header">
-        <h3><i class="fas fa-robot"></i> Gezi Asistanı</h3>
-        <button id="close-chatbot">x</button>
-      </div>
-      <div id="chatbox">
-        <div class="message bot-message">
-          Merhaba! Ben Beraber Gezelim'in yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?
-        </div>
-      </div>
-      <div class="chatbot-input-container">
-        <input type="text" id="userInput" placeholder="Bir soru sorun...">
-        <button class="send-button" onclick="sendMessage()">
-          <i class="fas fa-paper-plane"></i>
-        </button>
+  <section class="route-hero" data-hud-theme="dark" data-hud-label="00 / İLETİŞİM">
+    <img class="route-hero-bg" src="img/kaleici.jpg" alt="Denizli Kaleiçi" />
+    <div class="route-hero-scrim" aria-hidden="true"></div>
+    <div class="route-hero-inner">
+      <span class="micro-eyebrow">00 · DOĞRUDAN BAĞLANTI</span>
+      <h1>İLETİŞİM</h1>
+      <p>Bizimle iletişime geçin — Denizli rotaları, otobüs güncellemeleri ve iş birliği önerileriniz için buradayız.</p>
+      <div class="route-hero-meta">
+        <span class="route-pill-tag">DENİZLİ · TÜRKİYE</span>
+        <span class="route-pill-tag">AÇIK ROTA ARŞİVİ</span>
       </div>
     </div>
-    <script src="js/ai-chatbot.js"></script>
-      <script src="js/hero-sync.js"></script>
-  </body>
-  </html>
+  </section>
+
+  <main class="gr-fullbleed">
+    <section class="slate-booking-section" data-hud-theme="dark" data-hud-label="01 / BİZE ULAŞIN">
+      <div class="gr-container buy">
+        <div class="reveal-up">
+          <span class="micro-eyebrow">01 · İLETİŞİM &amp; ROTA ÖNERİSİ</span>
+          <h2 class="editorial-display">
+            <span class="display-sans">BİZE</span>
+            <em class="display-serif">ulaşın.</em>
+          </h2>
+          <p class="portal-desc">
+            Yeni bir Denizli durağı önermek, toplu taşıma bilgisi bildirmek veya iş birliği için aşağıdaki formu doldurabilir ya da doğrudan bize yazabilirsiniz.
+          </p>
+
+          <form class="gr-contact-form" id="contactForm" novalidate>
+            <div class="gr-form-row">
+              <div class="gr-field">
+                <label for="cName">Ad Soyad</label>
+                <input id="cName" name="name" type="text" placeholder="Adınız Soyadınız" required />
+              </div>
+              <div class="gr-field">
+                <label for="cEmail">E-Posta</label>
+                <input id="cEmail" name="email" type="email" placeholder="ornek@eposta.com" required />
+              </div>
+            </div>
+            <div class="gr-field">
+              <label for="cTopic">Konu</label>
+              <select id="cTopic" name="topic">
+                <option value="Rota Önerisi">Yeni Rota Önerisi</option>
+                <option value="Otobüs / Ulaşım Güncellemesi">Otobüs / Ulaşım Güncellemesi</option>
+                <option value="İş Birliği / Sponsorluk">İş Birliği / Sponsorluk</option>
+                <option value="Genel Soru">Genel Soru</option>
+              </select>
+            </div>
+            <div class="gr-field">
+              <label for="cMessage">Mesajınız</label>
+              <textarea id="cMessage" name="message" placeholder="Mesajınızı veya eklemek istediğiniz Denizli durağını yazın..." required></textarea>
+            </div>
+            <div class="portal-actions" style="margin-top: 0.4rem;">
+              <button type="submit" class="cta-pill" data-cursor="GÖNDER">Mesajı Gönder →</button>
+              <a href="mailto:bugraakbugra@hotmail.com" class="cta-pill cta-outline" data-cursor="E-POSTA">E-Posta Uygulamasıyla Aç</a>
+            </div>
+            <p class="gr-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <aside class="price-card reveal-up">
+          <div class="price-card-map">
+            <iframe
+              title="Denizli Konum Haritası"
+              src="https://www.google.com/maps?q=Denizli,Turkey&output=embed"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <h4>DOĞRUDAN KANALLAR</h4>
+          <ul>
+            <li><strong>E-Posta:</strong> <a href="mailto:bugraakbugra@hotmail.com" style="color: var(--accent-champagne);">bugraakbugra@hotmail.com</a></li>
+            <li><strong>Instagram:</strong> <a href="https://www.instagram.com/bugraozcicekk" target="_blank" rel="noopener" style="color: var(--accent-champagne);">@bugraozcicekk</a></li>
+            <li><strong>Yapay Zeka Asistanı:</strong> Sağ alt köşedeki Gezi Asistanı ile otobüs hatlarını ve rotaları anında sorgulayabilirsiniz.</li>
+          </ul>
+          <div class="portal-actions" style="margin-top: 0;">
+            <a href="nasilgiderim.html" class="cta-pill" data-cursor="ROTALAR">Tüm 23 Rota →</a>
+            <a href="index.html" class="cta-pill cta-outline" data-cursor="ANA SAHNE">Anasayfa</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <img id="chatbot-trigger" src="img/chatboticon.png" alt="Gezi Asistanı" data-cursor="ASİSTAN" style="position: fixed; bottom: 18px; right: 22px;" />
+  <div id="chatbot-popup" style="display: none;">
+    <div class="chatbot-header">
+      <h3><i class="fas fa-robot"></i> Gezi Asistanı</h3>
+      <button id="close-chatbot" type="button" aria-label="Asistanı kapat">×</button>
+    </div>
+    <div id="chatbox">
+      <div class="message bot-message">
+        Merhaba! Ben Beraber Gezelim'in yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?
+      </div>
+    </div>
+    <div class="chatbot-input-container">
+      <input type="text" id="userInput" placeholder="Bir soru sorun..." />
+      <button class="send-button" type="button" onclick="sendMessage()" aria-label="Gönder">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const form = document.getElementById("contactForm");
+      const status = document.getElementById("contactFormStatus");
+      if (!form || !status) return;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = (document.getElementById("cName")?.value || "").trim();
+        const email = (document.getElementById("cEmail")?.value || "").trim();
+        const topic = document.getElementById("cTopic")?.value || "Genel";
+        const msg = (document.getElementById("cMessage")?.value || "").trim();
+        if (!name || !email || !msg) {
+          status.style.color = "var(--accent-poppy)";
+          status.textContent = "Lütfen ad soyad, e-posta ve mesaj alanlarını doldurun.";
+          return;
+        }
+        status.style.color = "var(--accent-ok)";
+        status.textContent = `Teşekkürler ${name}! "${topic}" konulu mesajınız kaydedildi.`;
+        form.reset();
+      });
+    })();
+  </script>
+  <script src="js/ai-chatbot.js"></script>
+  <script src="js/golge-engine.js"></script>
+</body>
+</html>

@@ -1,71 +1,224 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Uçari Göleti - Nasıl Gidilir?</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="icon" type="image/png" href="img/icon.png">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/chatbot.css">
-  <link rel="stylesheet" href="css/premium-style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uçarı Göleti — Nasıl Giderim? | Beraber Gezelim</title>
+  <meta name="description" content="Uçarı Göleti gezi rehberi, Denizli otobüs ve toplu taşıma hatları, Google Haritalar ulaşım rotası ve ziyaret ipuçları." />
+  <link rel="icon" type="image/png" href="img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Unbounded:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+  <link rel="stylesheet" href="css/golge-portal.css" />
 </head>
-<body>
-  <nav>
-    <a href="index.html">
-      <img src="img/icon.png" alt="Anasayfa İkonu" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;">
-      Anasayfa
-    </a>
-    <a href="nasilgiderim.html">Nasıl Giderim</a>
-  <a href="hakkinda.html">Hakkında</a>
-  <a href="termal-turizm.html">Termal Turizm</a>
-  <a href="iletisim.html">İletişim</a>
-  </nav>
-  <script src="js/hero-sync.js"></script>
+<body class="gr-subpage">
 
-  <header class="has-hero">
-    <section class="hero" style="position:relative;">
-      <div class="hero-iframe-wrap" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;z-index:0;">
-        <iframe
-          src="https://www.youtube.com/embed/LqRUELsltj4?autoplay=1&mute=1&controls=0&loop=1&playlist=LqRUELsltj4&modestbranding=1&rel=0&playsinline=1"
-          frameborder="0"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          style="position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;transform:translate(-50%,-50%);pointer-events:none;border:0;"
-        ></iframe>
-      </div>
-      <div class="hero-overlay" aria-hidden="true" style="position:relative;z-index:1;"></div>
-      <div class="hero-content" style="position:relative;z-index:2;">
-        <h1>Uçari Göleti</h1>
-        <p>Gölet çevresinde dinlenme ve doğa etkinlikleri.</p>
-      </div>
-    </section>
-  </header>
-  <main>
-    <div class="destination">
-  <img class="responsive-img" src="img/ucari-goleti.jpg" alt="Uçari Göleti" loading="lazy">
-      <div class="content">
-        <h1>Uçari Göleti</h1>
-        <p>
-          Uçari Göleti, göl çevresindeki doğal dokusu, yürüyüş yolları ve dinlenme alanları ile doğa etkinlikleri için hoş bir noktadır. Gölet çevresinde kuş gözlemi ve küçük keşifler yapmak mümkündür.
-        </p>
-        <p>
-          Bölge, özellikle hafta sonları yerel aileler tarafından tercih edilir; sakin bir ziyaret için hafta içi sabah saatlerini düşünebilirsiniz.
-        </p>
-        <h2>Ulaşım</h2>
-        <ul>
-          <li><strong>Araba:</strong> Göl kenarına ulaşım araçla kolaydır; park yerleri mevcuttur ancak yoğun günlerde dolabilir.</li>
-          <li><strong>Toplu taşıma:</strong> Doğrudan hatlar sınırlı olabilir; en yakın yerleşim yerine gelip kısa yürüyüş gerekebilir.</li>
-          <li><strong>Yürüyüş/Bisiklet:</strong> Kısa mesafeler için uygun patikalar vardır.</li>
-        </ul>
-        <h2>İpuçları</h2>
-        <ul>
-          <li>Piknik yapacaksanız çöpünüzü geri götürmeyi unutmayın; doğal alanların korunması önemlidir.</li>
-          <li>Gün batımı manzaraları fotoğrafçılar için cazip olabilir.</li>
-        </ul>
+  <!-- Sinematik Rota Hero -->
+  <section class="route-hero" data-hud-theme="dark" data-hud-label="00 / UÇARI GÖLETİ">
+    <img class="route-hero-bg" src="img/ucari-goleti.jpg" alt="Uçarı Göleti" />
+    <div class="route-hero-scrim" aria-hidden="true"></div>
+    <div class="route-hero-inner">
+      <span class="micro-eyebrow">ROTA 23 · GÖLET · DOĞA & PİKNİK</span>
+      <h1>UÇARI GÖLETİ</h1>
+      <p>Ormanlık yamaçların yansıdığı sakin gölet kıyısı, yürüyüş patikaları ve gün batımı fotoğrafçılığı.</p>
+      <div class="route-hero-meta">
+        <span class="route-pill-tag"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Denizli · Kırsal Doğa</span>
+        <span class="route-pill-tag"><i class="fa-solid fa-bus" aria-hidden="true"></i> OTOGAR İLÇE MİNİBÜSLERİ + YÜRÜYÜŞ</span>
+        <span class="route-pill-tag"><i class="fa-regular fa-clock" aria-hidden="true"></i> ~40–55 dk</span>
       </div>
     </div>
+  </section>
+
+  <main class="gr-fullbleed">
+
+    <!-- BÖLÜM 1 (FİLDİŞİ #f4f1ea): KEŞİF DOSYASI & İPUÇLARI -->
+    <section class="ivory-section" id="kesif" data-hud-theme="light" data-hud-label="01 / KEŞİF DOSYASI">
+      <div class="showcase-block">
+        <div class="bg-marquee-track" id="bgMarqueeTrack" aria-hidden="true">
+          <span>UÇARI GÖLETİ · DENİZLİ · BERABER GEZELİM · UÇARI GÖLETİ · DENİZLİ · </span>
+        </div>
+        <div class="gr-container seam-layout">
+          <div class="reveal-up">
+            <span class="micro-eyebrow">01 · ROTA DOSYASI</span>
+            <h2 class="ivory-subtitle">Yamaçların suya yansıdığı <em>sakin gölet kıyısı.</em></h2>
+            <p class="showcase-body" style="margin-top: 1.2rem;">
+              Toplu taşıma hatları, en yakın durak bilgisi ve canlı Google Haritalar güzergâhı hemen aşağıdaki ulaşım bandında yer alır.
+            </p>
+            <div style="margin-top: 1.4rem;">
+              <a href="#ulasim" class="cta-pill cta-outline" data-cursor="ULAŞIM">Otobüs &amp; Harita Bilgisi ↓</a>
+            </div>
+          </div>
+
+          <div class="seam-media-frame reveal-up" data-cursor="UÇARI GÖLETİ">
+            <img src="img/ucari-goleti.jpg" alt="Uçarı Göleti" data-parallax="0.08" loading="lazy" />
+          </div>
+
+          <div class="reveal-up">
+            <span class="outline-numeral" aria-hidden="true">23</span>
+            <h3 class="showcase-title">UÇARI GÖLETİ</h3>
+            <p class="showcase-body">Uçarı Göleti, çamlık yamaçların çevrelediği berrak su yüzeyi, sakin kıyı patikaları ve sessiz atmosferiyle hafta sonu doğa yürüyüşü ve piknik için tercih edilen huzurlu bir dinlenme noktasıdır.</p>
+            <p class="showcase-body">Özellikle gün doğumu ve gün batımı saatlerinde göl yüzeyine düşen dağ yansımaları doğa fotoğrafçıları için etkileyici kareler oluşturur.</p>
+            <ul class="ivory-list">
+              <li>Hafta sonları yerel aileler tarafından tercih edilir; tam sessizlik için hafta içi sabah saatleri idealdir.</li>
+              <li>Gölet çevresinde işletme bulunmadığından içme suyu, yiyecek ve çöp poşetinizi yanınızda getirin.</li>
+              <li>Gölet çevresindeki toprak patikalarda yürüyüş için rahat spor ayakkabı tercih edin.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 2 (SLATE #2f3d48): GERÇEK DENİZLİ OTOBÜS HATLARI & GOOGLE HARİTALAR -->
+    <section class="slate-booking-section" id="ulasim" data-hud-theme="dark" data-hud-label="02 / NASIL GİDERİM?">
+      <div class="gr-container buy">
+        <div class="reveal-up">
+          <span class="micro-eyebrow">02 · TOPLU TAŞIMA &amp; GÜZERGÂH</span>
+          <h2 class="editorial-display">
+            <span class="display-sans">NASIL</span>
+            <em class="display-serif">giderim?</em>
+          </h2>
+          <p class="portal-desc">
+            Denizli Büyükşehir Belediyesi otobüs hatları, ilçe minibüs kalkış noktaları ve Google Haritalar canlı toplu taşıma yönlendirmesi:
+          </p>
+
+          <div class="transport-spec-list">
+            <article class="transport-spec-item">
+              <i class="fa-solid fa-bus" aria-hidden="true"></i>
+              <h3>Otobüs &amp; Minibüs Hatları</h3>
+              <p>Denizli Otogarı ilçe peronlarından bölge yönüne hareket eden ilçe minibüsleriyle en yakın yerleşime ulaşılır.</p>
+            </article>
+
+            <article class="transport-spec-item">
+              <i class="fa-solid fa-signs-post" aria-hidden="true"></i>
+              <h3>İniş &amp; Aktarma Noktası</h3>
+              <p>Gölet kenarına doğrudan belediye otobüsü yoktur; en yakın yerleşim merkezinden taksi veya kısa doğa yürüyüşüyle devam edilir.</p>
+            </article>
+
+            <article class="transport-spec-item">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <h3>Süre &amp; Sefer Sıklığı</h3>
+              <p>İlçe minibüsleri gün içi belirli saatlerde hareket eder; özel araçla yaklaşık 45–55 dakikada ulaşılır.</p>
+            </article>
+
+            <article class="transport-spec-item">
+              <i class="fa-solid fa-car" aria-hidden="true"></i>
+              <h3>Özel Araç &amp; Park</h3>
+              <p>Özel araçla gölet kıyısına yakın alana kadar gidilebilir; kıyı çevresinde doğal park alanları mevcuttur.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="price-card reveal-up">
+          <div class="price-card-map">
+            <iframe
+              title="Uçarı Göleti Haritası"
+              src="https://www.google.com/maps?q=Ucari%20Goleti%2C%20Denizli&output=embed"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <h4>CANLI ROTA &amp; DURAK ÖZETİ</h4>
+          <ul>
+            <li><strong>Ana Hat / Peron:</strong> OTOGAR İLÇE MİNİBÜSLERİ + YÜRÜYÜŞ</li>
+            <li><strong>En Yakın Durak:</strong> En Yakın İlçe Garajı (aktarmalı)</li>
+            <li><strong>Tahmini Süre:</strong> ~40–55 dk (merkezden)</li>
+            <li><strong>Canlı Otobüs Takibi:</strong> <a href="https://ulasim.denizli.bel.tr" target="_blank" rel="noopener" style="color: var(--accent-champagne); text-decoration: underline;">ulasim.denizli.bel.tr ↗</a></li>
+          </ul>
+          <div class="portal-actions" style="margin-top: 0;">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Ucari%20Goleti%2C%20Denizli&travelmode=transit" target="_blank" rel="noopener" class="cta-pill" data-cursor="HARİTA">Google Haritalar Otobüs Rotası →</a>
+            <a href="nasilgiderim.html" class="cta-pill cta-outline" data-cursor="ROTALAR">Tüm Rotalar</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3 (DARK): SIRADAKİ ROTALAR -->
+    <section class="index-section" data-hud-theme="dark" data-hud-label="03 / DİĞER ROTALAR">
+      <div class="gr-container">
+        <div class="section-header-row reveal-up">
+          <div>
+            <span class="micro-eyebrow">03 · KEŞFE DEVAM ET</span>
+            <h2 class="editorial-display">
+              <span class="display-sans">SIRADAKİ</span>
+              <em class="display-serif">duraklar.</em>
+            </h2>
+          </div>
+          <a href="nasilgiderim.html" class="cta-pill cta-outline" data-cursor="ARŞİV">Tüm 23 Rotayı Gör →</a>
+        </div>
+
+        <div class="dark-collection-grid">
+        <article class="arch-card-dark reveal-up" style="transition-delay: 0ms;" data-cursor="İNCELE">
+          <a href="pamukkale.html" style="display:flex;flex-direction:column;height:100%;">
+            <div class="arch-card-media">
+              <img src="img/pamukkale_new.jpg" alt="Pamukkale" loading="lazy" />
+            </div>
+            <div class="arch-card-body">
+              <span class="arch-card-kicker">01 · UNESCO MİRASI · TERMAL</span>
+              <h3>Pamukkale</h3>
+              <p>Beyaz traverten terasları, antik Hierapolis tiyatrosu ve şifalı termal kaynaklarıyla dünyanın en benzersiz doğa harikası.</p>
+              <span class="route-transit-tag"><i class="fa-solid fa-bus" aria-hidden="true"></i> OTOBÜS 230 · OTOGAR PERON 76</span>
+            </div>
+          </a>
+        </article>
+        <article class="arch-card-dark reveal-up" style="transition-delay: 80ms;" data-cursor="İNCELE">
+          <a href="kaleici.html" style="display:flex;flex-direction:column;height:100%;">
+            <div class="arch-card-media">
+              <img src="img/kaleici.jpg" alt="Kaleiçi" loading="lazy" />
+            </div>
+            <div class="arch-card-body">
+              <span class="arch-card-kicker">02 · TARİHİ ÇARŞI · MERKEZ</span>
+              <h3>Kaleiçi</h3>
+              <p>Selçuklu'dan günümüze uzanan zanaat sokakları, bakırcılar, baharatçılar ve Denizli'nin yaşayan tarihi kalbi.</p>
+              <span class="route-transit-tag"><i class="fa-solid fa-bus" aria-hidden="true"></i> OTOBÜS 110 · 120 · 140 · 460</span>
+            </div>
+          </a>
+        </article>
+        <article class="arch-card-dark reveal-up" style="transition-delay: 160ms;" data-cursor="İNCELE">
+          <a href="camlik.html" style="display:flex;flex-direction:column;height:100%;">
+            <div class="arch-card-media">
+              <img src="img/camlik.jpg" alt="Çamlık Parkı" loading="lazy" />
+            </div>
+            <div class="arch-card-body">
+              <span class="arch-card-kicker">03 · ŞEHİR ORMANI · DOĞA</span>
+              <h3>Çamlık Parkı</h3>
+              <p>Kızılçam ağaçlarının gölgesinde yürüyüş parkurları, gölet çevresi ve şehrin hemen yanı başında serin bir nefes.</p>
+              <span class="route-transit-tag"><i class="fa-solid fa-bus" aria-hidden="true"></i> OTOBÜS 120 · 250 · 300 · 350</span>
+            </div>
+          </a>
+        </article>
+        </div>
+      </div>
+    </section>
+
   </main>
-  <footer><p>&copy; 2024 Uçari Göleti.</p></footer>
+
+  <footer></footer>
+
+  <!-- Yapay Zeka Gezi Asistanı (Chatbot) -->
+  <img id="chatbot-trigger" src="img/chatboticon.png" alt="Gezi Asistanı" data-cursor="ASİSTAN" style="position: fixed; bottom: 58px; right: 34px;" />
+  <div id="chatbot-popup" style="display: none;">
+    <div class="chatbot-header">
+      <h3><i class="fas fa-robot"></i> Gezi Asistanı</h3>
+      <button id="close-chatbot" type="button" aria-label="Asistanı kapat">×</button>
+    </div>
+    <div id="chatbox">
+      <div class="message bot-message">
+        Merhaba! Ben Beraber Gezelim'in yapay zeka asistanıyım. Uçarı Göleti ulaşımı veya diğer Denizli rotaları hakkında soru sorabilirsiniz.
+      </div>
+    </div>
+    <div class="chatbot-input-container">
+      <input type="text" id="userInput" placeholder="Bir soru sorun..." />
+      <button class="send-button" type="button" onclick="sendMessage()" aria-label="Gönder">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
   <script src="js/ai-chatbot.js"></script>
+  <script src="js/golge-engine.js"></script>
 </body>
 </html>
