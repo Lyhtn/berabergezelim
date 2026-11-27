@@ -82,7 +82,16 @@ body.is-loading {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
+}
+
+/* Leaflet karo/marker görsellerinin global img kurallarıyla bozulmasını engelle */
+.leaflet-container img.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+  max-width: none !important;
+  height: auto !important;
 }
 
 a {
@@ -3460,6 +3469,483 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
 
 .live-weather-strip.is-ivory .live-weather-tip {
   color: var(--text-dark);
+}
+
+.live-weather-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.56rem 0.9rem;
+  background: rgba(108, 194, 207, 0.14);
+  border: 1px solid rgba(108, 194, 207, 0.52);
+  color: var(--accent-mineral);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+}
+
+.live-weather-action:hover {
+  background: var(--accent-mineral);
+  border-color: var(--accent-mineral);
+  color: #100f0e;
+  transform: translateY(-1px);
+}
+
+.live-weather-strip.is-ivory .live-weather-action {
+  background: rgba(150, 73, 36, 0.1);
+  border-color: rgba(150, 73, 36, 0.36);
+  color: var(--accent-bronze-light);
+}
+
+.live-weather-strip.is-ivory .live-weather-action:hover {
+  background: var(--accent-bronze-light);
+  border-color: var(--accent-bronze-light);
+  color: #fffdf9;
+}
+
+/* ---------- Hazır Küratörlü Gezi Paketleri ---------- */
+.curated-packs-wrap {
+  margin: 0 0 1.6rem;
+}
+
+.curated-packs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.curated-packs-head span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-champagne);
+}
+
+.curated-packs-head small {
+  font-size: 0.78rem;
+  color: var(--text-muted-dark);
+}
+
+.curated-packs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.curated-pack-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1.05rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--hairline-dark);
+  border-top: 2px solid var(--accent-champagne);
+  transition: border-color 0.24s ease, transform 0.24s var(--ease-expo), background-color 0.24s ease;
+}
+
+.curated-pack-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(220, 142, 98, 0.58);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.curated-pack-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent-mineral);
+  margin-bottom: 0.28rem;
+}
+
+.curated-pack-card h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-light);
+}
+
+.curated-pack-desc {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--text-muted-dark);
+}
+
+.curated-pack-stops {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  line-height: 1.5;
+  color: rgba(246, 242, 234, 0.68);
+}
+
+.curated-pack-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.curated-pack-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.54rem 0.72rem;
+  background: var(--accent-champagne);
+  border: 1px solid var(--accent-champagne);
+  color: #14110f;
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.curated-pack-btn:hover {
+  background: var(--accent-champagne-hover);
+  border-color: var(--accent-champagne-hover);
+}
+
+.curated-pack-btn.is-done {
+  background: rgba(108, 194, 207, 0.18);
+  border-color: var(--accent-mineral);
+  color: var(--accent-mineral);
+}
+
+.curated-pack-share {
+  width: 34px;
+  height: 32px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hairline-dark);
+  color: var(--text-light);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.curated-pack-share:hover {
+  border-color: var(--accent-champagne);
+  color: var(--accent-champagne-hover);
+}
+
+/* ---------- Etkileşimli 37 Duraklık Denizli Haritası (Leaflet) ---------- */
+.denizli-map-panel {
+  margin: 0 0 2rem;
+  background: rgba(18, 16, 14, 0.94);
+  border: 1px solid rgba(220, 142, 98, 0.34);
+  overflow: hidden;
+}
+
+.denizli-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.95rem 1.2rem;
+  background: rgba(28, 25, 22, 0.92);
+  border-bottom: 1px solid var(--hairline-dark);
+}
+
+.denizli-map-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.denizli-map-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-mineral);
+}
+
+.denizli-map-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.denizli-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+}
+
+.denizli-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 234, 0.76);
+}
+
+.denizli-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  flex-shrink: 0;
+}
+
+.denizli-map-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.denizli-map-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.74rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hairline-dark);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.denizli-map-ctrl-btn:hover {
+  border-color: var(--accent-champagne);
+  color: var(--accent-champagne-hover);
+}
+
+.denizli-map-canvas-wrap {
+  position: relative;
+  height: 430px;
+  background: #171513;
+  transition: height 0.3s ease;
+}
+
+.denizli-map-panel.is-collapsed .denizli-map-canvas-wrap {
+  display: none;
+}
+
+#denizliLeafletMap {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.denizli-map-status {
+  padding: 0.55rem 1.2rem;
+  background: rgba(16, 15, 14, 0.95);
+  border-top: 1px solid var(--hairline-dark);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted-dark);
+}
+
+.denizli-map-offline-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: rgba(246, 242, 234, 0.84);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* Leaflet Marker & Dark Editoryal Popup */
+.denizli-map-pin-icon {
+  background: transparent;
+  border: 0;
+}
+
+.denizli-pin {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.5px solid #faf6ef;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.denizli-pin.is-in-trip {
+  width: 20px;
+  height: 20px;
+  border-color: #6cc2cf;
+  box-shadow: 0 0 0 4px rgba(108, 194, 207, 0.35), 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.denizli-map-panel .leaflet-popup-content-wrapper {
+  background: #161412;
+  color: #f6f2ea;
+  border: 1px solid rgba(220, 142, 98, 0.45);
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+}
+
+.denizli-map-panel .leaflet-popup-tip {
+  background: #161412;
+  border-right: 1px solid rgba(220, 142, 98, 0.45);
+  border-bottom: 1px solid rgba(220, 142, 98, 0.45);
+}
+
+.denizli-map-panel .leaflet-popup-content {
+  margin: 0;
+  width: 244px !important;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+.denizli-map-panel .leaflet-popup-close-button {
+  color: #f6f2ea !important;
+  background: rgba(16, 15, 14, 0.72) !important;
+  border-radius: 50%;
+  width: 22px !important;
+  height: 22px !important;
+  line-height: 20px !important;
+  top: 6px !important;
+  right: 6px !important;
+}
+
+.denizli-popup-img {
+  width: 100%;
+  height: 112px !important;
+  object-fit: cover;
+  display: block;
+}
+
+.denizli-popup-body {
+  padding: 0.78rem 0.85rem 0.85rem;
+}
+
+.denizli-popup-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent-champagne);
+  margin-bottom: 0.25rem;
+}
+
+.denizli-popup-title {
+  margin: 0 0 0.42rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #faf6ef;
+}
+
+.denizli-popup-transit {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  color: var(--accent-mineral);
+}
+
+.denizli-popup-actions {
+  display: flex;
+  gap: 0.38rem;
+}
+
+.denizli-popup-link,
+.denizli-popup-trip {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.42rem 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.denizli-popup-link {
+  background: var(--accent-champagne);
+  border: 1px solid var(--accent-champagne);
+  color: #14110f !important;
+}
+
+.denizli-popup-trip {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hairline-dark);
+  color: #f6f2ea;
+}
+
+.denizli-popup-trip.is-saved {
+  background: rgba(108, 194, 207, 0.18);
+  border-color: var(--accent-mineral);
+  color: var(--accent-mineral);
+}
+
+@media (max-width: 1120px) {
+  .curated-packs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .curated-packs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .denizli-map-canvas-wrap {
+    height: 320px;
+  }
 }
 
 @media (max-width: 720px) {

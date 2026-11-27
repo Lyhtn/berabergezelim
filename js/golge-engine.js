@@ -16,47 +16,47 @@
   ];
 
   const PAGE_HERO_IMAGES = {
-    "nasilgiderim.html": "img/seyirtepesi.jpg",
-    "hakkinda.html": "img/kentmuzesi.jpg",
-    "iletisim.html": "img/kaleici.jpg",
-    "termal-turizm.html": "img/pamukkale_new.jpg",
-    "pamukkale.html": "img/pamukkale_new.jpg",
-    "laodikya.html": "img/laodikya.jpg",
-    "tripolis.html": "img/tripolis.jpg",
-    "akhan-kervansarayi.html": "img/akhan.jpg",
-    "hierapolis-muzesi.html": "img/hierapolis-muzesi.jpg",
-    "tabae-antik-kenti.html": "img/tabae.jpg",
-    "isikli-golu.html": "img/isikli-golu.jpg",
-    "honaz-dagi.html": "img/honaz-dagi.jpg",
-    "incegiz-kanyonu.html": "img/incegiz-kanyonu.jpg",
-    "acipayamkanyonu.html": "img/acipayamkanyonu.jpg",
-    "atatürk.html": "img/ataturk_photo.jpg",
-    "babadaglı.html": "img/babadaglılarcarsısı.jpeg",
-    "camlik.html": "img/camlik.jpg",
-    "denizli-horozcam-heykeli.html": "img/denizlihorozcamheykel.jpg",
+    "nasilgiderim.html": "img/seyirtepesi.webp",
+    "hakkinda.html": "img/kentmuzesi.webp",
+    "iletisim.html": "img/kaleici.webp",
+    "termal-turizm.html": "img/pamukkale_new.webp",
+    "pamukkale.html": "img/pamukkale_new.webp",
+    "laodikya.html": "img/laodikya.webp",
+    "tripolis.html": "img/tripolis.webp",
+    "akhan-kervansarayi.html": "img/akhan.webp",
+    "hierapolis-muzesi.html": "img/hierapolis-muzesi.webp",
+    "tabae-antik-kenti.html": "img/tabae.webp",
+    "isikli-golu.html": "img/isikli-golu.webp",
+    "honaz-dagi.html": "img/honaz-dagi.webp",
+    "incegiz-kanyonu.html": "img/incegiz-kanyonu.webp",
+    "acipayamkanyonu.html": "img/acipayamkanyonu.webp",
+    "atatürk.html": "img/ataturk_photo.webp",
+    "babadaglı.html": "img/babadaglılarcarsısı.webp",
+    "camlik.html": "img/camlik.webp",
+    "denizli-horozcam-heykeli.html": "img/denizlihorozcamheykel.webp",
     "gunayselalesi.html": "img/gunayselalesi.webp",
-    "kaklikmagrası.html": "img/kaklik-traverten.jpg",
-    "kaleici.html": "img/kaleici.jpg",
-    "kartal-golu.html": "img/kartal-golu.jpg",
-    "keleglan-magrasi.html": "img/keleglan-magrasi.jpg",
-    "kentmuzesi.html": "img/kentmuzesi.jpg",
-    "sakizciler-selalesi.html": "img/sakizciler-selalesi.jpg",
-    "seyirtepesi.html": "img/seyirtepesi.jpg",
-    "suleymanligolu.html": "img/suleymanligolu.jpg",
-    "teleferik.html": "img/teleferik.jpeg",
-    "topuklu-yaylasi.html": "img/topuklu-yaylasi.jpg",
-    "karahayit-kirmizisu.html": "img/karahayit-kirmizisu.jpg",
-    "colossae-antik-kenti.html": "img/colossae.jpg",
-    "cardak-kervansarayi.html": "img/cardak-han.jpg",
-    "buldan-tarihi-evleri.html": "img/buldan-evleri.jpg",
-    "hierapolis-antik-havuz.html": "img/hierapolis-antik-havuz.jpg",
-    "hierapolis-martyrium.html": "img/hierapolis-martyrium.jpg",
-    "beycesultan-hoyugu.html": "img/beycesultan.jpg",
-    "hancalar-koprusu.html": "img/hancalar-koprusu.jpg",
-    "husameddin-gazi-turbesi.html": "img/husameddin-gazi.jpg",
-    "yazir-camii.html": "img/yazir-camii.jpg",
-    "acigol-kus-cenneti.html": "img/acigol.jpg",
-    "pamukkale-balon-parasut.html": "img/pamukkale-balon.jpg",
+    "kaklikmagrası.html": "img/kaklik-traverten.webp",
+    "kaleici.html": "img/kaleici.webp",
+    "kartal-golu.html": "img/kartal-golu.webp",
+    "keleglan-magrasi.html": "img/keleglan-magrasi.webp",
+    "kentmuzesi.html": "img/kentmuzesi.webp",
+    "sakizciler-selalesi.html": "img/sakizciler-selalesi.webp",
+    "seyirtepesi.html": "img/seyirtepesi.webp",
+    "suleymanligolu.html": "img/suleymanligolu.webp",
+    "teleferik.html": "img/teleferik.webp",
+    "topuklu-yaylasi.html": "img/topuklu-yaylasi.webp",
+    "karahayit-kirmizisu.html": "img/karahayit-kirmizisu.webp",
+    "colossae-antik-kenti.html": "img/colossae.webp",
+    "cardak-kervansarayi.html": "img/cardak-han.webp",
+    "buldan-tarihi-evleri.html": "img/buldan-evleri.webp",
+    "hierapolis-antik-havuz.html": "img/hierapolis-antik-havuz.webp",
+    "hierapolis-martyrium.html": "img/hierapolis-martyrium.webp",
+    "beycesultan-hoyugu.html": "img/beycesultan.webp",
+    "hancalar-koprusu.html": "img/hancalar-koprusu.webp",
+    "husameddin-gazi-turbesi.html": "img/husameddin-gazi.webp",
+    "yazir-camii.html": "img/yazir-camii.webp",
+    "acigol-kus-cenneti.html": "img/acigol.webp",
+    "pamukkale-balon-parasut.html": "img/pamukkale-balon.webp",
   };
 
   const getCurrentFile = () => {
@@ -193,7 +193,7 @@
         const h1 = legacyHeader.querySelector("h1")?.textContent?.trim() || document.title;
         const subtitle = legacyHeader.querySelector("p")?.textContent?.trim() || "Denizli keşif, kültür ve ulaşım rehberi.";
         const mainImg = document.querySelector("main img.responsive-img, main .destination img, main .card img");
-        const fallbackImg = PAGE_HERO_IMAGES[currentFile] || mainImg?.getAttribute("src") || "img/pamukkale_new.jpg";
+        const fallbackImg = PAGE_HERO_IMAGES[currentFile] || mainImg?.getAttribute("src") || "img/pamukkale_new.webp";
         const pageCode = h1.toUpperCase().slice(0, 22);
 
         const heroEl = document.createElement("section");
@@ -714,22 +714,15 @@
   // Rota İstihbaratı, Hızlı Bilgi Kartları, Otobüs Rozetleri, Rotam Planlayıcı, Hava Durumu & GPS Motorunu yükle
   if (!window.BERABER_GEZELIM_INTEL && !document.querySelector('script[src*="route-intel.js"]')) {
     const intelScript = document.createElement("script");
-    intelScript.src = "js/route-intel.js?v=20261127";
+    intelScript.src = "js/route-intel.js?v=20261134";
     intelScript.defer = true;
     document.body.appendChild(intelScript);
   }
 
-  // Eski Service Worker önbelleklerini temizle (Cloudflare CDN her zaman en güncel sayfayı sunsun)
+  // Çevrimdışı (Offline) PWA Modu: temel sayfaları ve rota verilerini sinyal kesildiğinde de erişilebilir tut
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.getRegistrations().then((regs) => {
-        regs.forEach((r) => r.unregister().catch(() => {}));
-      }).catch(() => {});
-      if ("caches" in window) {
-        caches.keys().then((keys) => {
-          keys.forEach((k) => caches.delete(k).catch(() => {}));
-        }).catch(() => {});
-      }
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
     });
   }
 })();

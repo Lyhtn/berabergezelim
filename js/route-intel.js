@@ -110,7 +110,7 @@
       lng: 29.1210,
       mapsQuery: "Pamukkale Travertenleri, Denizli",
       zone: "pamukkale",
-      secondImg: "img/pamukkale-hierapolis.jpg",
+      secondImg: "img/pamukkale-hierapolis.webp",
       secondAlt: "Hierapolis Antik Tiyatrosu — Pamukkale, Denizli",
       lines: [
         { label: "OTOBÜS 230", kind: "bus" },
@@ -129,7 +129,7 @@
       lng: 29.1361,
       mapsQuery: "Denizli Teleferik ve Bağbaşı Yaylası, Denizli",
       zone: "teleferik",
-      secondImg: "img/teleferik-manzara.jpg",
+      secondImg: "img/teleferik-manzara.webp",
       secondAlt: "Bağbaşı Yaylası ve Denizli Teleferik panoramik seyir manzarası",
       lines: [
         { label: "OTOBÜS 130", kind: "bus" },
@@ -205,7 +205,7 @@
       lng: 29.1086,
       mapsQuery: "Laodikeia Antik Kenti, Denizli",
       zone: "pamukkale",
-      secondImg: "img/laodikya-2.jpg",
+      secondImg: "img/laodikya-2.webp",
       secondAlt: "Laodikeia Antik Stadyumu ve anıtsal Lykos Vadisi kalıntıları",
       lines: [
         { label: "OTOBÜS 230", kind: "bus" },
@@ -224,7 +224,7 @@
       lng: 28.9482,
       mapsQuery: "Tripolis Antik Kenti, Yenicekent, Buldan, Denizli",
       zone: "district",
-      secondImg: "img/tripolis-2.jpg",
+      secondImg: "img/tripolis-2.webp",
       secondAlt: "Tripolis Antik Kenti sütunlu cadde ve agora kalıntıları",
       lines: [
         { label: "OTOGAR BULDAN / YENİCEKENT", kind: "peron" },
@@ -260,7 +260,7 @@
       lng: 29.1245,
       mapsQuery: "Hierapolis Arkeoloji Müzesi, Pamukkale, Denizli",
       zone: "pamukkale",
-      secondImg: "img/pamukkale-hierapolis.jpg",
+      secondImg: "img/pamukkale-hierapolis.webp",
       secondAlt: "Hierapolis Antik Tiyatrosu ve Roma Hamamı müze kompleksi",
       lines: [
         { label: "OTOBÜS 230", kind: "bus" },
@@ -385,7 +385,7 @@
       lng: 29.0825,
       mapsQuery: "Babadağlılar İşhanı, Denizli",
       zone: "bayramyeri",
-      secondImg: "img/babadagdokuma.jpg",
+      secondImg: "img/babadagdokuma.webp",
       secondAlt: "Denizli geleneksel pamuk dokuma tezgahları ve tekstil mirası",
       lines: [
         { label: "OTOBÜS 110", kind: "bus" },
@@ -406,7 +406,7 @@
       lng: 29.0865,
       mapsQuery: "Delikliçınar Meydanı Cam Horoz Heykeli, Denizli",
       zone: "cinar",
-      secondImg: "img/denizlihorozuhediyelik.jpg",
+      secondImg: "img/denizlihorozuhediyelik.webp",
       secondAlt: "Denizli'nin simgesi horoz motifi ve meydan atmosferi",
       lines: [
         { label: "OTOBÜS 130", kind: "bus" },
@@ -445,7 +445,7 @@
       lng: 29.4712,
       mapsQuery: "Keloğlan Mağarası, Acıpayam, Denizli",
       zone: "district",
-      secondImg: "img/keloglan-sarkit.jpg",
+      secondImg: "img/keloglan-sarkit.webp",
       secondAlt: "Keloğlan Mağarası doğal sarkıt, dikit ve sütun galerisi",
       lines: [
         { label: "OTOGAR ACIPAYAM", kind: "peron" },
@@ -617,7 +617,7 @@
       lng: 28.8314,
       mapsQuery: "Buldan Tarihi Çarşı ve Evleri, Denizli",
       zone: "district",
-      secondImg: "img/buldan-bezi.jpg",
+      secondImg: "img/buldan-bezi.webp",
       secondAlt: "El işlemeli özgün Buldan Bezi tekstilleri",
       lines: [
         { label: "OTOGAR BULDAN", kind: "peron" },
@@ -636,7 +636,7 @@
       lng: 29.1264,
       mapsQuery: "Hierapolis Antik Havuz, Pamukkale, Denizli",
       zone: "pamukkale",
-      secondImg: "img/pamukkale-hierapolis.jpg",
+      secondImg: "img/pamukkale-hierapolis.webp",
       secondAlt: "Hierapolis Antik Tiyatrosu ve ören yeri kompleksi",
       lines: [
         { label: "OTOBÜS 230", kind: "bus" },
@@ -655,7 +655,7 @@
       lng: 29.1319,
       mapsQuery: "St. Philip Martyrion, Hierapolis, Pamukkale, Denizli",
       zone: "pamukkale",
-      secondImg: "img/hierapolis-martyrium-2.jpg",
+      secondImg: "img/hierapolis-martyrium-2.webp",
       secondAlt: "Aziz Philippus Martyriumu sütunlu anıt avlusu",
       lines: [
         { label: "OTOBÜS 230", kind: "bus" },
@@ -759,7 +759,7 @@
       lng: 29.1310,
       mapsQuery: "Pamukkale Sıcak Hava Balonları, Denizli",
       zone: "pamukkale",
-      secondImg: "img/pamukkale-balon-2.jpg",
+      secondImg: "img/pamukkale-balon-2.webp",
       secondAlt: "Pamukkale travertenleri ve üzerinden yükselen sıcak hava balonu",
       lines: [
         { label: "OTOBÜS 230", kind: "bus" },
@@ -1636,6 +1636,9 @@
     if (mapsBtn) {
       mapsBtn.href = buildMultiStopMapsUrl(list);
     }
+    try {
+      window.dispatchEvent(new CustomEvent("dyg:trip-updated", { detail: { list } }));
+    } catch {}
   }
 
   function wireTripButtons(file) {
@@ -1655,7 +1658,7 @@
       }
     }
 
-    // nasilgiderim.html tüm 23 kartına "Rotama Ekle" butonu ekle
+    // nasilgiderim.html tüm 37 kartına "Rotama Ekle" butonu ekle
     if (file === "nasilgiderim.html") {
       document.querySelectorAll(".route-card-actions").forEach((actions) => {
         if (actions.querySelector("[data-trip-route]")) return;
@@ -1694,14 +1697,22 @@
     else if (code >= 95) { label = "Gökgürültülü Fırtına"; icon = "fa-cloud-bolt"; }
 
     let tip = "Pamukkale travertenleri, Denizli Teleferik ve Seyir Tepesi için açık görüş ve ideal gezi havası.";
+    let packRoutes = ["pamukkale.html", "hierapolis-antik-havuz.html", "laodikya.html", "kaleici.html"];
+    let packBtn = "Günün Klasik 4 Durağını Yükle";
     if (code >= 51) {
       tip = "Yağışlı hava — kapalı alanlar olan Kaklık Mağarası, Kent Müzesi, Atatürk Müzesi ve Kaleiçi Çarşısı için harika zaman.";
+      packRoutes = ["kentmuzesi.html", "atatürk.html", "hierapolis-muzesi.html", "kaklikmagrası.html"];
+      packBtn = "Yağmura Uygun 4 Kapalı Durak Yükle";
     } else if (temp >= 31) {
       tip = "Hava sıcak — 1400m serin Bağbaşı Yaylası (Teleferik), Çamlık Parkı ve Güney/Sakızcılar şelaleleri ideal tercih.";
+      packRoutes = ["teleferik.html", "camlik.html", "gunayselalesi.html", "sakizciler-selalesi.html"];
+      packBtn = "Serin Yayla & Şelale Rotası Yükle";
     } else if (temp <= 11) {
       tip = "Hava serin — 36°C Pamukkale Antik Havuz ve 58°C Karahayıt Kırmızı Su termalleri için tam zamanı.";
+      packRoutes = ["karahayit-kirmizisu.html", "hierapolis-antik-havuz.html", "kaklikmagrası.html", "kaleici.html"];
+      packBtn = "Sıcak Termal Kür Rotası Yükle";
     }
-    return { label, icon, tip };
+    return { label, icon, tip, packRoutes, packBtn };
   }
 
   async function fetchDenizliWeather() {
@@ -1743,7 +1754,7 @@
       targetEl = document.querySelector("#rotalar .section-header-row");
       position = "beforebegin";
     } else if (file === "nasilgiderim.html") {
-      targetEl = document.getElementById("geoHubBanner") || document.querySelector(".route-filter-bar");
+      targetEl = document.getElementById("curatedPackagesBar") || document.getElementById("geoHubBanner") || document.querySelector(".route-filter-bar");
       position = "beforebegin";
     } else if (ROUTE_INTEL[file]) {
       targetEl = document.querySelector("#kesif .route-quick-facts");
@@ -1769,8 +1780,340 @@
         </div>
       </div>
       <p class="live-weather-tip">${desc.tip}</p>
+      <button type="button" class="live-weather-action" data-cursor="ÖNERİ">
+        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> ${desc.packBtn}
+      </button>
     `;
+    strip.querySelector(".live-weather-action")?.addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      addRoutesToTrip(desc.packRoutes, {
+        replace: false,
+        openDrawer: true,
+        notice: `${weather.temp}°C ${desc.label} havasına uygun ${desc.packRoutes.length} durak Rotam'a eklendi!`
+      });
+      btn.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i> Rotama Eklendi`;
+    });
     targetEl.insertAdjacentElement(position, strip);
+  }
+
+  // =========================================================================
+  // 7. HAZIR KÜRATÖRLÜ GEZİ PAKETLERİ & ETKİLEŞİMLİ 37 DURAK DENİZLİ HARİTASI
+  // =========================================================================
+  const CURATED_PACKS = [
+    {
+      id: "klasik",
+      kicker: "01 · 4 DURAK · ~9 SAAT",
+      title: "1 Günlük Klasik Denizli",
+      desc: "Travertenler, 36°C Antik Havuz, Laodikeia ve akşam Kaleiçi'nde Denizli Kebabı.",
+      routes: ["pamukkale.html", "hierapolis-antik-havuz.html", "laodikya.html", "kaleici.html"]
+    },
+    {
+      id: "termal",
+      kicker: "02 · 4 DURAK · ~7 SAAT",
+      title: "Şifa & Termal Kür Rotası",
+      desc: "58°C Karahayıt kızıl suyu, antik termal havuz, yeraltı Kaklık ve Roma Hamamı Müzesi.",
+      routes: ["karahayit-kirmizisu.html", "hierapolis-antik-havuz.html", "kaklikmagrası.html", "hierapolis-muzesi.html"]
+    },
+    {
+      id: "doga",
+      kicker: "03 · 4 DURAK · ~9 SAAT",
+      title: "Doğa, Göl & Yayla Kaçamağı",
+      desc: "1400m Bağbaşı Teleferik, Işıklı nilüferleri, Güney Şelalesi ve Seyir Tepesi.",
+      routes: ["teleferik.html", "isikli-golu.html", "gunayselalesi.html", "seyirtepesi.html"]
+    },
+    {
+      id: "antik",
+      kicker: "04 · 4 DURAK · ~8 SAAT",
+      title: "Antik Medeniyetler Tam Tur",
+      desc: "Hierapolis, Laodikeia, Tripolis ve Colossae boyunca binlerce yıllık Anadolu tarihi.",
+      routes: ["pamukkale.html", "laodikya.html", "tripolis.html", "colossae-antik-kenti.html"]
+    }
+  ];
+
+  function mountCuratedPackages(file) {
+    if (file !== "nasilgiderim.html") return;
+    const anchor = document.getElementById("geoHubBanner") || document.querySelector(".route-filter-bar");
+    if (!anchor || document.getElementById("curatedPackagesBar")) return;
+
+    const wrap = document.createElement("div");
+    wrap.id = "curatedPackagesBar";
+    wrap.className = "curated-packs-wrap";
+    wrap.innerHTML = `
+      <div class="curated-packs-head">
+        <span><i class="fa-solid fa-compass" aria-hidden="true"></i> HAZIR KÜRATÖRLÜ GEZİ PAKETLERİ</span>
+        <small>Tek tıkla Rotam sepetine yükle veya doğrudan linkini arkadaşlarınla paylaş</small>
+      </div>
+      <div class="curated-packs-grid">
+        ${CURATED_PACKS.map((p) => {
+          const stopNames = p.routes.map((f) => ROUTE_INTEL[f]?.name.split(" ")[0] || f).join(" · ");
+          return `
+            <article class="curated-pack-card">
+              <div>
+                <span class="curated-pack-kicker">${p.kicker}</span>
+                <h3>${p.title}</h3>
+                <p class="curated-pack-desc">${p.desc}</p>
+                <div class="curated-pack-stops">${stopNames}</div>
+              </div>
+              <div class="curated-pack-actions">
+                <button type="button" class="curated-pack-btn" data-pack-id="${p.id}" data-cursor="YÜKLE">Rotama Yükle →</button>
+                <button type="button" class="curated-pack-share" data-pack-share="${p.id}" title="Paket linkini paylaş" aria-label="${p.title} linkini paylaş" data-cursor="PAYLAŞ">
+                  <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+    anchor.insertAdjacentElement("beforebegin", wrap);
+
+    wrap.addEventListener("click", (e) => {
+      const loadBtn = e.target.closest?.("[data-pack-id]");
+      if (loadBtn) {
+        const pack = CURATED_PACKS.find((x) => x.id === loadBtn.getAttribute("data-pack-id"));
+        if (!pack) return;
+        addRoutesToTrip(pack.routes, {
+          replace: true,
+          openDrawer: true,
+          notice: `"${pack.title}" (${pack.routes.length} durak) Rotam'a yüklendi!`
+        });
+        loadBtn.classList.add("is-done");
+        loadBtn.textContent = "✓ Rotama Yüklendi";
+        return;
+      }
+      const shareBtn = e.target.closest?.("[data-pack-share]");
+      if (shareBtn) {
+        const pack = CURATED_PACKS.find((x) => x.id === shareBtn.getAttribute("data-pack-share"));
+        if (pack) shareTripLink(pack.routes, shareBtn);
+      }
+    });
+  }
+
+  let leafletPromise = null;
+  function loadLeafletAssets() {
+    if (window.L) return Promise.resolve(window.L);
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = new Promise((resolve, reject) => {
+      if (!document.querySelector('link[data-leaflet-css]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
+        link.setAttribute("data-leaflet-css", "1");
+        document.head.appendChild(link);
+      }
+      const script = document.createElement("script");
+      script.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+      script.async = true;
+      script.onload = () => (window.L ? resolve(window.L) : reject(new Error("Leaflet yüklenemedi")));
+      script.onerror = () => reject(new Error("Leaflet CDN erişilemedi"));
+      document.head.appendChild(script);
+    });
+    return leafletPromise;
+  }
+
+  const MAP_CAT_META = {
+    antik: { label: "Antik & Tarih", color: "#dc8e62" },
+    merkez: { label: "Merkez & Kültür", color: "#e8dcc6" },
+    doga: { label: "Doğa & Kanyon", color: "#6cc2cf" },
+    magara: { label: "Mağara & Termal", color: "#d97c66" },
+    yayla: { label: "Yayla & Seyir", color: "#9bc88d" }
+  };
+
+  function escapeMapHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function mountDenizliInteractiveMap(file) {
+    if (file !== "nasilgiderim.html") return;
+    const grid = document.getElementById("routesGrid") || document.querySelector(".dark-collection-grid");
+    if (!grid || document.getElementById("denizliMapPanel")) return;
+
+    const panel = document.createElement("section");
+    panel.id = "denizliMapPanel";
+    panel.className = "denizli-map-panel";
+    panel.setAttribute("aria-label", "Etkileşimli Denizli 37 Rota Haritası");
+    panel.innerHTML = `
+      <div class="denizli-map-head">
+        <div class="denizli-map-title-wrap">
+          <span class="denizli-map-eyebrow"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> CANLI DENİZLİ ROTA HARİTASI</span>
+          <h3 class="denizli-map-title">37 Doğrulanmış Durağı Haritada Keşfet</h3>
+        </div>
+        <div class="denizli-map-legend">
+          ${Object.values(MAP_CAT_META)
+            .map((c) => `<span class="denizli-legend-item"><span class="denizli-legend-dot" style="background:${c.color};"></span>${c.label}</span>`)
+            .join("")}
+        </div>
+        <div class="denizli-map-controls">
+          <button type="button" class="denizli-map-ctrl-btn" id="mapFitBtn" data-cursor="SIĞDIR"><i class="fa-solid fa-maximize" aria-hidden="true"></i> Tümünü Sığdır</button>
+          <button type="button" class="denizli-map-ctrl-btn" id="mapToggleBtn" aria-expanded="true" data-cursor="HARİTA"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i> Gizle</button>
+        </div>
+      </div>
+      <div class="denizli-map-canvas-wrap">
+        <div id="denizliLeafletMap"></div>
+      </div>
+      <div class="denizli-map-status">
+        <span id="denizliMapCount">HARİTA YÜKLENİYOR · 37 DURAK</span>
+        <span>PİNLERE TIKLAYIP DETAY GÖR VEYA TEK TIKLA ROTAM'A EKLE</span>
+      </div>
+    `;
+    grid.insertAdjacentElement("beforebegin", panel);
+
+    const canvas = panel.querySelector("#denizliLeafletMap");
+    const countEl = panel.querySelector("#denizliMapCount");
+    const toggleBtn = panel.querySelector("#mapToggleBtn");
+    const fitBtn = panel.querySelector("#mapFitBtn");
+
+    const entries = Array.from(grid.querySelectorAll("article.route-archive-card"))
+      .map((card) => {
+        const href = (card.querySelector('a[href$=".html"]')?.getAttribute("href") || "").toLowerCase();
+        const route = ROUTE_INTEL[href];
+        if (!route) return null;
+        return {
+          file: href,
+          cat: card.getAttribute("data-cat") || "antik",
+          img: card.querySelector("img")?.getAttribute("src") || route.secondImg || "img/pamukkale_new.webp",
+          kicker: (card.querySelector(".arch-card-kicker")?.textContent || "").trim(),
+          title: (card.querySelector("h3")?.textContent || route.name).trim(),
+          transit: route.lines.map((l) => l.label).join(" · "),
+          lat: route.lat,
+          lng: route.lng,
+          card
+        };
+      })
+      .filter(Boolean);
+
+    let map = null;
+    const markers = new Map();
+
+    const makeIcon = (cat, inTrip) => {
+      const color = (MAP_CAT_META[cat] || MAP_CAT_META.antik).color;
+      return window.L.divIcon({
+        className: "denizli-map-pin-icon",
+        iconSize: [inTrip ? 20 : 16, inTrip ? 20 : 16],
+        iconAnchor: [inTrip ? 10 : 8, inTrip ? 10 : 8],
+        popupAnchor: [0, -10],
+        html: `<span class="denizli-pin${inTrip ? " is-in-trip" : ""}" style="background:${color};"></span>`
+      });
+    };
+
+    const buildPopupHtml = (entry) => {
+      const saved = getSavedTrip().includes(entry.file);
+      return `
+        <img class="denizli-popup-img" src="${escapeMapHtml(entry.img)}" alt="${escapeMapHtml(entry.title)}" />
+        <div class="denizli-popup-body">
+          <span class="denizli-popup-kicker">${escapeMapHtml(entry.kicker || (MAP_CAT_META[entry.cat]?.label || "DENİZLİ ROTASI"))}</span>
+          <h4 class="denizli-popup-title">${escapeMapHtml(entry.title)}</h4>
+          <span class="denizli-popup-transit">${escapeMapHtml(entry.transit)}</span>
+          <div class="denizli-popup-actions">
+            <a href="${escapeMapHtml(entry.file)}" class="denizli-popup-link">Detay →</a>
+            <button type="button" class="denizli-popup-trip${saved ? " is-saved" : ""}" data-map-trip="${escapeMapHtml(entry.file)}">
+              ${saved ? "✓ Rotamda" : "+ Rotam"}
+            </button>
+          </div>
+        </div>
+      `;
+    };
+
+    const syncMarkersWithCards = () => {
+      if (!map) return;
+      const savedList = getSavedTrip();
+      let visibleCount = 0;
+      const visibleLatLngs = [];
+
+      entries.forEach((entry) => {
+        const m = markers.get(entry.file);
+        if (!m) return;
+        const isVisible = entry.card.style.display !== "none";
+        m.setIcon(makeIcon(entry.cat, savedList.includes(entry.file)));
+        if (isVisible) {
+          if (!map.hasLayer(m)) m.addTo(map);
+          visibleCount++;
+          visibleLatLngs.push([entry.lat, entry.lng]);
+        } else if (map.hasLayer(m)) {
+          map.removeLayer(m);
+        }
+      });
+
+      if (countEl) countEl.textContent = `${visibleCount} DURAK HARİTADA GÖSTERİLİYOR`;
+      return visibleLatLngs;
+    };
+
+    loadLeafletAssets()
+      .then((L) => {
+        if (!canvas || map) return;
+        map = L.map(canvas, { scrollWheelZoom: false, zoomControl: true }).setView([37.82, 29.15], 9);
+        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+          attribution: "&copy; OpenStreetMap &copy; CARTO",
+          subdomains: "abcd",
+          maxZoom: 18
+        }).addTo(map);
+
+        const savedSet = new Set(getSavedTrip());
+        entries.forEach((entry) => {
+          const marker = L.marker([entry.lat, entry.lng], {
+            icon: makeIcon(entry.cat, savedSet.has(entry.file)),
+            title: entry.title
+          });
+          marker.bindPopup(() => buildPopupHtml(entry), { maxWidth: 260 });
+          marker.addTo(map);
+          markers.set(entry.file, marker);
+        });
+
+        const coords = syncMarkersWithCards();
+        if (coords && coords.length > 1) {
+          map.fitBounds(coords, { padding: [28, 28] });
+        }
+
+        map.on("popupopen", (ev) => {
+          const popupEl = ev.popup?.getElement();
+          const btn = popupEl?.querySelector("[data-map-trip]");
+          if (!btn || btn.dataset.bound) return;
+          btn.dataset.bound = "1";
+          btn.addEventListener("click", () => {
+            const target = btn.getAttribute("data-map-trip");
+            if (!target) return;
+            toggleTripRoute(target);
+            const isNowSaved = getSavedTrip().includes(target);
+            btn.classList.toggle("is-saved", isNowSaved);
+            btn.textContent = isNowSaved ? "✓ Rotamda" : "+ Rotam";
+          });
+        });
+
+        document.querySelectorAll(".filter-pill").forEach((pill) => {
+          pill.addEventListener("click", () => requestAnimationFrame(syncMarkersWithCards));
+        });
+        document.getElementById("routeSearch")?.addEventListener("input", () => requestAnimationFrame(syncMarkersWithCards));
+        window.addEventListener("dyg:trip-updated", () => requestAnimationFrame(syncMarkersWithCards));
+      })
+      .catch(() => {
+        if (canvas) {
+          canvas.innerHTML = `<div class="denizli-map-offline-fallback"><i class="fa-solid fa-wifi" style="font-size:1.35rem; color:var(--accent-mineral);" aria-hidden="true"></i><span>Çevrimdışı moddasınız — canlı harita internet bağlantısı gerektirir; alttaki 37 rota kartını ve <strong>Rotam</strong> planınızı çevrimdışı kullanmaya devam edebilirsiniz.</span></div>`;
+        }
+        if (countEl) countEl.textContent = "ÇEVRİMDIŞI MOD · LİSTE AKTİF";
+      });
+
+    fitBtn?.addEventListener("click", () => {
+      if (!map) return;
+      const coords = syncMarkersWithCards();
+      if (coords && coords.length) {
+        map.fitBounds(coords, { padding: [28, 28], animate: true });
+      }
+    });
+
+    toggleBtn?.addEventListener("click", () => {
+      const collapsed = panel.classList.toggle("is-collapsed");
+      toggleBtn.setAttribute("aria-expanded", String(!collapsed));
+      toggleBtn.innerHTML = collapsed
+        ? `<i class="fa-solid fa-chevron-down" aria-hidden="true"></i> Haritayı Aç`
+        : `<i class="fa-solid fa-chevron-up" aria-hidden="true"></i> Gizle`;
+      if (!collapsed && map) {
+        setTimeout(() => map.invalidateSize(), 60);
+      }
+    });
   }
 
   function hydrateSharedTripFromUrl() {
@@ -1794,6 +2137,8 @@
     const file = getCurrentFile();
     enhanceRouteDetailPage(file);
     enhanceNasilGiderimHub(file);
+    mountCuratedPackages(file);
+    mountDenizliInteractiveMap(file);
     wireTripButtons(file);
     hydrateSharedTripFromUrl();
     mountLiveWeather(file);

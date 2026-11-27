@@ -1,9 +1,11 @@
-// js/ai-chatbot.js — Beraber Gezelim Gezi Asistanı (v3 — Gerçek Gemini API + Otomatik Yerel Fallback)
+// js/ai-chatbot.js — Beraber Gezelim Gezi Asistanı (v4 — Gerçek Gemini API + Kalıcı Oturum + Otomatik Fallback)
 
 const CHAT_API_ENDPOINT = "/api/chat";
+const CHAT_SESSION_KEY = "dyg_ai_chat_session_v1";
 let previousInteractionId = null;
 let isSending = false;
 let activeUserLocation = null;
+let chatHistory = [];
 
 const qaPairs = {
     "merhaba": "Merhaba! Denizli'yi Geziyoruz'a hoş geldiniz. 37 seçkin Denizli rotası, otobüs hatları (230, 130, 250, 110...) veya termal duraklar hakkında soru sorabilirsiniz.",
@@ -308,13 +310,70 @@ function buildAiRouteActionBar(routes) {
     `;
 }
 
-function appendBotReplyToChatbox(chatbox, htmlContent, rawReplyText) {
+function loadChatSession() {
+    try {
+        const raw = sessionStorage.getItem(CHAT_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return null;
+        return {
+            interactionId: typeof parsed.interactionId === "string" ? parsed.interactionId : null,
+            open: Boolean(parsed.open),
+            location: parsed.location && typeof parsed.location === "object" ? parsed.location : null,
+            history: Array.isArray(parsed.history) ? parsed.history.slice(-24) : []
+        };
+    } catch {
+        return null;
+    }
+}
+
+function saveChatSession(openOverride = null) {
+    try {
+        const popup = document.getElementById("chatbot-popup");
+        const isOpen = openOverride !== null ? Boolean(openOverride) : Boolean(popup?.classList.contains("is-open"));
+        sessionStorage.setItem(
+            CHAT_SESSION_KEY,
+            JSON.stringify({
+                interactionId: previousInteractionId,
+                open: isOpen,
+                location: activeUserLocation,
+                history: chatHistory.slice(-24)
+            })
+        );
+    } catch {}
+}
+
+function clearChatSession() {
+    chatHistory = [];
+    previousInteractionId = null;
+    try {
+        sessionStorage.removeItem(CHAT_SESSION_KEY);
+    } catch {}
+}
+
+function appendUserMessageToChatbox(chatbox, rawText, { persist = true } = {}) {
+    const userMsgEl = document.createElement("div");
+    userMsgEl.className = "message user-message";
+    userMsgEl.innerHTML = escapeHtml(rawText);
+    chatbox.appendChild(userMsgEl);
+    chatbox.scrollTop = chatbox.scrollHeight;
+    if (persist) {
+        chatHistory.push({ role: "user", text: rawText });
+        saveChatSession();
+    }
+}
+
+function appendBotReplyToChatbox(chatbox, htmlContent, rawReplyText, { persist = true } = {}) {
     const routes = extractRoutesFromMessage(htmlContent, rawReplyText);
     const msgEl = document.createElement("div");
     msgEl.className = "message bot-message";
     msgEl.innerHTML = htmlContent + buildAiRouteActionBar(routes);
     chatbox.appendChild(msgEl);
     chatbox.scrollTop = chatbox.scrollHeight;
+    if (persist) {
+        chatHistory.push({ role: "bot", html: htmlContent, raw: rawReplyText || htmlContent });
+        saveChatSession();
+    }
 }
 
 function getLocalFallbackAnswer(rawQuestion) {
@@ -510,6 +569,7 @@ function upgradeChatbotUI() {
             if (activeUserLocation) {
                 activeUserLocation = null;
                 updateLocUI("", false);
+                saveChatSession();
                 return;
             }
             if (!navigator.geolocation) {
@@ -521,10 +581,12 @@ function upgradeChatbotUI() {
                 (pos) => {
                     activeUserLocation = resolveDenizliLocationMeta(pos.coords.latitude, pos.coords.longitude);
                     updateLocUI(`KONUM AKTİF: ${activeUserLocation.area_label}`, true);
+                    saveChatSession();
                 },
                 () => {
                     activeUserLocation = null;
                     updateLocUI("Konum izni alınamadı — sorunda semtini yazabilirsin", false);
+                    saveChatSession();
                 },
                 { enableHighAccuracy: false, timeout: 9000, maximumAge: 120000 }
             );
@@ -537,6 +599,7 @@ function upgradeChatbotUI() {
         locClearBtn.addEventListener("click", () => {
             activeUserLocation = null;
             updateLocUI("", false);
+            saveChatSession();
         });
     }
 
@@ -558,16 +621,41 @@ function upgradeChatbotUI() {
     // Inline display:none stilini kaldırıp sınıf bazlı animasyonlu aç/kapa yönet
     chatPopup.style.display = "";
 
-    const setChatOpen = (open) => {
+    const setChatOpen = (open, { persist = true, skipFocus = false } = {}) => {
         chatPopup.classList.toggle("is-open", open);
         modernTrigger.classList.toggle("is-open", open);
         modernTrigger.setAttribute("aria-expanded", String(open));
         const iconSlot = document.getElementById("grAiTriggerIcon");
         if (iconSlot) iconSlot.innerHTML = open ? CLOSE_ICON_SVG : SPARKLE_ICON_SVG;
-        if (open && userInput) {
+        if (persist) saveChatSession(open);
+        if (open && userInput && !skipFocus) {
             setTimeout(() => userInput.focus(), 80);
         }
     };
+
+    // Sayfa geçişlerinde AI sohbet geçmişini sessionStorage üzerinden koru
+    const savedSession = loadChatSession();
+    if (savedSession) {
+        previousInteractionId = savedSession.interactionId;
+        if (savedSession.location && savedSession.location.area_label) {
+            activeUserLocation = savedSession.location;
+            updateLocUI(`KONUM AKTİF: ${activeUserLocation.area_label}`, true);
+        }
+        if (savedSession.history.length > 0) {
+            chatHistory = savedSession.history.slice();
+            chatbox.innerHTML = `<div class="message bot-message">${WELCOME_MESSAGE_HTML}</div>`;
+            chatHistory.forEach((item) => {
+                if (item && item.role === "user" && typeof item.text === "string") {
+                    appendUserMessageToChatbox(chatbox, item.text, { persist: false });
+                } else if (item && item.role === "bot" && typeof item.html === "string") {
+                    appendBotReplyToChatbox(chatbox, item.html, item.raw || item.html, { persist: false });
+                }
+            });
+        }
+        if (savedSession.open && window.innerWidth > 960) {
+            setChatOpen(true, { persist: false, skipFocus: true });
+        }
+    }
 
     modernTrigger.addEventListener("click", () => {
         setChatOpen(!chatPopup.classList.contains("is-open"));
@@ -582,7 +670,7 @@ function upgradeChatbotUI() {
     if (resetBtn) {
         resetBtn.addEventListener("click", () => {
             if (isSending) return;
-            previousInteractionId = null;
+            clearChatSession();
             chatbox.innerHTML = `<div class="message bot-message">${WELCOME_MESSAGE_HTML}</div>`;
             if (userInput) userInput.focus();
         });
@@ -651,10 +739,7 @@ async function sendMessage() {
     isSending = true;
     if (sendBtn) sendBtn.disabled = true;
 
-    const userMsgEl = document.createElement("div");
-    userMsgEl.className = "message user-message";
-    userMsgEl.innerHTML = escapeHtml(raw);
-    chatbox.appendChild(userMsgEl);
+    appendUserMessageToChatbox(chatbox, raw);
     userInput.value = "";
 
     const typingEl = document.createElement("div");
