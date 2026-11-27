@@ -198,7 +198,7 @@ const QUICK_PROMPTS = [
 ];
 
 const WELCOME_MESSAGE_HTML =
-    "Merhaba! Ben <strong>Beraber Gezelim</strong>'in Denizli yapay zeka rehberiyim. Sana özel günlük rota planlayabilir, güncel belediye otobüs hatlarını ve yöresel durakları önerebilirim. Ne keşfetmek istersin?";
+    "Merhaba! Ben <strong>Denizli'yi Geziyoruz</strong>'un yapay zeka rehberiyim. Sana özel günlük rota planlayabilir, güncel belediye otobüs hatlarını ve yöresel durakları önerebilirim. Ne keşfetmek istersin?";
 
 const SPARKLE_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/><path d="M19 3v3"/><path d="M20.5 4.5h-3"/><path d="M5 17v2.5"/><path d="M6.25 18.25H3.75"/></svg>`;
 const CLOSE_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>`;
@@ -380,7 +380,7 @@ function upgradeChatbotUI() {
     if (!chatPopup.querySelector(".gr-ai-footnote")) {
         const foot = document.createElement("div");
         foot.className = "gr-ai-footnote";
-        foot.textContent = "BERABER GEZELİM · DENİZLİ AI REHBERİ";
+        foot.textContent = "DENİZLİ'Yİ GEZİYORUZ · DENİZLİ AI REHBERİ";
         chatPopup.appendChild(foot);
     }
 

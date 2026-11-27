@@ -1,7 +1,7 @@
 // Cloudflare Pages Function — POST /api/chat
 // Ücretsiz Cloudflare Pages üzerinde GEMINI_API_KEY'i gizli tutarak gerçek Gemini Interactions API'ye bağlanır.
 
-const SYSTEM_INSTRUCTION = `Sen "Beraber Gezelim" (Denizli Sinematik Keşif & Rota Portali) web sitesinin resmi yapay zeka Gezi Asistanısın.
+const SYSTEM_INSTRUCTION = `Sen "Denizli'yi Geziyoruz" (denizliyigeziyoruz.com.tr — Denizli Sinematik Keşif & Rota Portali) web sitesinin resmi yapay zeka Gezi Asistanısın.
 Görevin: Ziyaretçilere Denizli'nin gezilecek yerleri, termal rotaları, yöresel lezzetleri ve toplu taşıma (otobüs/minibüs) güzergâhları hakkında kısa, net, samimi ve doğru Türkçe rehberlik sunmak.
 
 Sitedeki doğrulanmış Denizli toplu taşıma ve rota bilgileri:

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beraber Gezelim — Denizli Sinematik Rota &amp; Kültür Portali</title>
+  <title>Denizli'yi Geziyoruz — Denizli Sinematik Rota &amp; Kültür Portali</title>
   <meta name="description" content="Denizli'nin travertenleri, antik kentleri, kanyonları, termal kaynakları ve yöresel mirası için sinematik keşif rehberi." />
   <link rel="icon" type="image/png" href="img/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,13 +15,40 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="css/chatbot.css" />
   <link rel="stylesheet" href="css/golge-portal.css" />
+  <!-- SEO-PWA-START -->
+  <meta name="theme-color" content="#100f0e" />
+  <link rel="canonical" href="https://denizliyigeziyoruz.com.tr/" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="img/icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Denizli'yi Geziyoruz" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://denizliyigeziyoruz.com.tr/" />
+  <meta property="og:title" content="Denizli'yi Geziyoruz — Denizli Sinematik Rota &amp; Kültür Portali" />
+  <meta property="og:description" content="Denizli'nin travertenleri, antik kentleri, kanyonları, termal kaynakları ve yöresel mirası için sinematik keşif rehberi." />
+  <meta property="og:image" content="https://denizliyigeziyoruz.com.tr/img/pamukkale_new.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Denizli'yi Geziyoruz — Denizli Sinematik Rota &amp; Kültür Portali" />
+  <meta name="twitter:description" content="Denizli'nin travertenleri, antik kentleri, kanyonları, termal kaynakları ve yöresel mirası için sinematik keşif rehberi." />
+  <meta name="twitter:image" content="https://denizliyigeziyoruz.com.tr/img/pamukkale_new.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Denizli'yi Geziyoruz",
+    "url": "https://denizliyigeziyoruz.com.tr/",
+    "inLanguage": "tr-TR",
+    "description": "Denizli'nin travertenleri, antik kentleri, kanyonları, termal kaynakları ve yöresel mirası için sinematik keşif rehberi."
+  }
+  </script>
+  <!-- SEO-PWA-END -->
 </head>
 <body class="is-loading">
 
   <!-- 1. Açılış Perdesi (Curtain Preloader) -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-inner">
-      <span class="preloader-wordmark">BERABER GEZELİM</span>
+      <span class="preloader-wordmark">DENİZLİ'Yİ GEZİYORUZ</span>
       <div class="preloader-bar"><div class="preloader-progress" id="preloaderProgress"></div></div>
       <span class="preloader-caption">37.7765° K · 29.0864° D — DENİZLİ ROTA ARŞİVİ</span>
     </div>
@@ -47,14 +74,14 @@
       <span class="hud-divider"></span>
       <span id="hudScrollPct">00%</span>
     </div>
-    <div class="hud-coords"><span>BERABER GEZELİM · 37.77°K 29.08°D</span></div>
+    <div class="hud-coords"><span>DENİZLİ'Yİ GEZİYORUZ · 37.77°K 29.08°D</span></div>
   </div>
 
   <!-- 5. Uyarlanabilir Cam Üst Bar -->
   <header class="site-header" id="siteHeader" data-theme="dark">
     <a href="index.html" class="brand-mark" data-cursor="ANA SAHNE">
       <span class="brand-mark-dot" aria-hidden="true"></span>
-      <span>BERABER GEZELİM</span>
+      <span>DENİZLİ'Yİ GEZİYORUZ</span>
     </a>
     <nav class="main-nav" aria-label="Ana gezinme">
       <a href="index.html" class="is-current" data-cursor="GİT">Anasayfa</a>
@@ -64,6 +91,11 @@
       <a href="iletisim.html" data-cursor="GİT">İletişim</a>
     </nav>
     <div class="header-actions">
+      <button type="button" class="trip-header-btn" id="tripHeaderBtn" aria-label="Rotam gezi planını aç" data-cursor="ROTAM">
+        <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+        <span>Rotam</span>
+        <span class="trip-count-badge" id="tripCountBadge">0</span>
+      </button>
       <a href="#rotalar" class="cta-pill header-cta-desktop" data-cursor="KEŞFET">Rotaları Keşfet →</a>
       <button
         type="button"
@@ -585,7 +617,7 @@
   <footer class="site-footer" data-hud-theme="dark" data-hud-label="ARŞİV / SON">
     <div class="gr-container">
       <div class="footer-top-bar">
-        <span class="footer-meta">© 2026 BERABER GEZELİM · DENİZLİ KEŞİF &amp; KÜLTÜR PORTALİ</span>
+        <span class="footer-meta">© 2026 DENİZLİ'Yİ GEZİYORUZ · DENİZLİ KEŞİF &amp; KÜLTÜR PORTALİ</span>
         <div class="footer-links">
           <a href="index.html" data-cursor="GİT">Anasayfa</a>
           <a href="nasilgiderim.html" data-cursor="GİT">Nasıl Giderim</a>
@@ -596,7 +628,7 @@
       </div>
     </div>
     <div class="footer-monumental" aria-hidden="true">
-      <span>BERABER GEZELİM</span>
+      <span>DENİZLİ'Yİ GEZİYORUZ</span>
     </div>
   </footer>
 
@@ -609,7 +641,7 @@
     </div>
     <div id="chatbox">
       <div class="message bot-message">
-        Merhaba! Ben Beraber Gezelim'in yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?
+        Merhaba! Ben Denizli'yi Geziyoruz'un yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?
       </div>
     </div>
     <div class="chatbot-input-container">

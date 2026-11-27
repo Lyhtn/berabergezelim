@@ -921,10 +921,417 @@
     });
   }
 
+  // =========================================================================
+  // 5. "ROTAM" KİŞİSEL GEZİ PLANI SEPETİ (localStorage + WhatsApp Paylaş)
+  // =========================================================================
+  const TRIP_STORAGE_KEY = "dyg_trip_plan_v1";
+  const ROUTE_DURATION_HOURS = {
+    "pamukkale.html": 3.5,
+    "teleferik.html": 2.5,
+    "kaleici.html": 1.5,
+    "camlik.html": 2,
+    "seyirtepesi.html": 1.5,
+    "bayramyeri.html": 1,
+    "atatürk.html": 1,
+    "kentmuzesi.html": 1.5,
+    "babadaglı.html": 1,
+    "vakiflarhamami.html": 1.5,
+    "denizli-horozcam-heykeli.html": 0.5,
+    "mavievosmanlikonagi.html": 0.75,
+    "gazi-ilkokulu-denizli.html": 0.5,
+    "kaklikmagrası.html": 1.5,
+    "keleglan-magrasi.html": 1,
+    "acipayamkanyonu.html": 2.5,
+    "suleymanligolu.html": 2.5,
+    "gunayselalesi.html": 2,
+    "sakizciler-selalesi.html": 2,
+    "topuklu-yaylasi.html": 4,
+    "kartal-golu.html": 6,
+    "salvan-cami.html": 0.75,
+    "ucari-goleti.html": 2
+  };
+
+  function getSavedTrip() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(TRIP_STORAGE_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed.filter((f) => ROUTE_INTEL[f]) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function setSavedTrip(list) {
+    const clean = Array.from(new Set(list.filter((f) => ROUTE_INTEL[f])));
+    try {
+      localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify(clean));
+    } catch {}
+    syncTripUI();
+  }
+
+  function toggleTripRoute(file) {
+    if (!ROUTE_INTEL[file]) return;
+    const list = getSavedTrip();
+    if (list.includes(file)) {
+      setSavedTrip(list.filter((f) => f !== file));
+    } else {
+      setSavedTrip([...list, file]);
+    }
+  }
+
+  function smartSortTrip(list) {
+    if (list.length <= 2) return list;
+    // Delikliçınar merkezden başlayarak en yakın komşu sıralaması
+    let curLat = 37.7745;
+    let curLng = 29.0865;
+    const remaining = [...list];
+    const ordered = [];
+    while (remaining.length > 0) {
+      let bestIdx = 0;
+      let bestD = Infinity;
+      for (let i = 0; i < remaining.length; i++) {
+        const r = ROUTE_INTEL[remaining[i]];
+        const d = haversineKm(curLat, curLng, r.lat, r.lng);
+        if (d < bestD) {
+          bestD = d;
+          bestIdx = i;
+        }
+      }
+      const nextFile = remaining.splice(bestIdx, 1)[0];
+      ordered.push(nextFile);
+      curLat = ROUTE_INTEL[nextFile].lat;
+      curLng = ROUTE_INTEL[nextFile].lng;
+    }
+    return ordered;
+  }
+
+  function buildTripShareText(list) {
+    const totalHours = list.reduce((sum, f) => sum + (ROUTE_DURATION_HOURS[f] || 1.5), 0);
+    const lines = [
+      `🗺️ *Denizli Gezi Planım* (${list.length} Durak · ~${totalHours.toFixed(1).replace(".0", "")} Saat)`,
+      ""
+    ];
+    list.forEach((f, idx) => {
+      const r = ROUTE_INTEL[f];
+      const busText = r.lines.map((l) => l.label).join(" / ");
+      lines.push(`${idx + 1}. *${r.name}*`);
+      lines.push(`   🚌 ${busText}`);
+      lines.push(`   🔗 https://denizliyigeziyoruz.com.tr/${encodeURI(f)}`);
+    });
+    lines.push("");
+    lines.push("✨ Denizli'yi Geziyoruz ile planlandı: https://denizliyigeziyoruz.com.tr");
+    return lines.join("\n");
+  }
+
+  function ensureTripDrawer() {
+    if (document.getElementById("grTripDrawer")) return;
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "grTripBackdrop";
+    backdrop.className = "trip-drawer-backdrop";
+
+    const drawer = document.createElement("aside");
+    drawer.id = "grTripDrawer";
+    drawer.className = "trip-drawer";
+    drawer.setAttribute("aria-label", "Rotam gezi planı");
+    drawer.setAttribute("aria-hidden", "true");
+    drawer.innerHTML = `
+      <div class="trip-drawer-head">
+        <div>
+          <span class="geo-transit-eyebrow"><i class="fa-solid fa-bookmark" aria-hidden="true"></i> KİŞİSEL DENİZLİ PLANIM</span>
+          <h3>Rotam</h3>
+        </div>
+        <button type="button" class="trip-drawer-close" id="grTripClose" aria-label="Planı kapat">×</button>
+      </div>
+      <div class="trip-drawer-summary" id="grTripSummary" style="display:none;"></div>
+      <div class="trip-drawer-body" id="grTripBody"></div>
+      <div class="trip-drawer-foot" id="grTripFoot" style="display:none;">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="trip-wa-btn" id="grTripWaBtn">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true" style="font-size:1rem;"></i> WhatsApp'ta Paylaş
+        </a>
+        <div class="trip-foot-row">
+          <button type="button" class="trip-sec-btn" id="grTripSortBtn"><i class="fa-solid fa-route" aria-hidden="true"></i> Akıllı Sırala</button>
+          <button type="button" class="trip-sec-btn" id="grTripCopyBtn"><i class="fa-regular fa-copy" aria-hidden="true"></i> Kopyala</button>
+          <button type="button" class="trip-sec-btn" id="grTripClearBtn"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Temizle</button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(drawer);
+
+    const setDrawerOpen = (open) => {
+      drawer.classList.toggle("is-open", open);
+      backdrop.classList.toggle("is-open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      if (open) syncTripUI();
+    };
+
+    backdrop.addEventListener("click", () => setDrawerOpen(false));
+    drawer.querySelector("#grTripClose").addEventListener("click", () => setDrawerOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) setDrawerOpen(false);
+    });
+
+    const headerBtn = document.getElementById("tripHeaderBtn");
+    if (headerBtn) {
+      headerBtn.addEventListener("click", () => setDrawerOpen(!drawer.classList.contains("is-open")));
+    }
+
+    drawer.querySelector("#grTripSortBtn").addEventListener("click", () => {
+      const sorted = smartSortTrip(getSavedTrip());
+      setSavedTrip(sorted);
+    });
+
+    drawer.querySelector("#grTripCopyBtn").addEventListener("click", () => {
+      const list = getSavedTrip();
+      if (!list.length) return;
+      const text = buildTripShareText(list);
+      const btn = drawer.querySelector("#grTripCopyBtn");
+      navigator.clipboard?.writeText(text).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i> Kopyalandı`;
+        setTimeout(() => { btn.innerHTML = orig; }, 1800);
+      }).catch(() => {});
+    });
+
+    drawer.querySelector("#grTripClearBtn").addEventListener("click", () => {
+      setSavedTrip([]);
+    });
+  }
+
+  function syncTripUI() {
+    const list = getSavedTrip();
+    const badge = document.getElementById("tripCountBadge");
+    const headerBtn = document.getElementById("tripHeaderBtn");
+    if (badge) badge.textContent = String(list.length);
+    if (headerBtn) headerBtn.classList.toggle("has-items", list.length > 0);
+
+    document.querySelectorAll("[data-trip-route]").forEach((btn) => {
+      const f = btn.getAttribute("data-trip-route");
+      const saved = list.includes(f);
+      btn.classList.toggle("is-saved", saved);
+      btn.innerHTML = saved
+        ? `<i class="fa-solid fa-bookmark" aria-hidden="true"></i> Rotamda`
+        : `<i class="fa-regular fa-bookmark" aria-hidden="true"></i> Rotama Ekle`;
+    });
+
+    const body = document.getElementById("grTripBody");
+    const summary = document.getElementById("grTripSummary");
+    const foot = document.getElementById("grTripFoot");
+    const waBtn = document.getElementById("grTripWaBtn");
+    if (!body || !summary || !foot) return;
+
+    if (list.length === 0) {
+      summary.style.display = "none";
+      foot.style.display = "none";
+      body.innerHTML = `
+        <div class="trip-empty-state">
+          <span class="geo-transit-eyebrow" style="justify-content:center;">HENÜZ DURAK SEÇMEDİN</span>
+          <p>Beğendiğin Denizli rotalarında <strong>"Rotama Ekle"</strong> butonuna bas; toplam gezi süreni, otobüs hatlarını ve WhatsApp paylaşım planını anında çıkaralım.</p>
+          <button type="button" class="geo-locate-btn" id="grTripSampleBtn" style="width:100%;">
+            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Örnek 1 Günlük Denizli Planı Yükle
+          </button>
+        </div>
+      `;
+      body.querySelector("#grTripSampleBtn")?.addEventListener("click", () => {
+        setSavedTrip(["pamukkale.html", "teleferik.html", "kaleici.html"]);
+      });
+      return;
+    }
+
+    const totalHours = list.reduce((sum, f) => sum + (ROUTE_DURATION_HOURS[f] || 1.5), 0);
+    const uniqueLines = [];
+    const seen = new Set();
+    list.forEach((f) => {
+      ROUTE_INTEL[f].lines.forEach((l) => {
+        if (!seen.has(l.label)) {
+          seen.add(l.label);
+          uniqueLines.push(l);
+        }
+      });
+    });
+
+    summary.style.display = "flex";
+    summary.innerHTML = `
+      <div class="geo-metric-strip" style="margin-bottom:0;">
+        <span class="geo-metric-pill"><i class="fa-solid fa-map-pin" aria-hidden="true"></i> ${list.length} Durak</span>
+        <span class="geo-metric-pill"><i class="fa-regular fa-clock" aria-hidden="true"></i> Tahmini ~${totalHours.toFixed(1).replace(".0", "")} Saat</span>
+      </div>
+      <div class="bus-badge-row" style="margin-top:0.2rem;">${renderBusBadges(uniqueLines.slice(0, 6))}</div>
+    `;
+
+    body.innerHTML = list
+      .map((f, idx) => {
+        const r = ROUTE_INTEL[f];
+        const num = String(idx + 1).padStart(2, "0");
+        const hrs = ROUTE_DURATION_HOURS[f] || 1.5;
+        return `
+          <div class="trip-stop-item">
+            <span class="trip-stop-num">${num}</span>
+            <div>
+              <a href="${f}" class="trip-stop-title">${r.name} →</a>
+              <span class="trip-stop-meta">${r.lines.map((l) => l.label).join(" · ")} · ~${hrs} SAAT</span>
+            </div>
+            <button type="button" class="trip-stop-remove" data-remove-route="${f}" aria-label="${r.name} durağını kaldır">×</button>
+          </div>
+        `;
+      })
+      .join("");
+
+    body.querySelectorAll("[data-remove-route]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-remove-route");
+        setSavedTrip(getSavedTrip().filter((x) => x !== target));
+      });
+    });
+
+    foot.style.display = "flex";
+    if (waBtn) {
+      waBtn.href = `https://wa.me/?text=${encodeURIComponent(buildTripShareText(list))}`;
+    }
+  }
+
+  function wireTripButtons(file) {
+    ensureTripDrawer();
+
+    // Rota detay sayfası Hero meta bandına "Rotama Ekle" butonu ekle
+    if (ROUTE_INTEL[file]) {
+      const heroMeta = document.querySelector(".route-hero-meta");
+      if (heroMeta && !heroMeta.querySelector("[data-trip-route]")) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "trip-add-btn";
+        btn.setAttribute("data-trip-route", file);
+        btn.setAttribute("data-cursor", "EKLE");
+        btn.addEventListener("click", () => toggleTripRoute(file));
+        heroMeta.appendChild(btn);
+      }
+    }
+
+    // nasilgiderim.html tüm 23 kartına "Rotama Ekle" butonu ekle
+    if (file === "nasilgiderim.html") {
+      document.querySelectorAll(".route-card-actions").forEach((actions) => {
+        if (actions.querySelector("[data-trip-route]")) return;
+        const card = actions.closest("article");
+        const link = card?.querySelector('a[href$=".html"]');
+        const href = (link?.getAttribute("href") || "").toLowerCase();
+        if (!ROUTE_INTEL[href]) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "trip-add-btn";
+        btn.setAttribute("data-trip-route", href);
+        btn.setAttribute("data-cursor", "EKLE");
+        btn.addEventListener("click", () => toggleTripRoute(href));
+        actions.appendChild(btn);
+      });
+    }
+
+    syncTripUI();
+  }
+
+  // =========================================================================
+  // 6. CANLI DENİZLİ HAVA DURUMU & AKILLI ROTA ÖNERİSİ (Open-Meteo · 0 TL)
+  // =========================================================================
+  const WEATHER_CACHE_KEY = "dyg_weather_cache_v1";
+
+  function describeWmoWeather(code, temp) {
+    let label = "Açık";
+    let icon = "fa-sun";
+    if (code === 0) { label = "Açık & Güneşli"; icon = "fa-sun"; }
+    else if (code <= 2) { label = "Az Bulutlu"; icon = "fa-cloud-sun"; }
+    else if (code === 3) { label = "Parçalı Bulutlu"; icon = "fa-cloud"; }
+    else if (code >= 45 && code <= 48) { label = "Sisli"; icon = "fa-smog"; }
+    else if (code >= 51 && code <= 67) { label = "Yağmurlu"; icon = "fa-cloud-rain"; }
+    else if (code >= 71 && code <= 77) { label = "Karlı"; icon = "fa-snowflake"; }
+    else if (code >= 80 && code <= 82) { label = "Sağanak Yağışlı"; icon = "fa-cloud-showers-heavy"; }
+    else if (code >= 95) { label = "Gökgürültülü Fırtına"; icon = "fa-cloud-bolt"; }
+
+    let tip = "Pamukkale travertenleri, Denizli Teleferik ve Seyir Tepesi için açık görüş ve ideal gezi havası.";
+    if (code >= 51) {
+      tip = "Yağışlı hava — kapalı alanlar olan Kaklık Mağarası, Kent Müzesi, Atatürk Müzesi ve Kaleiçi Çarşısı için harika zaman.";
+    } else if (temp >= 31) {
+      tip = "Hava sıcak — 1400m serin Bağbaşı Yaylası (Teleferik), Çamlık Parkı ve Güney/Sakızcılar şelaleleri ideal tercih.";
+    } else if (temp <= 11) {
+      tip = "Hava serin — 36°C Pamukkale Antik Havuz ve 58°C Karahayıt Kırmızı Su termalleri için tam zamanı.";
+    }
+    return { label, icon, tip };
+  }
+
+  async function fetchDenizliWeather() {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(WEATHER_CACHE_KEY) || "null");
+      if (cached && Date.now() - cached.ts < 15 * 60 * 1000) {
+        return cached.data;
+      }
+    } catch {}
+
+    try {
+      const res = await fetch(
+        "https://api.open-meteo.com/v1/forecast?latitude=37.7765&longitude=29.0864&current=temperature_2m,weather_code,wind_speed_10m&timezone=Europe%2FIstanbul"
+      );
+      if (!res.ok) return null;
+      const json = await res.json();
+      const cur = json?.current;
+      if (!cur || typeof cur.temperature_2m !== "number") return null;
+      const data = {
+        temp: Math.round(cur.temperature_2m),
+        code: Number(cur.weather_code || 0),
+        wind: Math.round(cur.wind_speed_10m || 0)
+      };
+      try {
+        sessionStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+      } catch {}
+      return data;
+    } catch {
+      return null;
+    }
+  }
+
+  async function mountLiveWeather(file) {
+    let targetEl = null;
+    let isIvory = false;
+    let position = "beforebegin";
+
+    if (file === "index.html") {
+      targetEl = document.querySelector("#rotalar .section-header-row");
+      position = "beforebegin";
+    } else if (file === "nasilgiderim.html") {
+      targetEl = document.getElementById("geoHubBanner") || document.querySelector(".route-filter-bar");
+      position = "beforebegin";
+    } else if (ROUTE_INTEL[file]) {
+      targetEl = document.querySelector("#kesif .route-quick-facts");
+      position = "afterend";
+      isIvory = true;
+    }
+
+    if (!targetEl || document.querySelector(".live-weather-strip")) return;
+
+    const weather = await fetchDenizliWeather();
+    if (!weather) return;
+
+    const desc = describeWmoWeather(weather.code, weather.temp);
+    const strip = document.createElement("div");
+    strip.className = `live-weather-strip${isIvory ? " is-ivory" : ""}`;
+    strip.innerHTML = `
+      <div class="live-weather-main">
+        <i class="fa-solid ${desc.icon}" style="font-size:1.25rem; color:${isIvory ? "var(--accent-bronze-light)" : "var(--accent-mineral)"};" aria-hidden="true"></i>
+        <span class="live-weather-temp">${weather.temp}°C</span>
+        <div class="live-weather-meta">
+          <span class="live-weather-city">DENİZLİ · CANLI HAVA</span>
+          <span class="live-weather-cond">${desc.label} · Rüzgâr ${weather.wind} km/s</span>
+        </div>
+      </div>
+      <p class="live-weather-tip">${desc.tip}</p>
+    `;
+    targetEl.insertAdjacentElement(position, strip);
+  }
+
   function init() {
     const file = getCurrentFile();
     enhanceRouteDetailPage(file);
     enhanceNasilGiderimHub(file);
+    wireTripButtons(file);
+    mountLiveWeather(file);
   }
 
   if (document.readyState === "loading") {

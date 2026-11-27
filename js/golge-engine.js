@@ -77,7 +77,7 @@
       pre.setAttribute("aria-hidden", "true");
       pre.innerHTML = `
         <div class="preloader-inner">
-          <span class="preloader-wordmark">BERABER GEZELİM</span>
+          <span class="preloader-wordmark">DENİZLİ'Yİ GEZİYORUZ</span>
           <div class="preloader-bar"><div class="preloader-progress" id="preloaderProgress"></div></div>
           <span class="preloader-caption">37.7765° K · 29.0864° D — DENİZLİ ROTA ARŞİVİ</span>
         </div>
@@ -121,7 +121,7 @@
           <span class="hud-divider"></span>
           <span id="hudScrollPct">00%</span>
         </div>
-        <div class="hud-coords"><span>BERABER GEZELİM · 37.77°K 29.08°D</span></div>
+        <div class="hud-coords"><span>DENİZLİ'Yİ GEZİYORUZ · 37.77°K 29.08°D</span></div>
       `;
       document.body.appendChild(hud);
     }
@@ -144,12 +144,17 @@
       header.innerHTML = `
         <a href="index.html" class="brand-mark" data-cursor="ANA SAHNE">
           <span class="brand-mark-dot" aria-hidden="true"></span>
-          <span>BERABER GEZELİM</span>
+          <span>DENİZLİ'Yİ GEZİYORUZ</span>
         </a>
         <nav class="main-nav" aria-label="Ana gezinme">
           ${navHtml}
         </nav>
         <div class="header-actions">
+          <button type="button" class="trip-header-btn" id="tripHeaderBtn" aria-label="Rotam gezi planını aç" data-cursor="ROTAM">
+            <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+            <span>Rotam</span>
+            <span class="trip-count-badge" id="tripCountBadge">0</span>
+          </button>
           <a href="nasilgiderim.html" class="cta-pill header-cta-desktop" data-cursor="ROTA">Rotaları Keşfet →</a>
           <button type="button" class="menu-burger" id="menuBurger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobileDrawer" data-cursor="MENÜ">
             <span></span><span></span>
@@ -190,7 +195,7 @@
             <p>${subtitle}</p>
             <div class="route-hero-meta">
               <span class="route-pill-tag">37.7765° K · 29.0864° D</span>
-              <span class="route-pill-tag">BERABER GEZELİM</span>
+              <span class="route-pill-tag">DENİZLİ'Yİ GEZİYORUZ</span>
             </div>
           </div>
         `;
@@ -246,12 +251,12 @@
       monumental.innerHTML = `
         <div class="gr-container">
           <div class="footer-top-bar">
-            <span class="footer-meta">© 2026 BERABER GEZELİM · DENİZLİ KEŞİF & KÜLTÜR PORTALİ</span>
+            <span class="footer-meta">© 2026 DENİZLİ'Yİ GEZİYORUZ · DENİZLİ KEŞİF & KÜLTÜR PORTALİ</span>
             <div class="footer-links">${footerLinks}</div>
           </div>
         </div>
         <div class="footer-monumental" aria-hidden="true">
-          <span>BERABER GEZELİM</span>
+          <span>DENİZLİ'Yİ GEZİYORUZ</span>
         </div>
       `;
       existingFooter.replaceWith(monumental);
@@ -692,11 +697,18 @@
     if (rafId) cancelAnimationFrame(rafId);
   });
 
-  // Rota İstihbaratı, Hızlı Bilgi Kartları, Otobüs Rozetleri & GPS Konum Motorunu yükle
+  // Rota İstihbaratı, Hızlı Bilgi Kartları, Otobüs Rozetleri, Rotam Planlayıcı, Hava Durumu & GPS Motorunu yükle
   if (!window.BERABER_GEZELIM_INTEL && !document.querySelector('script[src*="route-intel.js"]')) {
     const intelScript = document.createElement("script");
     intelScript.src = "js/route-intel.js";
     intelScript.defer = true;
     document.body.appendChild(intelScript);
+  }
+
+  // PWA Service Worker kaydı
+  if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
   }
 })();
