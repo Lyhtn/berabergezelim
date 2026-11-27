@@ -72,6 +72,10 @@
           </p>
 
           <form class="gr-contact-form" id="contactForm" novalidate>
+            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;" aria-hidden="true">
+              <label for="cWebsite">Web Sitesi</label>
+              <input id="cWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="gr-form-row">
               <div class="gr-field">
                 <label for="cName">Ad Soyad</label>
@@ -147,28 +151,7 @@
     </div>
   </div>
 
-  <script>
-    (() => {
-      const form = document.getElementById("contactForm");
-      const status = document.getElementById("contactFormStatus");
-      if (!form || !status) return;
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = (document.getElementById("cName")?.value || "").trim();
-        const email = (document.getElementById("cEmail")?.value || "").trim();
-        const topic = document.getElementById("cTopic")?.value || "Genel";
-        const msg = (document.getElementById("cMessage")?.value || "").trim();
-        if (!name || !email || !msg) {
-          status.style.color = "var(--accent-poppy)";
-          status.textContent = "Lütfen ad soyad, e-posta ve mesaj alanlarını doldurun.";
-          return;
-        }
-        status.style.color = "var(--accent-ok)";
-        status.textContent = `Teşekkürler ${name}! "${topic}" konulu mesajınız kaydedildi.`;
-        form.reset();
-      });
-    })();
-  </script>
+  <script type="module" src="js/contact-firebase.js?v=20261136"></script>
   <script src="js/ai-chatbot.js?v=20261134"></script>
   <script src="js/golge-engine.js?v=20261135"></script>
 </body>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Yönetim Paneli | Denizli'yi Geziyoruz</title>
+  <link rel="icon" type="image/png" href="img/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/admin.css?v=20261136" />
+</head>
+<body class="admin-body">
+
+  <!-- 1. Admin Giriş Ekranı -->
+  <section class="adm-login-shell" id="admLoginShell">
+    <div class="adm-login-card">
+      <span class="adm-eyebrow"><span class="adm-eyebrow-dot" aria-hidden="true"></span>DENİZLİ'Yİ GEZİYORUZ · ADMIN</span>
+      <h1>Yönetim Paneli</h1>
+      <p class="adm-login-sub">İletişim formundan gelen rota önerilerini ve mesajları yönetmek için giriş yapın.</p>
+
+      <form id="admLoginForm" novalidate>
+        <div class="adm-field">
+          <label for="admEmail">Yönetici E-Postası</label>
+          <input id="admEmail" type="email" autocomplete="username" placeholder="bugraakbugra@hotmail.com" required />
+        </div>
+        <div class="adm-field">
+          <label for="admPassword">Şifre</label>
+          <div class="adm-input-wrap">
+            <input id="admPassword" type="password" autocomplete="current-password" placeholder="••••••••" required />
+            <button type="button" class="adm-pass-toggle" id="admPassToggle" aria-label="Şifreyi göster veya gizle">
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="adm-btn adm-btn-primary" id="admLoginBtn">Giriş Yap →</button>
+        <p class="adm-status-msg" id="admLoginStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="adm-login-links">
+        <button type="button" class="adm-text-btn" id="admResetPassBtn">Şifremi Sıfırla</button>
+        <a href="index.html" class="adm-text-btn">← Siteye Dön</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Korumalı Yönetim Paneli -->
+  <div class="adm-hidden" id="admDashboardShell">
+    <header class="adm-topbar">
+      <div class="adm-topbar-inner">
+        <div class="adm-brand">
+          <span class="adm-brand-sub">FİRESTORE CANLI İLETİŞİM ARŞİVİ</span>
+          <h1 class="adm-brand-title">Denizli'yi Geziyoruz · Admin</h1>
+        </div>
+        <div class="adm-top-actions">
+          <span class="adm-user-pill" id="admUserPill">Yönetici</span>
+          <button type="button" class="adm-top-btn" id="admRefreshBtn">
+            <i class="fa-solid fa-rotate" aria-hidden="true"></i> Yenile
+          </button>
+          <a href="iletisim.html" class="adm-top-btn">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i> İletişim Sayfası
+          </a>
+          <a href="index.html" class="adm-top-btn">
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Siteye Dön
+          </a>
+          <button type="button" class="adm-top-btn is-logout" id="admLogoutBtn">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Çıkış
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="adm-main">
+      <section class="adm-kpi-grid" aria-label="Mesaj özet istatistikleri">
+        <article class="adm-kpi-card">
+          <span class="adm-kpi-label">Toplam Mesaj</span>
+          <span class="adm-kpi-val" id="kpiTotal">0</span>
+        </article>
+        <article class="adm-kpi-card is-accent">
+          <span class="adm-kpi-label">Yeni (Okunmamış)</span>
+          <span class="adm-kpi-val" id="kpiNew">0</span>
+        </article>
+        <article class="adm-kpi-card">
+          <span class="adm-kpi-label">Yanıtlandı</span>
+          <span class="adm-kpi-val" id="kpiReplied">0</span>
+        </article>
+        <article class="adm-kpi-card">
+          <span class="adm-kpi-label">Rota Önerileri</span>
+          <span class="adm-kpi-val" id="kpiRoutes">0</span>
+        </article>
+      </section>
+
+      <section class="adm-toolbar" aria-label="Mesaj filtreleri">
+        <div class="adm-tabs" role="tablist">
+          <button type="button" class="adm-tab is-active" data-status="all">Tümü</button>
+          <button type="button" class="adm-tab" data-status="new">Yeni</button>
+          <button type="button" class="adm-tab" data-status="read">Okundu</button>
+          <button type="button" class="adm-tab" data-status="replied">Yanıtlandı</button>
+          <button type="button" class="adm-tab" data-status="archived">Arşiv</button>
+        </div>
+        <div class="adm-filters-right">
+          <select id="admTopicFilter" class="adm-select" aria-label="Konu filtresi">
+            <option value="all">Tüm Konular</option>
+            <option value="Rota Önerisi">Yeni Rota Önerisi</option>
+            <option value="Otobüs / Ulaşım Güncellemesi">Otobüs / Ulaşım Güncellemesi</option>
+            <option value="İş Birliği / Sponsorluk">İş Birliği / Sponsorluk</option>
+            <option value="Genel Soru">Genel Soru</option>
+          </select>
+          <input id="admSearchInput" type="search" class="adm-search" placeholder="İsim, e-posta veya mesaj ara..." aria-label="Mesaj ara" />
+        </div>
+      </section>
+
+      <p class="adm-status-msg" id="admBoardStatus" style="margin-bottom: 1rem;" role="status" aria-live="polite"></p>
+      <section class="adm-list" id="admMessageList" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <script type="module" src="js/admin-panel.js?v=20261136"></script>
+</body>
+</html>

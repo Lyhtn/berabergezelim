@@ -1,0 +1,650 @@
+/* ============================================================================
+   DENİZLİ'Yİ GEZİYORUZ — YÖNETİM PANELİ (/admin)
+   Vizon & Krem (#f8f3eb / #e4d5c0) + Karahayıt Bakır (#b0562c) + Espresso (#1b1613)
+   ============================================================================ */
+
+:root {
+  --adm-bg: #171310;
+  --adm-bg-soft: #221c18;
+  --adm-cream: #f8f3eb;
+  --adm-cream-card: #fffdf9;
+  --adm-vizon: #e4d5c0;
+  --adm-vizon-deep: #d8c6ae;
+  --adm-ink: #1e1814;
+  --adm-muted: #67584a;
+  --adm-copper: #b0562c;
+  --adm-copper-hover: #944420;
+  --adm-teal: #146673;
+  --adm-ok: #1f7a4c;
+  --adm-danger: #b43c32;
+  --adm-border: rgba(128, 106, 84, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.admin-body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #f6f0e6 0%, #eadfce 100%);
+  color: var(--adm-ink);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.adm-hidden {
+  display: none !important;
+}
+
+/* ---------- Giriş Ekranı ---------- */
+.adm-login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(176, 86, 44, 0.14), transparent 46%),
+    radial-gradient(circle at 82% 80%, rgba(20, 102, 115, 0.11), transparent 46%),
+    linear-gradient(160deg, #f7f2e9 0%, #e7dac6 100%);
+}
+
+.adm-login-card {
+  width: min(440px, 100%);
+  background: var(--adm-cream-card);
+  border: 1px solid var(--adm-border);
+  border-radius: 18px;
+  padding: 2.1rem 2rem 1.85rem;
+  box-shadow:
+    0 28px 70px rgba(28, 21, 16, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.adm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--adm-copper);
+  margin-bottom: 0.5rem;
+}
+
+.adm-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--adm-teal);
+}
+
+.adm-login-card h1 {
+  margin: 0 0 0.45rem;
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--adm-ink);
+  letter-spacing: -0.02em;
+}
+
+.adm-login-sub {
+  margin: 0 0 1.5rem;
+  font-size: 0.9rem;
+  color: var(--adm-muted);
+}
+
+.adm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  margin-bottom: 1rem;
+}
+
+.adm-field label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--adm-muted);
+}
+
+.adm-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.adm-field input,
+.adm-select,
+.adm-search,
+.adm-note-input {
+  width: 100%;
+  padding: 0.74rem 0.9rem;
+  background: #fbf8f3;
+  border: 1px solid var(--adm-border);
+  border-radius: 10px;
+  color: var(--adm-ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.adm-field input:focus,
+.adm-select:focus,
+.adm-search:focus,
+.adm-note-input:focus {
+  border-color: var(--adm-copper);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(176, 86, 44, 0.14);
+}
+
+.adm-pass-toggle {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: 0;
+  color: var(--adm-muted);
+  cursor: pointer;
+  padding: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.adm-pass-toggle:hover {
+  color: var(--adm-copper);
+}
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.15rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.adm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.adm-btn-primary {
+  width: 100%;
+  background: var(--adm-copper);
+  color: #fffdf9;
+  border-color: var(--adm-copper);
+}
+
+.adm-btn-primary:hover:not(:disabled) {
+  background: var(--adm-copper-hover);
+  border-color: var(--adm-copper-hover);
+  transform: translateY(-1px);
+}
+
+.adm-login-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(128, 106, 84, 0.16);
+}
+
+.adm-text-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--adm-copper);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.adm-text-btn:hover {
+  text-decoration: underline;
+  color: var(--adm-copper-hover);
+}
+
+.adm-status-msg {
+  margin: 0.85rem 0 0;
+  min-height: 1.25em;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.adm-status-msg.is-error {
+  color: var(--adm-danger);
+}
+
+.adm-status-msg.is-ok {
+  color: var(--adm-ok);
+}
+
+/* ---------- Panel Üst Çubuk & Yerleşim ---------- */
+.adm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(27, 22, 19, 0.95);
+  backdrop-filter: blur(14px);
+  color: #faf5ed;
+  border-bottom: 1px solid rgba(220, 142, 98, 0.28);
+}
+
+.adm-topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0.9rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.adm-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.adm-brand-sub {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #dc8e62;
+}
+
+.adm-brand-title {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #faf5ed;
+}
+
+.adm-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.adm-user-pill {
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #e9dcc9;
+}
+
+.adm-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #faf5ed;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.adm-top-btn:hover {
+  border-color: #dc8e62;
+  color: #f4b792;
+  background: rgba(220, 142, 98, 0.14);
+}
+
+.adm-top-btn.is-logout:hover {
+  border-color: #e57368;
+  color: #ffb4ad;
+  background: rgba(180, 60, 50, 0.18);
+}
+
+.adm-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.65rem 1.4rem 3.5rem;
+}
+
+/* ---------- KPI Kartları ---------- */
+.adm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.45rem;
+}
+
+.adm-kpi-card {
+  background: var(--adm-cream-card);
+  border: 1px solid var(--adm-border);
+  border-radius: 14px;
+  padding: 1.05rem 1.15rem;
+  box-shadow: 0 6px 20px rgba(38, 28, 18, 0.05);
+}
+
+.adm-kpi-card.is-accent {
+  border-left: 4px solid var(--adm-copper);
+}
+
+.adm-kpi-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--adm-muted);
+  margin-bottom: 0.32rem;
+}
+
+.adm-kpi-val {
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--adm-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Filtre Araç Çubuğu ---------- */
+.adm-toolbar {
+  background: var(--adm-cream-card);
+  border: 1px solid var(--adm-border);
+  border-radius: 14px;
+  padding: 0.95rem 1.1rem;
+  margin-bottom: 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.adm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.adm-tab {
+  padding: 0.44rem 0.82rem;
+  border-radius: 999px;
+  background: #f3ece0;
+  border: 1px solid rgba(128, 106, 84, 0.24);
+  color: var(--adm-ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.adm-tab.is-active {
+  background: var(--adm-copper);
+  border-color: var(--adm-copper);
+  color: #fffdf9;
+}
+
+.adm-filters-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  flex: 1 1 320px;
+  justify-content: flex-end;
+}
+
+.adm-select {
+  width: auto;
+  min-width: 190px;
+  padding: 0.56rem 0.78rem;
+  font-size: 0.84rem;
+}
+
+.adm-search {
+  width: min(280px, 100%);
+  padding: 0.56rem 0.85rem;
+  font-size: 0.84rem;
+}
+
+/* ---------- Mesaj Kartları ---------- */
+.adm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.adm-empty {
+  background: var(--adm-cream-card);
+  border: 1px dashed var(--adm-border);
+  border-radius: 14px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--adm-muted);
+}
+
+.adm-msg-card {
+  background: var(--adm-cream-card);
+  border: 1px solid var(--adm-border);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 6px 22px rgba(34, 24, 16, 0.05);
+  transition: border-color 0.2s ease;
+}
+
+.adm-msg-card.is-new {
+  border-left: 4px solid var(--adm-copper);
+}
+
+.adm-msg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.adm-msg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.adm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.adm-badge.is-new {
+  background: rgba(176, 86, 44, 0.14);
+  color: var(--adm-copper);
+  border: 1px solid rgba(176, 86, 44, 0.34);
+}
+
+.adm-badge.is-read {
+  background: rgba(20, 102, 115, 0.12);
+  color: var(--adm-teal);
+  border: 1px solid rgba(20, 102, 115, 0.3);
+}
+
+.adm-badge.is-replied {
+  background: rgba(31, 122, 76, 0.12);
+  color: var(--adm-ok);
+  border: 1px solid rgba(31, 122, 76, 0.3);
+}
+
+.adm-badge.is-archived {
+  background: rgba(103, 88, 74, 0.12);
+  color: var(--adm-muted);
+  border: 1px solid rgba(103, 88, 74, 0.28);
+}
+
+.adm-topic-tag {
+  padding: 0.22rem 0.62rem;
+  border-radius: 7px;
+  background: #efe5d5;
+  color: #46382c;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.adm-msg-date {
+  font-size: 0.76rem;
+  color: var(--adm-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.adm-sender-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.9rem;
+  margin-bottom: 0.65rem;
+}
+
+.adm-sender-name {
+  font-family: "Unbounded", sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--adm-ink);
+}
+
+.adm-sender-email {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--adm-teal);
+  text-decoration: none;
+}
+
+.adm-sender-email:hover {
+  text-decoration: underline;
+}
+
+.adm-msg-body {
+  margin: 0 0 0.95rem;
+  padding: 0.85rem 1rem;
+  background: #f8f3eb;
+  border: 1px solid rgba(128, 106, 84, 0.16);
+  border-radius: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.92rem;
+  color: #241d18;
+}
+
+.adm-note-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.adm-note-input {
+  flex: 1 1 260px;
+  padding: 0.52rem 0.78rem;
+  font-size: 0.84rem;
+}
+
+.adm-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding-top: 0.72rem;
+  border-top: 1px dashed rgba(128, 106, 84, 0.22);
+}
+
+.adm-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.adm-act-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 8px;
+  background: #f4ece0;
+  border: 1px solid rgba(128, 106, 84, 0.28);
+  color: var(--adm-ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.adm-act-btn:hover {
+  border-color: var(--adm-copper);
+  color: var(--adm-copper);
+  background: #fffdf9;
+}
+
+.adm-act-btn.is-teal:hover {
+  border-color: var(--adm-teal);
+  color: var(--adm-teal);
+}
+
+.adm-act-btn.is-danger:hover {
+  border-color: var(--adm-danger);
+  color: var(--adm-danger);
+  background: rgba(180, 60, 50, 0.08);
+}
+
+@media (max-width: 900px) {
+  .adm-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .adm-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-login-card {
+    padding: 1.65rem 1.35rem;
+  }
+
+  .adm-topbar-inner,
+  .adm-main {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

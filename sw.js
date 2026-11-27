@@ -1,5 +1,5 @@
 // sw.js — Denizli'yi Geziyoruz Çevrimdışı (Offline) PWA Önbellek Motoru
-const CACHE_NAME = "dyg-pwa-v20261135";
+const CACHE_NAME = "dyg-pwa-v20261136";
 
 const CORE_PRECACHE = [
   "./",
@@ -63,6 +63,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
+  if (url.pathname === "/admin" || url.pathname === "/admin.html") return;
 
   const isNav =
     request.mode === "navigate" ||
