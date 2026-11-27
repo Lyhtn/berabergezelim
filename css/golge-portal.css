@@ -1566,12 +1566,12 @@ header.site-header nav.main-nav a,
   color: rgba(22, 20, 18, 0.76);
 }
 
-.slate-booking-section > .gr-container .portal-actions .cta-outline {
+.slate-booking-section .cta-outline {
   color: var(--text-dark);
-  border-color: rgba(22, 20, 18, 0.3);
+  border-color: rgba(22, 20, 18, 0.34);
 }
 
-.slate-booking-section > .gr-container .portal-actions .cta-outline:hover {
+.slate-booking-section .cta-outline:hover {
   border-color: var(--accent-bronze-light);
   color: var(--accent-bronze-light);
 }
@@ -1648,12 +1648,12 @@ header.site-header nav.main-nav a,
   padding: 1.85rem;
 }
 
-.price-card .cta-outline {
+.slate-booking-section .price-card .cta-outline {
   color: var(--text-light);
   border-color: rgba(246, 242, 234, 0.28);
 }
 
-.price-card .cta-outline:hover {
+.slate-booking-section .price-card .cta-outline:hover {
   border-color: var(--accent-champagne);
   color: var(--accent-champagne-hover);
 }
