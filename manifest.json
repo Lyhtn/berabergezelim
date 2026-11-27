@@ -1,7 +1,7 @@
 {
   "name": "Denizli'yi Geziyoruz — Denizli Keşif & Ulaşım Portali",
   "short_name": "Denizli Gezi",
-  "description": "Denizli'nin 23 doğrulanmış rotası, canlı GPS otobüs rehberi, termal duraklar ve yapay zeka gezi asistanı.",
+  "description": "Denizli'nin 28 seçkin rotası, canlı GPS otobüs rehberi, termal duraklar ve yapay zeka gezi asistanı.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
