@@ -98,20 +98,28 @@ const PAGE_LINK_MAP = {
 function formatGeminiReply(text) {
     let safe = escapeHtml(text);
     const linkTokens = [];
-    const makeLink = (href, label) => {
+    const makeLink = (href, label, isExternal = false) => {
         const idx = linkTokens.length;
-        linkTokens.push(`<a href='${href}' class='qa-link'>${label} →</a>`);
+        const attrs = isExternal ? " target='_blank' rel='noopener noreferrer'" : "";
+        const arrow = isExternal ? "↗" : "→";
+        linkTokens.push(`<a href='${href}' class='qa-link'${attrs}>${label}\u00A0${arrow}</a>`);
         return `@@LINK_${idx}@@`;
     };
 
-    // 1) Markdown [Etiket](dosya.html) biçimini güvenli yer tutucuya çevir
+    // 1) Markdown [Etiket](dosya.html) ve güvenli [Etiket](https://...) biçimlerini yer tutucuya çevir
     safe = safe.replace(
         /\[([^\]]+)\]\((`?[a-z0-9ğüşöçıİ\-]+\.html`?)\)/gi,
         function (_, customLabel, rawFile) {
             const cleanFile = rawFile.replace(/`/g, "").toLowerCase();
             const entry = PAGE_LINK_MAP[cleanFile];
             const href = entry ? entry.href : rawFile.replace(/`/g, "");
-            return makeLink(href, customLabel);
+            return makeLink(href, customLabel, false);
+        }
+    );
+    safe = safe.replace(
+        /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/gi,
+        function (_, customLabel, url) {
+            return makeLink(url, customLabel, true);
         }
     );
     // 2) Satır başı Markdown madde işaretlerini (* veya -) temiz nokta (•) yap

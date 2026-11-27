@@ -2387,6 +2387,12 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
 }
 
 /* ---------- 15. Responsive Kırılımlar ---------- */
+@media (max-width: 1320px) {
+  .hud-coords {
+    display: none !important;
+  }
+}
+
 @media (max-width: 1080px) {
   header.site-header nav.main-nav,
   .main-nav,
@@ -2487,7 +2493,7 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
   }
 
   .portal-stepper {
-    bottom: 3.35rem;
+    bottom: 4.55rem;
     max-width: calc(100% - 1.5rem);
   }
 
