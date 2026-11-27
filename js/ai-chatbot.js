@@ -6,10 +6,10 @@ let isSending = false;
 let activeUserLocation = null;
 
 const qaPairs = {
-    "merhaba": "Merhaba! Denizli'yi Geziyoruz'a hoş geldiniz. 28 seçkin Denizli rotası, otobüs hatları (230, 130, 250, 110...) veya termal duraklar hakkında soru sorabilirsiniz.",
-    "selam": "Selam! Pamukkale, Laodikeia, Teleferik, Işıklı Gölü, Çamlık veya toplu taşıma hatları hakkında yardımcı olabilirim.",
+    "merhaba": "Merhaba! Denizli'yi Geziyoruz'a hoş geldiniz. 38 seçkin Denizli rotası, otobüs hatları (230, 130, 250, 110...) veya termal duraklar hakkında soru sorabilirsiniz.",
+    "selam": "Selam! Pamukkale, Laodikeia, Karahayıt, Teleferik, Işıklı Gölü, Buldan veya toplu taşıma hatları hakkında yardımcı olabilirim.",
     "nasılsın": "İyiyim, teşekkürler! Hangi Denizli durağına nasıl gideceğinizi sorabilirsiniz.",
-    "nasıl giderim": "28 seçkin Denizli rotası, gerçek belediye otobüs numaraları ve Google Haritalar bağlantıları için <a href='nasilgiderim.html' class='qa-link'>Nasıl Giderim? →</a> sayfasına geçebilirsiniz.",
+    "nasıl giderim": "38 seçkin Denizli rotası, gerçek belediye otobüs numaraları ve Google Haritalar bağlantıları için <a href='nasilgiderim.html' class='qa-link'>Nasıl Giderim? →</a> sayfasına geçebilirsiniz.",
     "otobüs": "Denizli'de öne çıkan hatlar: Pamukkale &amp; Laodikeia için <strong>230</strong> ve <strong>Otogar Peron 76</strong>; Teleferik için <strong>130 &amp; 131</strong>; Çamlık için <strong>120, 250, 300, 350</strong>; Kaleiçi için <strong>110, 120, 140, 460</strong>. Tüm liste: <a href='nasilgiderim.html' class='qa-link'>Nasıl Giderim? →</a>.",
     "pamukkale otobüs": "Pamukkale'ye <strong>230 numaralı belediye otobüsü</strong> veya Denizli Otogarı alt kat <strong>Peron 76</strong> minibüsleriyle (07:00–23:30, 15–20 dk arayla) ulaşabilirsiniz. Detaylar: <a href='pamukkale.html' class='qa-link'>Pamukkale Rehberi →</a>.",
     "pamukkale": "Pamukkale travertenleri ve Hierapolis'e <strong>230 numaralı otobüs</strong> veya <strong>Otogar Peron 76</strong> minibüsleriyle 25–30 dakikada gidilir. Detaylı rehber: <a href='pamukkale.html' class='qa-link'>Pamukkale Rehberi →</a>.",
@@ -29,7 +29,18 @@ const qaPairs = {
     "incegiz": "380m duvarlı İncegiz (Arapapıştı) Kanyonu için Otogar'dan <strong>Kale</strong> minibüsü + Kemer Barajı geçişi kullanılır. Detaylar: <a href='incegiz-kanyonu.html' class='qa-link'>İncegiz Kanyonu →</a>.",
     "arapapıştı": "Zümrüt suları ve kaya mezarlarıyla ünlü Arapapıştı (İncegiz) Kanyonu için <a href='incegiz-kanyonu.html' class='qa-link'>İncegiz Kanyonu →</a> sayfasına bakın.",
     "termal": "Pamukkale Antik Havuz (36°C), Karahayıt Kırmızı Su (58°C), Kaklık Mağarası ve Hierapolis Arkeoloji Müzesi rehberi: <a href='termal-turizm.html' class='qa-link'>Termal Rotalar →</a>.",
-    "karahayıt": "Karahayıt Kırmızı Su, Pamukkale'nin 5 km kuzeyindedir. Otogar <strong>Peron 76</strong> Pamukkale–Karahayıt minibüsleriyle direkt ulaşabilirsiniz. Detaylar: <a href='termal-turizm.html' class='qa-link'>Termal Rotalar →</a>.",
+    "karahayıt": "58°C Karahayıt Kırmızı Su, Pamukkale'nin 5 km kuzeyindedir. Otogar <strong>Peron 76</strong> veya 230 hattıyla gidebilirsiniz (<a href='karahayit-kirmizisu.html' class='qa-link'>Karahayıt Kırmızı Su →</a>).",
+    "attouda": "Sarayköy Hisar Köyü'ndeki Attouda Antik Kenti'ne Otogar'dan Sarayköy minibüsüyle geçebilirsiniz (<a href='attouda-hisarkoy.html' class='qa-link'>Attouda &amp; Hisar Köyü →</a>).",
+    "colossae": "Honaz eteklerindeki Colossae Antik Kenti için Otogar'dan Honaz minibüslerini kullanabilirsiniz (<a href='colossae-antik-kenti.html' class='qa-link'>Colossae Antik Kenti →</a>).",
+    "çardak": "Selçuklu mirası Çardak (Hanabad) Kervansarayı'na Otogar'dan Çardak minibüsleriyle ~45 dk'da ulaşılır (<a href='cardak-kervansarayi.html' class='qa-link'>Çardak Kervansarayı →</a>).",
+    "apollon": "Çal Bahadınlar'daki Apollon Lairbenos Tapınağı için Otogar'dan Çal minibüsü kullanılır (<a href='apollon-lairbenos.html' class='qa-link'>Apollon Lairbenos →</a>).",
+    "homa": "Çivril'deki Homa (Gümüşsu) Şelalesi için Otogar'dan Çivril + Gümüşsu hattını kullanabilirsiniz (<a href='homa-selalesi.html' class='qa-link'>Homa Şelalesi →</a>).",
+    "gümüşsu": "Gümüşsu (Homa) Şelalesi detayları ve ulaşım: <a href='homa-selalesi.html' class='qa-link'>Homa Şelalesi →</a>.",
+    "kısık": "Büyük Menderes'in oyduğu Çal Kısık Kanyonu için <a href='kisik-kanyonu.html' class='qa-link'>Çal Kısık Kanyonu →</a> rehberine bakabilirsiniz.",
+    "saklı göl": "Honaz Yukarı Dağdere'deki Saklı Göl'e Honaz minibüsleriyle geçebilirsiniz (<a href='sakli-gol-dagdere.html' class='qa-link'>Saklı Göl (Dağdere) →</a>).",
+    "buldan": "Tarihi Buldan evleri ve dokuma çarşısı için Otogar'dan Buldan minibüsleri ~45 dk'da ulaşır (<a href='buldan-tarihi-evleri.html' class='qa-link'>Buldan Tarihi Evleri →</a>).",
+    "balon": "Pamukkale sıcak hava balonu ve Çameli Yaylacık yamaç paraşütü detayları: <a href='cameli-yaylacik-parasut.html' class='qa-link'>Balon &amp; Paraşüt →</a>.",
+    "paraşüt": "Denizli'de balon ve yamaç paraşütü uçuşları için <a href='cameli-yaylacik-parasut.html' class='qa-link'>Balon &amp; Paraşüt →</a> sayfasını inceleyin.",
     "teleferik": "Denizli Teleferik ve Bağbaşı Yaylası'na <strong>130</strong> ve <strong>131</strong> numaralı belediye otobüsleriyle doğrudan <em>Teleferik (1388)</em> durağına gidebilirsiniz. Detaylar: <a href='teleferik.html' class='qa-link'>Teleferik & Bağbaşı →</a>.",
     "bağbaşı": "1400 metre rakımlı Bağbaşı Yaylası'na <strong>130 / 131</strong> otobüsleriyle teleferik alt istasyonuna gidip teleferikle çıkabilirsiniz. Detaylar: <a href='teleferik.html' class='qa-link'>Teleferik & Bağbaşı →</a>.",
     "çamlık": "Çamlık Parkı'na <strong>120, 250, 300</strong> ve <strong>350</strong> numaralı belediye otobüsleriyle yaklaşık 15 dakikada ulaşabilirsiniz. Detaylar: <a href='camlik.html' class='qa-link'>Çamlık Parkı →</a>.",
@@ -45,7 +56,7 @@ const qaPairs = {
     "kebap": "Meşhur Denizli Kebabı sakız odunu fırınında pişer; Tarihi <a href='kaleici.html' class='qa-link'>Kaleiçi Çarşısı →</a> çevresindeki tarihi kebapçılarda tadabilirsiniz.",
     "otogar": "Denizli Otogarı alt katındaki (bodrum kat) ilçe peronlarından Pamukkale &amp; Laodikeia (Peron 76), Kaklık, Acıpayam, Buldan, Çal, Çivril, Güney, Kale ve Beyağaç minibüsleri kalkar.",
     "havaalanı": "Denizli Çardak Havalimanı (DNZ) şehir merkezine servisle yaklaşık 40–45 dakika mesafededir.",
-    "ulaşım": "Şehir içi otobüslerde Denizli Kart veya temassız kart geçerlidir. Tüm 28 rota ve canlı GPS sıralama için <a href='nasilgiderim.html' class='qa-link'>Nasıl Giderim? →</a> sayfasına bakın.",
+    "ulaşım": "Şehir içi otobüslerde Denizli Kart veya temassız kart geçerlidir. Tüm 38 rota ve canlı GPS sıralama için <a href='nasilgiderim.html' class='qa-link'>Nasıl Giderim? →</a> sayfasına bakın.",
     "iletişim": "Rota önerisi veya sorularınız için <a href='iletisim.html' class='qa-link'>İletişim →</a> sayfasındaki mesaj formunu kullanabilirsiniz.",
     "hakkında": "Proje hikâyesi ve vizyonumuz için <a href='hakkinda.html' class='qa-link'>Hakkında →</a> sayfasını ziyaret edebilirsiniz.",
     "denizli": "Denizli; Pamukkale, Laodikeia, Tripolis gibi antik kentleri, termal kaynakları, Işıklı Gölü, Bozdağ Kayak Merkezi ve kanyonlarıyla Ege'nin en zengin keşif şehirlerindendir.",
@@ -112,7 +123,17 @@ const PAGE_LINK_MAP = {
     "gunayselalesi.html": { href: "gunayselalesi.html", label: "Güney Şelalesi" },
     "sakizciler-selalesi.html": { href: "sakizciler-selalesi.html", label: "Sakızcılar Şelalesi" },
     "topuklu-yaylasi.html": { href: "topuklu-yaylasi.html", label: "Topuklu Yaylası" },
-    "kartal-golu.html": { href: "kartal-golu.html", label: "Kartal Gölü" }
+    "kartal-golu.html": { href: "kartal-golu.html", label: "Kartal Gölü" },
+    "karahayit-kirmizisu.html": { href: "karahayit-kirmizisu.html", label: "Karahayıt Kırmızı Su" },
+    "attouda-hisarkoy.html": { href: "attouda-hisarkoy.html", label: "Attouda & Hisar Köyü" },
+    "colossae-antik-kenti.html": { href: "colossae-antik-kenti.html", label: "Colossae Antik Kenti" },
+    "cardak-kervansarayi.html": { href: "cardak-kervansarayi.html", label: "Çardak Kervansarayı" },
+    "apollon-lairbenos.html": { href: "apollon-lairbenos.html", label: "Apollon Lairbenos" },
+    "homa-selalesi.html": { href: "homa-selalesi.html", label: "Homa Şelalesi" },
+    "kisik-kanyonu.html": { href: "kisik-kanyonu.html", label: "Çal Kısık Kanyonu" },
+    "sakli-gol-dagdere.html": { href: "sakli-gol-dagdere.html", label: "Saklı Göl (Dağdere)" },
+    "buldan-tarihi-evleri.html": { href: "buldan-tarihi-evleri.html", label: "Buldan Tarihi Evleri" },
+    "cameli-yaylacik-parasut.html": { href: "cameli-yaylacik-parasut.html", label: "Balon & Yamaç Paraşütü" }
 };
 
 function formatGeminiReply(text) {

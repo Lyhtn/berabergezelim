@@ -48,6 +48,16 @@
     "suleymanligolu.html": "img/suleymanligolu.jpg",
     "teleferik.html": "img/teleferik.jpeg",
     "topuklu-yaylasi.html": "img/topuklu-yaylasi.jpg",
+    "karahayit-kirmizisu.html": "img/karahayit-kirmizisu.jpg",
+    "attouda-hisarkoy.html": "img/attouda.jpg",
+    "colossae-antik-kenti.html": "img/colossae.jpg",
+    "cardak-kervansarayi.html": "img/cardak-han.jpg",
+    "apollon-lairbenos.html": "img/apollon-lairbenos.jpg",
+    "homa-selalesi.html": "img/homa-selalesi.jpg",
+    "kisik-kanyonu.html": "img/kisik-kanyonu.jpg",
+    "sakli-gol-dagdere.html": "img/sakli-gol.jpg",
+    "buldan-tarihi-evleri.html": "img/buldan-evleri.jpg",
+    "cameli-yaylacik-parasut.html": "img/yamac-parasutu.jpg",
   };
 
   const getCurrentFile = () => {
