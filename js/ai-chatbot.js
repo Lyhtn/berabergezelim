@@ -61,8 +61,11 @@ function escapeHtml(s) {
 
 function formatGeminiReply(text) {
     let safe = escapeHtml(text);
-    // **kalın** metinleri güvenli <strong> yap
+    // Satır başı Markdown madde işaretlerini (* veya -) temiz nokta (•) yap
+    safe = safe.replace(/^[ \t]*[\*\-][ \t]+/gm, "• ");
+    // **kalın** ve *italik* metinleri güvenli HTML yap
     safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    safe = safe.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
     // Yerel .html sayfa adlarını tıklanabilir link yap
     safe = safe.replace(
         /\b([a-z0-9ğüşöçı\-]+\.html)\b/gi,
