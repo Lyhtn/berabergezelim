@@ -1948,6 +1948,7 @@
             .join("")}
         </div>
         <div class="denizli-map-controls">
+          <button type="button" class="denizli-map-ctrl-btn" id="mapLayerBtn" data-cursor="UYDU"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Uydu</button>
           <button type="button" class="denizli-map-ctrl-btn" id="mapFitBtn" data-cursor="SIĞDIR"><i class="fa-solid fa-maximize" aria-hidden="true"></i> Tümünü Sığdır</button>
           <button type="button" class="denizli-map-ctrl-btn" id="mapToggleBtn" aria-expanded="true" data-cursor="HARİTA"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i> Gizle</button>
         </div>
@@ -1964,6 +1965,7 @@
 
     const canvas = panel.querySelector("#denizliLeafletMap");
     const countEl = panel.querySelector("#denizliMapCount");
+    const layerBtn = panel.querySelector("#mapLayerBtn");
     const toggleBtn = panel.querySelector("#mapToggleBtn");
     const fitBtn = panel.querySelector("#mapFitBtn");
 
@@ -2046,11 +2048,34 @@
       .then((L) => {
         if (!canvas || map) return;
         map = L.map(canvas, { scrollWheelZoom: false, zoomControl: true }).setView([37.82, 29.15], 9);
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-          attribution: "&copy; OpenStreetMap &copy; CARTO",
-          subdomains: "abcd",
-          maxZoom: 18
-        }).addTo(map);
+        const streetLayer = L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+          {
+            attribution: "Tiles &copy; Esri — Denizli Rota Haritası",
+            maxZoom: 18
+          }
+        );
+        const satelliteLayer = L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          {
+            attribution: "Imagery &copy; Esri",
+            maxZoom: 18
+          }
+        );
+        streetLayer.addTo(map);
+        let isSatellite = false;
+        layerBtn?.addEventListener("click", () => {
+          isSatellite = !isSatellite;
+          if (isSatellite) {
+            map.removeLayer(streetLayer);
+            satelliteLayer.addTo(map);
+            layerBtn.innerHTML = `<i class="fa-solid fa-map" aria-hidden="true"></i> Yol Haritası`;
+          } else {
+            map.removeLayer(satelliteLayer);
+            streetLayer.addTo(map);
+            layerBtn.innerHTML = `<i class="fa-solid fa-layer-group" aria-hidden="true"></i> Uydu`;
+          }
+        });
 
         const savedSet = new Set(getSavedTrip());
         entries.forEach((entry) => {
