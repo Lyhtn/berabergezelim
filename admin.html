@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="css/admin.css?v=20261136" />
+  <link rel="stylesheet" href="css/admin.css?v=20261137" />
 </head>
 <body class="admin-body">
 
@@ -59,6 +59,9 @@
         </div>
         <div class="adm-top-actions">
           <span class="adm-user-pill" id="admUserPill">Yönetici</span>
+          <button type="button" class="adm-top-btn" id="admPassTogglePanelBtn">
+            <i class="fa-solid fa-key" aria-hidden="true"></i> Şifre Değiştir
+          </button>
           <button type="button" class="adm-top-btn" id="admRefreshBtn">
             <i class="fa-solid fa-rotate" aria-hidden="true"></i> Yenile
           </button>
@@ -76,6 +79,36 @@
     </header>
 
     <main class="adm-main">
+      <section class="adm-pass-card adm-hidden" id="admPassPanel" aria-label="Yönetici şifre güncelleme">
+        <div class="adm-pass-head">
+          <div>
+            <span class="adm-eyebrow"><span class="adm-eyebrow-dot" aria-hidden="true"></span>HESAP GÜVENLİĞİ</span>
+            <h2>Yönetici Şifresini Güncelle</h2>
+          </div>
+          <button type="button" class="adm-text-btn" id="admCancelPassBtn">Kapat ×</button>
+        </div>
+        <form id="admPassForm" novalidate>
+          <div class="adm-pass-grid">
+            <div class="adm-field">
+              <label for="admCurPass">Mevcut Şifre</label>
+              <input id="admCurPass" type="password" autocomplete="current-password" placeholder="Mevcut şifreniz" required />
+            </div>
+            <div class="adm-field">
+              <label for="admNewPass">Yeni Şifre (en az 8 karakter)</label>
+              <input id="admNewPass" type="password" autocomplete="new-password" minlength="8" placeholder="Yeni güçlü şifre" required />
+            </div>
+            <div class="adm-field">
+              <label for="admNewPassConfirm">Yeni Şifre Tekrar</label>
+              <input id="admNewPassConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Tekrar yazın" required />
+            </div>
+          </div>
+          <div class="adm-pass-actions">
+            <button type="submit" class="adm-btn adm-btn-primary" id="admSavePassBtn" style="width:auto;">Şifreyi Güncelle →</button>
+            <span class="adm-status-msg" id="admPassStatus" style="margin:0;" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
       <section class="adm-kpi-grid" aria-label="Mesaj özet istatistikleri">
         <article class="adm-kpi-card">
           <span class="adm-kpi-label">Toplam Mesaj</span>
@@ -120,6 +153,6 @@
     </main>
   </div>
 
-  <script type="module" src="js/admin-panel.js?v=20261136"></script>
+  <script type="module" src="js/admin-panel.js?v=20261137"></script>
 </body>
 </html>

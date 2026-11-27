@@ -627,9 +627,58 @@ body.admin-body {
   background: rgba(180, 60, 50, 0.08);
 }
 
+/* ---------- Panel İçi Şifre Değiştirme Kartı ---------- */
+.adm-pass-card {
+  background: var(--adm-cream-card);
+  border: 1px solid var(--adm-border);
+  border-left: 4px solid var(--adm-teal);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem 1.25rem;
+  margin-bottom: 1.35rem;
+  box-shadow: 0 10px 28px rgba(34, 24, 16, 0.08);
+}
+
+.adm-pass-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.95rem;
+}
+
+.adm-pass-head h2 {
+  margin: 0;
+  font-family: "Unbounded", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--adm-ink);
+}
+
+.adm-pass-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.adm-pass-grid .adm-field {
+  margin-bottom: 0;
+}
+
+.adm-pass-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  margin-top: 0.95rem;
+}
+
 @media (max-width: 900px) {
   .adm-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adm-pass-grid {
+    grid-template-columns: 1fr;
   }
 }
 

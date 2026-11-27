@@ -3,7 +3,10 @@ import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
-  sendPasswordResetEmail
+  sendPasswordResetEmail,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
+  updatePassword
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {
   collection,
@@ -62,6 +65,10 @@ function translateAuthError(code) {
       return "Geçerli bir e-posta adresi girin.";
     case "auth/too-many-requests":
       return "Çok fazla başarısız deneme yapıldı. Lütfen biraz bekleyin.";
+    case "auth/weak-password":
+      return "Yeni şifre çok zayıf. En az 8 karakterli güçlü bir şifre seçin.";
+    case "auth/requires-recent-login":
+      return "Güvenlik için lütfen mevcut şifrenizle tekrar giriş yapın.";
     case "auth/network-request-failed":
       return "Ağ bağlantısı kurulamadı. İnternetinizi kontrol edin.";
     default:
@@ -250,6 +257,76 @@ function wireEvents() {
 
   document.getElementById("admLogoutBtn")?.addEventListener("click", () => signOut(auth));
   document.getElementById("admRefreshBtn")?.addEventListener("click", fetchMessages);
+
+  const passPanel = document.getElementById("admPassPanel");
+  const passToggleBtn = document.getElementById("admPassTogglePanelBtn");
+  const passCancelBtn = document.getElementById("admCancelPassBtn");
+  const passForm = document.getElementById("admPassForm");
+  const passStatus = document.getElementById("admPassStatus");
+  const savePassBtn = document.getElementById("admSavePassBtn");
+
+  const setPassStatus = (msg, isError = false) => {
+    if (!passStatus) return;
+    passStatus.textContent = msg;
+    passStatus.className = `adm-status-msg ${isError ? "is-error" : "is-ok"}`;
+  };
+
+  passToggleBtn?.addEventListener("click", () => {
+    if (!passPanel) return;
+    const willOpen = passPanel.classList.contains("adm-hidden");
+    passPanel.classList.toggle("adm-hidden", !willOpen);
+    if (willOpen) {
+      setPassStatus("", false);
+      document.getElementById("admCurPass")?.focus();
+    }
+  });
+
+  passCancelBtn?.addEventListener("click", () => {
+    passPanel?.classList.add("adm-hidden");
+    passForm?.reset();
+    setPassStatus("", false);
+  });
+
+  passForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const user = auth.currentUser;
+    if (!user || !user.email) return;
+
+    const curPass = document.getElementById("admCurPass")?.value || "";
+    const newPass = document.getElementById("admNewPass")?.value || "";
+    const confirmPass = document.getElementById("admNewPassConfirm")?.value || "";
+
+    if (!curPass || !newPass || !confirmPass) {
+      setPassStatus("Tüm şifre alanlarını doldurun.", true);
+      return;
+    }
+    if (newPass.length < 8) {
+      setPassStatus("Yeni şifre en az 8 karakter olmalıdır.", true);
+      return;
+    }
+    if (newPass !== confirmPass) {
+      setPassStatus("Yeni şifreler birbiriyle eşleşmiyor.", true);
+      return;
+    }
+    if (newPass === curPass) {
+      setPassStatus("Yeni şifre mevcut şifrenizden farklı olmalıdır.", true);
+      return;
+    }
+
+    if (savePassBtn) savePassBtn.disabled = true;
+    setPassStatus("Şifre güncelleniyor...", false);
+    try {
+      const cred = EmailAuthProvider.credential(user.email, curPass);
+      await reauthenticateWithCredential(user, cred);
+      await updatePassword(user, newPass);
+      passForm.reset();
+      setPassStatus("Şifreniz başarıyla güncellendi!", false);
+    } catch (err) {
+      setPassStatus(translateAuthError(err?.code), true);
+    } finally {
+      if (savePassBtn) savePassBtn.disabled = false;
+    }
+  });
 
   document.querySelectorAll(".adm-tab").forEach((tab) => {
     tab.addEventListener("click", () => {

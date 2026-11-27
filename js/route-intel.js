@@ -106,8 +106,8 @@
   const ROUTE_INTEL = {
     "pamukkale.html": {
       name: "Pamukkale & Hierapolis",
-      lat: 37.9204,
-      lng: 29.1210,
+      lat: 37.9250,
+      lng: 29.1258,
       mapsQuery: "Pamukkale Travertenleri, Denizli",
       zone: "pamukkale",
       secondImg: "img/pamukkale-hierapolis.webp",
@@ -125,8 +125,8 @@
     },
     "teleferik.html": {
       name: "Denizli Teleferik & Bağbaşı Yaylası",
-      lat: 37.7347,
-      lng: 29.1361,
+      lat: 37.7146,
+      lng: 29.1373,
       mapsQuery: "Denizli Teleferik ve Bağbaşı Yaylası, Denizli",
       zone: "teleferik",
       secondImg: "img/teleferik-manzara.webp",
@@ -144,8 +144,8 @@
     },
     "kaleici.html": {
       name: "Tarihi Kaleiçi Çarşısı",
-      lat: 37.7819,
-      lng: 29.0835,
+      lat: 37.7858,
+      lng: 29.0844,
       mapsQuery: "Kaleiçi Çarşısı, Denizli",
       zone: "bayramyeri",
       lines: [
@@ -163,8 +163,8 @@
     },
     "camlik.html": {
       name: "Çamlık Parkı",
-      lat: 37.7458,
-      lng: 29.0869,
+      lat: 37.7414,
+      lng: 29.0900,
       mapsQuery: "Çamlık Parkı, Denizli",
       zone: "camlik",
       lines: [
@@ -182,8 +182,8 @@
     },
     "seyirtepesi.html": {
       name: "Seyir Tepesi Şehir Ormanı",
-      lat: 37.7376,
-      lng: 29.1185,
+      lat: 37.7352,
+      lng: 29.0887,
       mapsQuery: "Denizli Seyir Tepesi Şehir Ormanı",
       zone: "seyir",
       lines: [
@@ -201,8 +201,8 @@
     },
     "laodikya.html": {
       name: "Laodikeia Antik Kenti",
-      lat: 37.8358,
-      lng: 29.1086,
+      lat: 37.8367,
+      lng: 29.1078,
       mapsQuery: "Laodikeia Antik Kenti, Denizli",
       zone: "pamukkale",
       secondImg: "img/laodikya-2.webp",
@@ -220,8 +220,8 @@
     },
     "tripolis.html": {
       name: "Tripolis Antik Kenti",
-      lat: 38.0378,
-      lng: 28.9482,
+      lat: 38.0377,
+      lng: 28.9515,
       mapsQuery: "Tripolis Antik Kenti, Yenicekent, Buldan, Denizli",
       zone: "district",
       secondImg: "img/tripolis-2.webp",
@@ -239,8 +239,8 @@
     },
     "akhan-kervansarayi.html": {
       name: "Akhan Kervansarayı",
-      lat: 37.8124,
-      lng: 29.1463,
+      lat: 37.8183,
+      lng: 29.1356,
       mapsQuery: "Akhan Kervansarayı, Pamukkale, Denizli",
       zone: "pamukkale",
       lines: [
@@ -256,8 +256,8 @@
     },
     "hierapolis-muzesi.html": {
       name: "Hierapolis Arkeoloji Müzesi",
-      lat: 37.9251,
-      lng: 29.1245,
+      lat: 37.9250,
+      lng: 29.1239,
       mapsQuery: "Hierapolis Arkeoloji Müzesi, Pamukkale, Denizli",
       zone: "pamukkale",
       secondImg: "img/pamukkale-hierapolis.webp",
@@ -275,8 +275,8 @@
     },
     "tabae-antik-kenti.html": {
       name: "Tabae Antik Kenti (Kale-i Tavas)",
-      lat: 37.4342,
-      lng: 28.8435,
+      lat: 37.4392,
+      lng: 28.8453,
       mapsQuery: "Tabae Antik Kenti, Kale, Denizli",
       zone: "district",
       lines: [
@@ -292,8 +292,8 @@
     },
     "isikli-golu.html": {
       name: "Işıklı Gölü Nilüfer Bahçeleri",
-      lat: 38.2345,
-      lng: 29.9218,
+      lat: 38.2317,
+      lng: 29.9003,
       mapsQuery: "Işıklı Gölü, Çivril, Denizli",
       zone: "district",
       lines: [
@@ -309,8 +309,8 @@
     },
     "honaz-dagi.html": {
       name: "Honaz Dağı Milli Parkı",
-      lat: 37.6806,
-      lng: 29.2775,
+      lat: 37.6786,
+      lng: 29.2844,
       mapsQuery: "Honaz Dağı Milli Parkı, Honaz, Denizli",
       zone: "district",
       lines: [
@@ -326,8 +326,8 @@
     },
     "incegiz-kanyonu.html": {
       name: "İncegiz (Arapapıştı) Kanyonu",
-      lat: 37.3921,
-      lng: 28.6410,
+      lat: 37.5477,
+      lng: 28.5775,
       mapsQuery: "İncegiz Arapapıştı Kanyonu, Kale, Denizli",
       zone: "district",
       lines: [
@@ -343,8 +343,8 @@
     },
     "atatürk.html": {
       name: "Atatürk ve Etnografya Müzesi",
-      lat: 37.7797,
-      lng: 29.0837,
+      lat: 37.7838,
+      lng: 29.0835,
       mapsQuery: "Denizli Atatürk ve Etnografya Müzesi",
       zone: "bayramyeri",
       lines: [
@@ -362,8 +362,8 @@
     },
     "kentmuzesi.html": {
       name: "Denizli Kent Müzesi",
-      lat: 37.7751,
-      lng: 29.0867,
+      lat: 37.7819,
+      lng: 29.0853,
       mapsQuery: "Denizli Büyükşehir Belediyesi Kent Müzesi",
       zone: "cinar",
       lines: [
@@ -381,8 +381,8 @@
     },
     "babadaglı.html": {
       name: "Babadağlılar İşhanı & Tekstil Çarşısı",
-      lat: 37.7810,
-      lng: 29.0825,
+      lat: 37.7831,
+      lng: 29.0867,
       mapsQuery: "Babadağlılar İşhanı, Denizli",
       zone: "bayramyeri",
       secondImg: "img/babadagdokuma.webp",
@@ -402,8 +402,8 @@
     },
     "denizli-horozcam-heykeli.html": {
       name: "Delikliçınar Cam Horoz Heykeli",
-      lat: 37.7745,
-      lng: 29.0865,
+      lat: 37.7732,
+      lng: 29.0872,
       mapsQuery: "Delikliçınar Meydanı Cam Horoz Heykeli, Denizli",
       zone: "cinar",
       secondImg: "img/denizlihorozuhediyelik.webp",
@@ -424,8 +424,8 @@
     },
     "kaklikmagrası.html": {
       name: "Kaklık Mağarası",
-      lat: 37.8555,
-      lng: 29.3852,
+      lat: 37.8558,
+      lng: 29.3856,
       mapsQuery: "Kaklık Mağarası, Honaz, Denizli",
       zone: "district",
       lines: [
@@ -441,8 +441,8 @@
     },
     "keleglan-magrasi.html": {
       name: "Keloğlan Mağarası (Dodurgalar)",
-      lat: 37.3924,
-      lng: 29.4712,
+      lat: 37.3875,
+      lng: 29.4997,
       mapsQuery: "Keloğlan Mağarası, Acıpayam, Denizli",
       zone: "district",
       secondImg: "img/keloglan-sarkit.webp",
@@ -460,8 +460,8 @@
     },
     "acipayamkanyonu.html": {
       name: "Acıpayam Kanyonu",
-      lat: 37.3596,
-      lng: 29.3621,
+      lat: 37.2427,
+      lng: 29.1792,
       mapsQuery: "Acıpayam Kanyonu, Denizli",
       zone: "district",
       lines: [
@@ -477,8 +477,8 @@
     },
     "suleymanligolu.html": {
       name: "Süleymanlı Yayla Gölü (Buldan)",
-      lat: 38.0558,
-      lng: 28.7652,
+      lat: 38.0470,
+      lng: 28.7640,
       mapsQuery: "Süleymanlı Yayla Gölü, Buldan, Denizli",
       zone: "district",
       lines: [
@@ -494,8 +494,8 @@
     },
     "gunayselalesi.html": {
       name: "Güney Şelalesi",
-      lat: 38.1202,
-      lng: 29.0642,
+      lat: 38.1198,
+      lng: 29.0607,
       mapsQuery: "Güney Şelalesi, Denizli",
       zone: "district",
       lines: [
@@ -511,8 +511,8 @@
     },
     "sakizciler-selalesi.html": {
       name: "Sakızcılar (Ağlayan Kaya) Şelalesi",
-      lat: 38.0195,
-      lng: 29.4931,
+      lat: 38.0273,
+      lng: 29.2719,
       mapsQuery: "Sakızcılar Ağlayan Kaya Şelalesi, Çal, Denizli",
       zone: "district",
       lines: [
@@ -528,8 +528,8 @@
     },
     "topuklu-yaylasi.html": {
       name: "Topuklu Yaylası (Beyağaç)",
-      lat: 37.1636,
-      lng: 28.8315,
+      lat: 37.1725,
+      lng: 28.8564,
       mapsQuery: "Topuklu Yaylası, Beyağaç, Denizli",
       zone: "district",
       lines: [
@@ -545,8 +545,8 @@
     },
     "kartal-golu.html": {
       name: "Kartal Gölü (1903m)",
-      lat: 37.0955,
-      lng: 28.8648,
+      lat: 37.0959,
+      lng: 28.8501,
       mapsQuery: "Kartal Gölü, Beyağaç, Denizli",
       zone: "district",
       lines: [
@@ -562,8 +562,8 @@
     },
     "karahayit-kirmizisu.html": {
       name: "Karahayıt Kırmızı Su & Termal",
-      lat: 37.9675,
-      lng: 29.1044,
+      lat: 37.9654,
+      lng: 29.1027,
       mapsQuery: "Karahayıt Kırmızı Su, Pamukkale, Denizli",
       zone: "pamukkale",
       lines: [
@@ -579,8 +579,8 @@
     },
     "colossae-antik-kenti.html": {
       name: "Colossae (Kolossai) Antik Kenti",
-      lat: 37.7867,
-      lng: 29.2614,
+      lat: 37.7906,
+      lng: 29.2592,
       mapsQuery: "Colossae Antik Kenti, Honaz, Denizli",
       zone: "district",
       lines: [
@@ -596,8 +596,8 @@
     },
     "cardak-kervansarayi.html": {
       name: "Çardak (Hanabad) Kervansarayı",
-      lat: 37.8278,
-      lng: 29.6694,
+      lat: 37.8261,
+      lng: 29.6758,
       mapsQuery: "Çardak Hanabad Kervansarayı, Denizli",
       zone: "district",
       lines: [
@@ -632,8 +632,8 @@
     },
     "hierapolis-antik-havuz.html": {
       name: "Hierapolis Antik Havuz (Kleopatra)",
-      lat: 37.9259,
-      lng: 29.1264,
+      lat: 37.9225,
+      lng: 29.1283,
       mapsQuery: "Hierapolis Antik Havuz, Pamukkale, Denizli",
       zone: "pamukkale",
       secondImg: "img/pamukkale-hierapolis.webp",
@@ -670,8 +670,8 @@
     },
     "beycesultan-hoyugu.html": {
       name: "Beycesultan Höyüğü & Türbesi",
-      lat: 38.2508,
-      lng: 29.7019,
+      lat: 38.2500,
+      lng: 29.7000,
       mapsQuery: "Beycesultan Höyüğü, Çivril, Denizli",
       zone: "district",
       lines: [
@@ -687,8 +687,8 @@
     },
     "hancalar-koprusu.html": {
       name: "Tarihi Hancalar Köprüsü",
-      lat: 38.0755,
-      lng: 29.3652,
+      lat: 38.1316,
+      lng: 29.4333,
       mapsQuery: "Tarihi Hancalar Köprüsü, Çal, Denizli",
       zone: "district",
       lines: [
@@ -704,8 +704,8 @@
     },
     "husameddin-gazi-turbesi.html": {
       name: "Hüsameddin Gazi Bey Türbesi",
-      lat: 37.9814,
-      lng: 29.6078,
+      lat: 37.9790,
+      lng: 29.6090,
       mapsQuery: "Hüsameddin Gazi Türbesi, Baklan, Denizli",
       zone: "district",
       lines: [
@@ -721,8 +721,8 @@
     },
     "yazir-camii.html": {
       name: "Tarihi Yazır Camii & Anıt Çınar",
-      lat: 37.4564,
-      lng: 29.2775,
+      lat: 37.3647,
+      lng: 29.5594,
       mapsQuery: "Tarihi Yazır Camii, Acıpayam, Denizli",
       zone: "district",
       lines: [
@@ -738,8 +738,8 @@
     },
     "acigol-kus-cenneti.html": {
       name: "Acıgöl Doğa Alanı & Tuz Tabanı",
-      lat: 37.8261,
-      lng: 29.8861,
+      lat: 37.8267,
+      lng: 29.8878,
       mapsQuery: "Acıgöl, Çardak, Denizli",
       zone: "district",
       lines: [
@@ -755,8 +755,8 @@
     },
     "pamukkale-balon-parasut.html": {
       name: "Pamukkale Balon & Gökyüzü Rotası",
-      lat: 37.9261,
-      lng: 29.1310,
+      lat: 37.9434,
+      lng: 29.1364,
       mapsQuery: "Pamukkale Sıcak Hava Balonları, Denizli",
       zone: "pamukkale",
       secondImg: "img/pamukkale-balon-2.webp",
@@ -2047,7 +2047,7 @@
     loadLeafletAssets()
       .then((L) => {
         if (!canvas || map) return;
-        map = L.map(canvas, { scrollWheelZoom: false, zoomControl: true }).setView([37.82, 29.15], 9);
+        map = L.map(canvas, { scrollWheelZoom: false, zoomControl: true, zoomSnap: 0.25 }).setView([37.78, 29.15], 9.25);
         const streetLayer = L.tileLayer(
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
           {
@@ -2090,7 +2090,7 @@
 
         const coords = syncMarkersWithCards();
         if (coords && coords.length > 1) {
-          map.fitBounds(coords, { padding: [28, 28] });
+          map.fitBounds(coords, { padding: [18, 18] });
         }
 
         map.on("popupopen", (ev) => {
@@ -2125,7 +2125,7 @@
       if (!map) return;
       const coords = syncMarkersWithCards();
       if (coords && coords.length) {
-        map.fitBounds(coords, { padding: [28, 28], animate: true });
+        map.fitBounds(coords, { padding: [18, 18], animate: true });
       }
     });
 

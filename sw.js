@@ -1,5 +1,5 @@
 // sw.js — Denizli'yi Geziyoruz Çevrimdışı (Offline) PWA Önbellek Motoru
-const CACHE_NAME = "dyg-pwa-v20261136";
+const CACHE_NAME = "dyg-pwa-v20261137";
 
 const CORE_PRECACHE = [
   "./",
@@ -11,8 +11,8 @@ const CORE_PRECACHE = [
   "manifest.json",
   "css/golge-portal.css?v=20261134",
   "css/chatbot.css?v=20261132",
-  "js/golge-engine.js?v=20261135",
-  "js/route-intel.js?v=20261135",
+  "js/golge-engine.js?v=20261137",
+  "js/route-intel.js?v=20261137",
   "js/ai-chatbot.js?v=20261134",
   "img/icon.png",
   "img/pamukkale_new.webp",
