@@ -102,7 +102,7 @@
     }
   ];
 
-  // Tüm 38 seçkin Denizli rotası: GPS koordinatları, Hızlı Bilgi Kartı, Otobüs Rozetleri & 2. Açı Görseli
+  // Tüm 37 seçkin Denizli rotası: GPS koordinatları, Hızlı Bilgi Kartı, Otobüs Rozetleri & 2. Açı Görseli
   const ROUTE_INTEL = {
     "pamukkale.html": {
       name: "Pamukkale & Hierapolis",
@@ -148,8 +148,6 @@
       lng: 29.0835,
       mapsQuery: "Kaleiçi Çarşısı, Denizli",
       zone: "bayramyeri",
-      secondImg: "img/kaleici-carsi.jpg",
-      secondAlt: "Denizli Tarihi Kaleiçi Arasta Camii ve çarşı dokusu",
       lines: [
         { label: "OTOBÜS 110", kind: "bus" },
         { label: "OTOBÜS 120", kind: "bus" },
@@ -188,8 +186,6 @@
       lng: 29.1185,
       mapsQuery: "Denizli Seyir Tepesi Şehir Ormanı",
       zone: "seyir",
-      secondImg: "img/seyirtepesi-panorama.jpg",
-      secondAlt: "Denizli yamaçlarından panoramik şehir silueti",
       lines: [
         { label: "OTOBÜS 120", kind: "bus" },
         { label: "OTOBÜS 122", kind: "bus" },
@@ -311,23 +307,6 @@
         { label: "KONSEPT", value: "Nilüfer Tarlası · Tekne & Fotoğraf" }
       ]
     },
-    "denizli-kayak-merkezi.html": {
-      name: "Denizli Kayak Merkezi (Bozdağ)",
-      lat: 37.2722,
-      lng: 29.1806,
-      mapsQuery: "Denizli Kayak Merkezi, Nikfer, Tavas, Denizli",
-      zone: "district",
-      lines: [
-        { label: "OTOGAR TAVAS / NİKFER", kind: "peron" },
-        { label: "KIŞ SERVİSİ / ÖZEL ARAÇ", kind: "bus" }
-      ],
-      quickFacts: [
-        { label: "EN İYİ SAAT", value: "Aralık – Mart (09:00–16:00 pistler)" },
-        { label: "GEZİ SÜRESİ", value: "Yarım gün veya tam gün" },
-        { label: "GİRİŞ / KART", value: "Skipass & ekipman kiralama" },
-        { label: "KONSEPT", value: "2420m Bozdağ · Kayak & Snowboard" }
-      ]
-    },
     "honaz-dagi.html": {
       name: "Honaz Dağı Milli Parkı",
       lat: 37.6806,
@@ -343,40 +322,6 @@
         { label: "GEZİ SÜRESİ", value: "2,5 – 4 saat" },
         { label: "GİRİŞ / KART", value: "Milli park giriş tarifesi" },
         { label: "KONSEPT", value: "2571m Ege Zirvesi · Trekking & Doğa" }
-      ]
-    },
-    "lavanta-bahceleri.html": {
-      name: "Gözler & Kuyucak Lavanta Bahçeleri",
-      lat: 37.9815,
-      lng: 29.1620,
-      mapsQuery: "Gözler Lavanta Bahçeleri, Pamukkale, Denizli",
-      zone: "district",
-      lines: [
-        { label: "OTOGAR GÖZLER / PAMUKKALE", kind: "peron" },
-        { label: "ÖZEL ARAÇ / TAKSİ", kind: "bus" }
-      ],
-      quickFacts: [
-        { label: "EN İYİ SAAT", value: "Haziran ortası – Temmuz sonu" },
-        { label: "GEZİ SÜRESİ", value: "1,5 – 2 saat (gün batımı ideal)" },
-        { label: "GİRİŞ / KART", value: "Düşük bahçe giriş / fotoğraf alanı" },
-        { label: "KONSEPT", value: "Mor Lavanta Tarlaları · Fotoğraf" }
-      ]
-    },
-    "kefe-yaylasi.html": {
-      name: "Kefe Yaylası",
-      lat: 37.5608,
-      lng: 29.3644,
-      mapsQuery: "Kefe Yaylası, Serinhisar, Denizli",
-      zone: "district",
-      lines: [
-        { label: "OTOGAR SERİNHİSAR / YATAĞAN", kind: "peron" },
-        { label: "YATAĞAN – YAYLA 5 KM", kind: "bus" }
-      ],
-      quickFacts: [
-        { label: "EN İYİ SAAT", value: "Haziran – Eylül (serin yayla havası)" },
-        { label: "GEZİ SÜRESİ", value: "3 – 4 saat veya kamp" },
-        { label: "GİRİŞ / KART", value: "Mesire / çadır kamp tarifesi" },
-        { label: "KONSEPT", value: "1350m Karaçam · Kamp & Piknik" }
       ]
     },
     "incegiz-kanyonu.html": {
@@ -483,8 +428,6 @@
       lng: 29.3852,
       mapsQuery: "Kaklık Mağarası, Honaz, Denizli",
       zone: "district",
-      secondImg: "img/kaklik-traverten.jpg",
-      secondAlt: "Kaklık Mağarası yeraltı traverten basamakları ve turkuaz havuz",
       lines: [
         { label: "OTOGAR HONAZ/KAKLIK", kind: "peron" },
         { label: "KAKLIK TAKSİ 3 KM", kind: "bus" }
@@ -538,8 +481,6 @@
       lng: 28.7652,
       mapsQuery: "Süleymanlı Yayla Gölü, Buldan, Denizli",
       zone: "district",
-      secondImg: "img/suleymanli-buldan.jpg",
-      secondAlt: "Buldan yüksekleri ve geleneksel Ege dokusu",
       lines: [
         { label: "OTOGAR BULDAN", kind: "peron" },
         { label: "BULDAN TAKSİ 8 KM", kind: "bus" }
@@ -636,23 +577,6 @@
         { label: "KONSEPT", value: "58°C Demir Mineralli Kızıl Traverten" }
       ]
     },
-    "attouda-hisarkoy.html": {
-      name: "Attouda Antik Kenti & Hisar Köyü",
-      lat: 37.8266,
-      lng: 28.8147,
-      mapsQuery: "Hisarköy Attouda Antik Kenti, Sarayköy, Denizli",
-      zone: "district",
-      lines: [
-        { label: "OTOGAR SARAYKÖY", kind: "peron" },
-        { label: "HİSAR KÖYÜ MİNİBÜS", kind: "bus" }
-      ],
-      quickFacts: [
-        { label: "EN İYİ SAAT", value: "Bahar & sonbahar sabah saatleri" },
-        { label: "GEZİ SÜRESİ", value: "2 – 2,5 saat" },
-        { label: "GİRİŞ / KART", value: "Ücretsiz antik köy rotası" },
-        { label: "KONSEPT", value: "Asar Tepesi · Kybele & Köy Dokusu" }
-      ]
-    },
     "colossae-antik-kenti.html": {
       name: "Colossae (Kolossai) Antik Kenti",
       lat: 37.7867,
@@ -667,7 +591,7 @@
         { label: "EN İYİ SAAT", value: "Sabah & ikindi ışığı" },
         { label: "GEZİ SÜRESİ", value: "1 – 1,5 saat" },
         { label: "GİRİŞ / KART", value: "Ücretsiz arkeolojik höyük alanı" },
-        { label: "KONSEPT", value: "Lykos Vadisi · Antik Tiyatro Höyüğü" }
+        { label: "KONSEPT", value: "Lykos Vadisi · Antik Kalıntılar" }
       ]
     },
     "cardak-kervansarayi.html": {
@@ -687,80 +611,14 @@
         { label: "KONSEPT", value: "1230 Selçuklu · Hayvan Figürlü Kapı" }
       ]
     },
-    "apollon-lairbenos.html": {
-      name: "Apollon Lairbenos Tapınağı",
-      lat: 38.1494,
-      lng: 29.3358,
-      mapsQuery: "Apollon Lairbenos Tapınağı, Bahadınlar, Çal, Denizli",
-      zone: "district",
-      lines: [
-        { label: "OTOGAR ÇAL", kind: "peron" },
-        { label: "BAHADINLAR TAKSİ", kind: "bus" }
-      ],
-      quickFacts: [
-        { label: "EN İYİ SAAT", value: "Nisan – Ekim, gün batımı öncesi" },
-        { label: "GEZİ SÜRESİ", value: "1,5 – 2 saat" },
-        { label: "GİRİŞ / KART", value: "Ücretsiz kutsal tepe ören yeri" },
-        { label: "KONSEPT", value: "Kanyon Üstü Kutsal Alan · Panorama" }
-      ]
-    },
-    "homa-selalesi.html": {
-      name: "Homa (Gümüşsu) Şelalesi",
-      lat: 38.2583,
-      lng: 29.9614,
-      mapsQuery: "Gümüşsu Homa Şelalesi, Çivril, Denizli",
-      zone: "district",
-      lines: [
-        { label: "OTOGAR ÇİVRİL", kind: "peron" },
-        { label: "GÜMÜŞSU MİNİBÜS", kind: "bus" }
-      ],
-      quickFacts: [
-        { label: "EN İYİ SAAT", value: "İlkbahar – Yaz (serin vadi havası)" },
-        { label: "GEZİ SÜRESİ", value: "1,5 saat (+ Işıklı Gölü rotası)" },
-        { label: "GİRİŞ / KART", value: "Mesire alanı girişi" },
-        { label: "KONSEPT", value: "Şelale · Alabalık & Orman Vadisi" }
-      ]
-    },
-    "kisik-kanyonu.html": {
-      name: "Çal Kısık Kanyonu",
-      lat: 38.0819,
-      lng: 29.3944,
-      mapsQuery: "Çal Kısık Kanyonu, Denizli",
-      zone: "district",
-      lines: [
-        { label: "OTOGAR ÇAL", kind: "peron" },
-        { label: "ÇAL – KISIK YÖNÜ", kind: "bus" }
-      ],
-      quickFacts: [
-        { label: "EN İYİ SAAT", value: "İlkbahar & sonbahar" },
-        { label: "GEZİ SÜRESİ", value: "1,5 – 2 saat" },
-        { label: "GİRİŞ / KART", value: "Ücretsiz seyir & doğa yürüyüşü" },
-        { label: "KONSEPT", value: "Büyük Menderes · Kanyon & Bağ Yolu" }
-      ]
-    },
-    "sakli-gol-dagdere.html": {
-      name: "Yukarı Dağdere (Saklı Göl)",
-      lat: 37.6742,
-      lng: 29.3736,
-      mapsQuery: "Yukarı Dağdere Saklı Göl, Honaz, Denizli",
-      zone: "district",
-      lines: [
-        { label: "OTOGAR HONAZ", kind: "peron" },
-        { label: "YUKARI DAĞDERE TAKSİ", kind: "bus" }
-      ],
-      quickFacts: [
-        { label: "EN İYİ SAAT", value: "İlkbahar & yaz sonu sakin sabahlar" },
-        { label: "GEZİ SÜRESİ", value: "2 – 2,5 saat" },
-        { label: "GİRİŞ / KART", value: "Ücretsiz doğal dağ gölü" },
-        { label: "KONSEPT", value: "1000m Dağ Gölü · Piknik & Huzur" }
-      ]
-    },
     "buldan-tarihi-evleri.html": {
-      name: "Buldan Tarihi Sokakları & Dokuma",
+      name: "Buldan Tarihi Konağı & Dokuma Çarşısı",
       lat: 38.0453,
       lng: 28.8314,
       mapsQuery: "Buldan Tarihi Çarşı ve Evleri, Denizli",
       zone: "district",
+      secondImg: "img/buldan-bezi.jpg",
+      secondAlt: "El işlemeli özgün Buldan Bezi tekstilleri",
       lines: [
         { label: "OTOGAR BULDAN", kind: "peron" },
         { label: "İLÇE MERKEZİ YÜRÜYÜŞ", kind: "bus" }
@@ -768,16 +626,141 @@
       quickFacts: [
         { label: "EN İYİ SAAT", value: "10:00–17:00 (tezgâhlar açıkken)" },
         { label: "GEZİ SÜRESİ", value: "2 – 3 saat" },
-        { label: "GİRİŞ / KART", value: "Ücretsiz tarihi çarşı & sokaklar" },
-        { label: "KONSEPT", value: "Osmanlı Konakları · Buldan Bezi" }
+        { label: "GİRİŞ / KART", value: "Ücretsiz tarihi çarşı & konak" },
+        { label: "KONSEPT", value: "Osmanlı Konağı · Buldan Bezi" }
       ]
     },
-    "cameli-yaylacik-parasut.html": {
-      name: "Pamukkale Balon & Yamaç Paraşütü",
+    "hierapolis-antik-havuz.html": {
+      name: "Hierapolis Antik Havuz (Kleopatra)",
+      lat: 37.9259,
+      lng: 29.1264,
+      mapsQuery: "Hierapolis Antik Havuz, Pamukkale, Denizli",
+      zone: "pamukkale",
+      secondImg: "img/pamukkale-hierapolis.jpg",
+      secondAlt: "Hierapolis Antik Tiyatrosu ve ören yeri kompleksi",
+      lines: [
+        { label: "OTOBÜS 230", kind: "bus" },
+        { label: "OTOGAR PERON 76", kind: "peron" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "08:30–11:00 (berrak su & sakinlik)" },
+        { label: "GEZİ SÜRESİ", value: "1,5 – 2 saat" },
+        { label: "GİRİŞ / KART", value: "Yüzme bileti gişeden (seyir ücretsiz)" },
+        { label: "KONSEPT", value: "36°C Termal · Batık Roma Sütunları" }
+      ]
+    },
+    "hierapolis-martyrium.html": {
+      name: "Aziz Philippus Martyriumu (Hierapolis)",
+      lat: 37.9288,
+      lng: 29.1319,
+      mapsQuery: "St. Philip Martyrion, Hierapolis, Pamukkale, Denizli",
+      zone: "pamukkale",
+      secondImg: "img/hierapolis-martyrium-2.jpg",
+      secondAlt: "Aziz Philippus Martyriumu sütunlu anıt avlusu",
+      lines: [
+        { label: "OTOBÜS 230", kind: "bus" },
+        { label: "OTOGAR PERON 76", kind: "peron" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "08:30–11:00 veya ikindi güneşi" },
+        { label: "GEZİ SÜRESİ", value: "1,5 saat (tepe yürüyüşü dahil)" },
+        { label: "GİRİŞ / KART", value: "Hierapolis MüzeKart kapsar" },
+        { label: "KONSEPT", value: "MS 5. yy Sekizgen Anıt · Panorama" }
+      ]
+    },
+    "beycesultan-hoyugu.html": {
+      name: "Beycesultan Höyüğü & Türbesi",
+      lat: 38.2508,
+      lng: 29.7019,
+      mapsQuery: "Beycesultan Höyüğü, Çivril, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR ÇİVRİL", kind: "peron" },
+        { label: "MENTEŞ YOLU", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "İlkbahar & sonbahar gündüz" },
+        { label: "GEZİ SÜRESİ", value: "1 – 1,5 saat" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz açık ören yeri" },
+        { label: "KONSEPT", value: "Tunç Çağı Sarayı · Selçuklu Türbesi" }
+      ]
+    },
+    "hancalar-koprusu.html": {
+      name: "Tarihi Hancalar Köprüsü",
+      lat: 38.0755,
+      lng: 29.3652,
+      mapsQuery: "Tarihi Hancalar Köprüsü, Çal, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR ÇAL", kind: "peron" },
+        { label: "HANCALAR YOLU", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Gün ışığı & altın saat" },
+        { label: "GEZİ SÜRESİ", value: "45 dakika (+ Çal şelale rotası)" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz tarihi taş köprü" },
+        { label: "KONSEPT", value: "Büyük Menderes · 3 Kemerli Taş Köprü" }
+      ]
+    },
+    "husameddin-gazi-turbesi.html": {
+      name: "Hüsameddin Gazi Bey Türbesi",
+      lat: 37.9814,
+      lng: 29.6078,
+      mapsQuery: "Hüsameddin Gazi Türbesi, Baklan, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR BAKLAN / ÇİVRİL", kind: "peron" },
+        { label: "BAKLAN MERKEZ", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Gün boyu açık" },
+        { label: "GEZİ SÜRESİ", value: "30 – 45 dakika" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz tarihi anıt" },
+        { label: "KONSEPT", value: "1252 Selçuklu · Taş Taç Kapı" }
+      ]
+    },
+    "yazir-camii.html": {
+      name: "Tarihi Yazır Camii & Anıt Çınar",
+      lat: 37.4564,
+      lng: 29.2775,
+      mapsQuery: "Tarihi Yazır Camii, Acıpayam, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR ACIPAYAM", kind: "peron" },
+        { label: "YAZIR TAKSİ", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Gündüz (namaz saatleri dışı)" },
+        { label: "GEZİ SÜRESİ", value: "45 dakika" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz tarihi cami & anıt ağaç" },
+        { label: "KONSEPT", value: "1801 Kalem İşi Ahşap · Anıt Çınar" }
+      ]
+    },
+    "acigol-kus-cenneti.html": {
+      name: "Acıgöl Doğa Alanı & Tuz Tabanı",
+      lat: 37.8261,
+      lng: 29.8861,
+      mapsQuery: "Acıgöl, Çardak, Denizli",
+      zone: "district",
+      lines: [
+        { label: "OTOGAR ÇARDAK / DİNAR", kind: "peron" },
+        { label: "ACIGÖL KIYI YOLU", kind: "bus" }
+      ],
+      quickFacts: [
+        { label: "EN İYİ SAAT", value: "Sabah erken & gün batımı" },
+        { label: "GEZİ SÜRESİ", value: "1 – 1,5 saat" },
+        { label: "GİRİŞ / KART", value: "Ücretsiz doğa gözlemi" },
+        { label: "KONSEPT", value: "Beyaz Tuz Tabanı · Kuş Gözlemi" }
+      ]
+    },
+    "pamukkale-balon-parasut.html": {
+      name: "Pamukkale Balon & Gökyüzü Rotası",
       lat: 37.9261,
       lng: 29.1310,
-      mapsQuery: "Pamukkale Dinamit Tepesi Yamaç Paraşütü, Denizli",
+      mapsQuery: "Pamukkale Sıcak Hava Balonları, Denizli",
       zone: "pamukkale",
+      secondImg: "img/pamukkale-balon-2.jpg",
+      secondAlt: "Pamukkale travertenleri ve üzerinden yükselen sıcak hava balonu",
       lines: [
         { label: "OTOBÜS 230", kind: "bus" },
         { label: "OTOGAR PERON 76", kind: "peron" }
@@ -786,7 +769,7 @@
         { label: "EN İYİ SAAT", value: "Balon 06:00 gün doğumu · Paraşüt 10:00–17:00" },
         { label: "GEZİ SÜRESİ", value: "1,5 – 2 saat" },
         { label: "GİRİŞ / KART", value: "Seyir ücretsiz (uçuşlar rezervasyonlu)" },
-        { label: "KONSEPT", value: "Gökyüzünden Traverten · Adrenalin" }
+        { label: "KONSEPT", value: "Gökyüzünden Traverten · Gün Doğumu" }
       ]
     }
   };
@@ -1086,7 +1069,7 @@
       <div class="geo-hub-copy">
         <span class="geo-transit-eyebrow"><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> KONUMUNA GÖRE AKILLI SIRALAMA</span>
         <h3>Sana En Yakın Denizli Rotalarını &amp; Otobüslerini Gör</h3>
-        <p id="geoHubStatus">Konumunu paylaş veya bulunduğun Denizli semtini seç — tüm 38 rota yakınlık sırasına göre dizilsin ve Google Haritalar rotaları senin konumundan açılsın.</p>
+        <p id="geoHubStatus">Konumunu paylaş veya bulunduğun Denizli semtini seç — tüm 37 rota yakınlık sırasına göre dizilsin ve Google Haritalar rotaları senin konumundan açılsın.</p>
       </div>
       <div class="geo-transit-controls" style="min-width: min(100%, 370px);">
         <button type="button" class="geo-locate-btn" id="hubGeoBtn" data-cursor="KONUM">
@@ -1137,7 +1120,7 @@
 
       scored.sort((a, b) => a.dist - b.dist);
       scored.forEach((s) => grid.appendChild(s.card));
-      statusEl.innerHTML = `<strong>${label}</strong> konumuna göre tüm 38 rota en yakından uzağa sıralandı ve harita butonları konumundan açılacak şekilde güncellendi.`;
+      statusEl.innerHTML = `<strong>${label}</strong> konumuna göre tüm 37 rota en yakından uzağa sıralandı ve harita butonları konumundan açılacak şekilde güncellendi.`;
     };
 
     btn.addEventListener("click", () => {
@@ -1182,11 +1165,15 @@
     "akhan-kervansarayi.html": 1,
     "hierapolis-muzesi.html": 1.5,
     "tabae-antik-kenti.html": 2,
+    "colossae-antik-kenti.html": 1.5,
+    "cardak-kervansarayi.html": 1,
+    "hierapolis-antik-havuz.html": 2,
+    "hierapolis-martyrium.html": 1.5,
+    "beycesultan-hoyugu.html": 1.5,
+    "hancalar-koprusu.html": 1,
+    "husameddin-gazi-turbesi.html": 1,
     "isikli-golu.html": 3,
-    "denizli-kayak-merkezi.html": 5,
     "honaz-dagi.html": 3,
-    "lavanta-bahceleri.html": 2,
-    "kefe-yaylasi.html": 3.5,
     "incegiz-kanyonu.html": 3.5,
     "teleferik.html": 2.5,
     "kaleici.html": 1.5,
@@ -1196,6 +1183,8 @@
     "kentmuzesi.html": 1.5,
     "babadaglı.html": 1,
     "denizli-horozcam-heykeli.html": 0.5,
+    "buldan-tarihi-evleri.html": 2.5,
+    "yazir-camii.html": 1,
     "kaklikmagrası.html": 1.5,
     "keleglan-magrasi.html": 1,
     "acipayamkanyonu.html": 2.5,
@@ -1205,15 +1194,8 @@
     "topuklu-yaylasi.html": 4,
     "kartal-golu.html": 6,
     "karahayit-kirmizisu.html": 2,
-    "attouda-hisarkoy.html": 2.5,
-    "colossae-antik-kenti.html": 1.5,
-    "cardak-kervansarayi.html": 1,
-    "apollon-lairbenos.html": 2,
-    "homa-selalesi.html": 1.5,
-    "kisik-kanyonu.html": 2,
-    "sakli-gol-dagdere.html": 2.5,
-    "buldan-tarihi-evleri.html": 2.5,
-    "cameli-yaylacik-parasut.html": 2
+    "acigol-kus-cenneti.html": 1.5,
+    "pamukkale-balon-parasut.html": 2
   };
 
   function getSavedTrip() {

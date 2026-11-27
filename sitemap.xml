@@ -67,12 +67,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://denizliyigeziyoruz.com.tr/attouda-hisarkoy.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://denizliyigeziyoruz.com.tr/colossae-antik-kenti.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -85,7 +79,31 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://denizliyigeziyoruz.com.tr/apollon-lairbenos.html</loc>
+    <loc>https://denizliyigeziyoruz.com.tr/hierapolis-antik-havuz.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://denizliyigeziyoruz.com.tr/hierapolis-martyrium.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://denizliyigeziyoruz.com.tr/beycesultan-hoyugu.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://denizliyigeziyoruz.com.tr/hancalar-koprusu.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://denizliyigeziyoruz.com.tr/husameddin-gazi-turbesi.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -145,6 +163,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://denizliyigeziyoruz.com.tr/yazir-camii.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://denizliyigeziyoruz.com.tr/kaklikmagras%C4%B1.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -199,25 +223,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://denizliyigeziyoruz.com.tr/denizli-kayak-merkezi.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://denizliyigeziyoruz.com.tr/honaz-dagi.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://denizliyigeziyoruz.com.tr/lavanta-bahceleri.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://denizliyigeziyoruz.com.tr/kefe-yaylasi.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -229,31 +235,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://denizliyigeziyoruz.com.tr/homa-selalesi.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://denizliyigeziyoruz.com.tr/kisik-kanyonu.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://denizliyigeziyoruz.com.tr/sakli-gol-dagdere.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://denizliyigeziyoruz.com.tr/cameli-yaylacik-parasut.html</loc>
+    <loc>https://denizliyigeziyoruz.com.tr/acigol-kus-cenneti.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://denizliyigeziyoruz.com.tr/karahayit-kirmizisu.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://denizliyigeziyoruz.com.tr/pamukkale-balon-parasut.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
