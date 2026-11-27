@@ -714,7 +714,7 @@
   // Rota İstihbaratı, Hızlı Bilgi Kartları, Otobüs Rozetleri, Rotam Planlayıcı, Hava Durumu & GPS Motorunu yükle
   if (!window.BERABER_GEZELIM_INTEL && !document.querySelector('script[src*="route-intel.js"]')) {
     const intelScript = document.createElement("script");
-    intelScript.src = "js/route-intel.js";
+    intelScript.src = "js/route-intel.js?v=20261127";
     intelScript.defer = true;
     document.body.appendChild(intelScript);
   }
