@@ -180,6 +180,143 @@ function formatGeminiReply(text) {
     return safe;
 }
 
+const ROUTE_TEXT_ALIASES = [
+    ["hierapolis antik havuz", "hierapolis-antik-havuz.html"],
+    ["kleopatra havuzu", "hierapolis-antik-havuz.html"],
+    ["antik havuz", "hierapolis-antik-havuz.html"],
+    ["aziz philippus", "hierapolis-martyrium.html"],
+    ["martyrium", "hierapolis-martyrium.html"],
+    ["hierapolis muzesi", "hierapolis-muzesi.html"],
+    ["hierapolis arkeoloji muzesi", "hierapolis-muzesi.html"],
+    ["pamukkale balon", "pamukkale-balon-parasut.html"],
+    ["sicak hava balonu", "pamukkale-balon-parasut.html"],
+    ["yamac parasutu", "pamukkale-balon-parasut.html"],
+    ["dinamit tepesi", "pamukkale-balon-parasut.html"],
+    ["pamukkale", "pamukkale.html"],
+    ["travertenler", "pamukkale.html"],
+    ["laodikeia", "laodikya.html"],
+    ["laodikya", "laodikya.html"],
+    ["tripolis", "tripolis.html"],
+    ["akhan kervansarayi", "akhan-kervansarayi.html"],
+    ["akhan", "akhan-kervansarayi.html"],
+    ["tabae", "tabae-antik-kenti.html"],
+    ["kale i tavas", "tabae-antik-kenti.html"],
+    ["colossae", "colossae-antik-kenti.html"],
+    ["kolossai", "colossae-antik-kenti.html"],
+    ["cardak kervansarayi", "cardak-kervansarayi.html"],
+    ["hanabad", "cardak-kervansarayi.html"],
+    ["beycesultan", "beycesultan-hoyugu.html"],
+    ["hancalar koprusu", "hancalar-koprusu.html"],
+    ["husameddin gazi", "husameddin-gazi-turbesi.html"],
+    ["teleferik", "teleferik.html"],
+    ["bagbasi yaylasi", "teleferik.html"],
+    ["kaleici carsisi", "kaleici.html"],
+    ["kaleici", "kaleici.html"],
+    ["camlik parki", "camlik.html"],
+    ["seyir tepesi", "seyirtepesi.html"],
+    ["ataturk ve etnografya", "atatürk.html"],
+    ["ataturk muzesi", "atatürk.html"],
+    ["kent muzesi", "kentmuzesi.html"],
+    ["babadaglilar", "babadaglı.html"],
+    ["cam horoz heykeli", "denizli-horozcam-heykeli.html"],
+    ["buldan tarihi", "buldan-tarihi-evleri.html"],
+    ["buldan bezi", "buldan-tarihi-evleri.html"],
+    ["yazir camii", "yazir-camii.html"],
+    ["kaklik magrasi", "kaklikmagrası.html"],
+    ["keloglan magrasi", "keleglan-magrasi.html"],
+    ["acipayam kanyonu", "acipayamkanyonu.html"],
+    ["suleymanli yayla golu", "suleymanligolu.html"],
+    ["guney selalesi", "gunayselalesi.html"],
+    ["sakizciler", "sakizciler-selalesi.html"],
+    ["aglayan kaya", "sakizciler-selalesi.html"],
+    ["topuklu yaylasi", "topuklu-yaylasi.html"],
+    ["kartal golu", "kartal-golu.html"],
+    ["isikli golu", "isikli-golu.html"],
+    ["honaz dagi", "honaz-dagi.html"],
+    ["incegiz kanyonu", "incegiz-kanyonu.html"],
+    ["arapapisti", "incegiz-kanyonu.html"],
+    ["acigol", "acigol-kus-cenneti.html"],
+    ["karahayit", "karahayit-kirmizisu.html"],
+    ["kirmizi su", "karahayit-kirmizisu.html"]
+];
+
+function isSelectableRouteFile(file) {
+    if (!file) return false;
+    const hubs = new Set(["index.html", "nasilgiderim.html", "termal-turizm.html", "hakkinda.html", "iletisim.html"]);
+    if (hubs.has(file)) return false;
+    const routesMap = window.BERABER_GEZELIM_INTEL?.routes;
+    return routesMap ? Boolean(routesMap[file]) : Boolean(PAGE_LINK_MAP[file]);
+}
+
+function extractRoutesFromMessage(htmlContent, rawReplyText) {
+    const intel = window.BERABER_GEZELIM_INTEL;
+    const seen = new Set();
+    const ordered = [];
+    const addCandidate = (rawHref) => {
+        if (!rawHref) return;
+        let clean = rawHref.split("?")[0].split("#")[0].toLowerCase();
+        const mapped = PAGE_LINK_MAP[clean]?.href || intel?.shareSlugToFile?.(clean) || clean;
+        if (isSelectableRouteFile(mapped) && !seen.has(mapped)) {
+            seen.add(mapped);
+            ordered.push(mapped);
+        }
+    };
+
+    const hrefRegex = /href=['"]([a-z0-9ğüşöçıİ\-]+\.html)['"]/gi;
+    let m;
+    while ((m = hrefRegex.exec(htmlContent || "")) !== null) {
+        addCandidate(m[1]);
+    }
+
+    const plain = normalizeKey((rawReplyText || htmlContent || "").replace(/<[^>]+>/g, " "))
+        .replace(/pamukkale universitesi/g, " ")
+        .replace(/pamukkale ilcesi/g, " ");
+    const textMatches = [];
+    for (const [alias, targetFile] of ROUTE_TEXT_ALIASES) {
+        const idx = plain.indexOf(alias);
+        if (idx !== -1 && isSelectableRouteFile(targetFile)) {
+            textMatches.push({ idx, file: targetFile });
+        }
+    }
+    textMatches.sort((a, b) => a.idx - b.idx);
+    for (const item of textMatches) {
+        if (!seen.has(item.file)) {
+            seen.add(item.file);
+            ordered.push(item.file);
+        }
+    }
+    return ordered;
+}
+
+function buildAiRouteActionBar(routes) {
+    if (!routes || !routes.length) return "";
+    const encoded = routes.join(",");
+    const addLabel = routes.length === 1 ? "+ Rotama Ekle" : `+ ${routes.length} Durağı Rotama Ekle`;
+    const replaceBtn =
+        routes.length >= 2
+            ? `<button type="button" class="gr-ai-trip-btn is-secondary" data-ai-trip-action="replace" data-ai-routes="${encoded}" title="Mevcut Rotam listesini bu öneriyle değiştir">Yeni Plan Yap</button>`
+            : "";
+    return `
+        <div class="gr-ai-route-actions">
+            <span class="gr-ai-route-actions-head">AI ROTA ÖNERİSİ · ${routes.length} DURAK</span>
+            <div class="gr-ai-route-btn-row">
+                <button type="button" class="gr-ai-trip-btn is-primary" data-ai-trip-action="add" data-ai-routes="${encoded}">${addLabel}</button>
+                ${replaceBtn}
+                <button type="button" class="gr-ai-trip-btn is-secondary" data-ai-trip-action="share" data-ai-routes="${encoded}"><i class="fa-solid fa-link" aria-hidden="true"></i> Linki Paylaş</button>
+            </div>
+        </div>
+    `;
+}
+
+function appendBotReplyToChatbox(chatbox, htmlContent, rawReplyText) {
+    const routes = extractRoutesFromMessage(htmlContent, rawReplyText);
+    const msgEl = document.createElement("div");
+    msgEl.className = "message bot-message";
+    msgEl.innerHTML = htmlContent + buildAiRouteActionBar(routes);
+    chatbox.appendChild(msgEl);
+    chatbox.scrollTop = chatbox.scrollHeight;
+}
+
 function getLocalFallbackAnswer(rawQuestion) {
     const normQ = normalizeKey(rawQuestion);
     const sortedEntries = Object.entries(qaPairs)
@@ -232,7 +369,7 @@ const QUICK_PROMPTS = [
 ];
 
 const WELCOME_MESSAGE_HTML =
-    "Merhaba! Ben <strong>Denizli'yi Geziyoruz</strong>'un yapay zeka rehberiyim. Sana özel günlük rota planlayabilir, güncel belediye otobüs hatlarını ve yöresel durakları önerebilirim. Ne keşfetmek istersin?";
+    "Merhaba! Ben <strong>Denizli'yi Geziyoruz</strong>'un yapay zeka rehberiyim. Sana özel günlük rota planlayabilirim — beğendiğin öneriyi tek tıkla <strong>Rotam</strong>'a ekleyip linkle arkadaşlarınla paylaşabilirsin!";
 
 const SPARKLE_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/><path d="M19 3v3"/><path d="M20.5 4.5h-3"/><path d="M5 17v2.5"/><path d="M6.25 18.25H3.75"/></svg>`;
 const CLOSE_ICON_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>`;
@@ -451,6 +588,35 @@ function upgradeChatbotUI() {
         });
     }
 
+    if (!chatbox.dataset.aiTripBound) {
+        chatbox.dataset.aiTripBound = "1";
+        chatbox.addEventListener("click", (e) => {
+            const btn = e.target.closest?.("[data-ai-trip-action]");
+            if (!btn) return;
+            const action = btn.getAttribute("data-ai-trip-action");
+            const routes = (btn.getAttribute("data-ai-routes") || "").split(",").filter(Boolean);
+            const intel = window.BERABER_GEZELIM_INTEL;
+            if (!intel || !routes.length) return;
+
+            if (action === "share") {
+                intel.shareTripLink?.(routes, btn);
+                return;
+            }
+
+            const replace = action === "replace";
+            const notice = replace
+                ? `Yapay Zeka önerisiyle ${routes.length} duraklık yeni plan oluşturuldu!`
+                : `Yapay Zeka önerisinden ${routes.length} durak Rotam'a eklendi!`;
+            intel.addRoutesToTrip?.(routes, { replace, openDrawer: true, notice });
+
+            btn.classList.add("is-done");
+            btn.textContent = replace ? "✓ Yeni Plan Oluşturuldu" : "✓ Rotama Eklendi";
+            if (window.innerWidth <= 960) {
+                setChatOpen(false);
+            }
+        });
+    }
+
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && chatPopup.classList.contains("is-open")) {
             setChatOpen(false);
@@ -484,9 +650,18 @@ async function sendMessage() {
 
     isSending = true;
     if (sendBtn) sendBtn.disabled = true;
-    chatbox.innerHTML += `<div class="message user-message">${escapeHtml(raw)}</div>`;
+
+    const userMsgEl = document.createElement("div");
+    userMsgEl.className = "message user-message";
+    userMsgEl.innerHTML = escapeHtml(raw);
+    chatbox.appendChild(userMsgEl);
     userInput.value = "";
-    chatbox.innerHTML += `<div class="typing-indicator" id="typingIndicator"><span></span><span></span><span></span></div>`;
+
+    const typingEl = document.createElement("div");
+    typingEl.className = "typing-indicator";
+    typingEl.id = "typingIndicator";
+    typingEl.innerHTML = "<span></span><span></span><span></span>";
+    chatbox.appendChild(typingEl);
     chatbox.scrollTop = chatbox.scrollHeight;
 
     try {
@@ -495,8 +670,7 @@ async function sendMessage() {
         document.getElementById("typingIndicator")?.remove();
 
         const htmlContent = aiReply ? formatGeminiReply(aiReply) : getLocalFallbackAnswer(raw);
-        chatbox.innerHTML += `<div class="message bot-message">${htmlContent}</div>`;
-        chatbox.scrollTop = chatbox.scrollHeight;
+        appendBotReplyToChatbox(chatbox, htmlContent, aiReply || htmlContent);
     } finally {
         isSending = false;
         if (sendBtn) sendBtn.disabled = false;

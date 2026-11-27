@@ -47,7 +47,8 @@ Kurallar:
 1. Cevaplarını kısa, pratik ve kolay okunur tut (en fazla 3–5 cümle veya kısa maddeler).
 2. Bilmediğin güncel bilet fiyatlarını veya kesin saatleri uydurma; "güncel saatler için ulasim.denizli.bel.tr'yi kontrol edebilirsiniz" de.
 3. Sitedeki bir sayfaya yönlendirirken dosya adını cümlenin doğal bir kelimesi gibi kullanma; parantez içinde veya cümle sonunda Markdown linki olarak yaz (ör. [Pamukkale Rehberi](pamukkale.html), [Nasıl Giderim?](nasilgiderim.html), [Termal Rotalar](termal-turizm.html)). ".html" uzantısını açıkça yazma.
-4. Sadece Türkçe (kullanıcı başka dilde yazarsa o dilde) nazik ve yardımsever yanıt ver.`;
+4. Sadece Türkçe (kullanıcı başka dilde yazarsa o dilde) nazik ve yardımsever yanıt ver.
+5. Kullanıcı gezi planı veya rota önerisi istediğinde, önerdiğin her durak için mutlaka parantez içinde veya link olarak o durağın sitedeki Markdown bağlantısını yaz (ör. [Pamukkale Rehberi](pamukkale.html)); böylece kullanıcı tüm önerini tek tıkla "Rotam" listesine ekleyip arkadaşlarıyla paylaşabilir.`;
 
 function extractTextFromInteraction(data) {
   if (typeof data?.output_text === "string" && data.output_text.trim()) {

@@ -3222,28 +3222,49 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
   gap: 0.55rem;
 }
 
-.trip-foot-row {
+.trip-drawer-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.35rem;
+  background: rgba(108, 194, 207, 0.12);
+  border-bottom: 1px solid rgba(108, 194, 207, 0.28);
+  color: #8ee0ec;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+}
+
+.trip-foot-primary {
   display: flex;
   gap: 0.5rem;
 }
 
+.trip-foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .trip-wa-btn {
+  flex: 1.3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  width: 100%;
-  padding: 0.78rem 1rem;
+  gap: 0.5rem;
+  padding: 0.76rem 0.85rem;
   background: #25d366;
   color: #0b160e;
   border: 1px solid #25d366;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
+  white-space: nowrap;
   transition: filter 0.2s ease, transform 0.2s ease;
 }
 
@@ -3252,21 +3273,50 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
   transform: translateY(-1px);
 }
 
-.trip-sec-btn {
+.trip-share-btn {
   flex: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.62rem 0.75rem;
+  gap: 0.45rem;
+  padding: 0.76rem 0.85rem;
+  background: rgba(220, 142, 98, 0.14);
+  border: 1px solid rgba(220, 142, 98, 0.55);
+  color: #f6f2ea;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.trip-share-btn:hover {
+  background: #dc8e62;
+  border-color: #dc8e62;
+  color: #14110f;
+}
+
+.trip-sec-btn {
+  flex: 1;
+  min-width: 82px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.6rem;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--hairline-dark);
   color: var(--text-light);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.11em;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
+  white-space: nowrap;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 

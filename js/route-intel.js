@@ -884,12 +884,198 @@
     }
   }
 
-  // Global paylaşım (ai-chatbot.js de aynı Denizli semt motorunu kullanabilsin!)
+  // Shareable ASCII slug dönüşümleri (?rotam=pamukkale,laodikya,kaleici,babadagli)
+  const SHARE_ALIAS_TO_FILE = {
+    "ataturk": "atatürk.html",
+    "babadagli": "babadaglı.html",
+    "kaklikmagrasi": "kaklikmagrası.html",
+    "laodikeia": "laodikya.html",
+    "keloglan-magrasi": "keleglan-magrasi.html"
+  };
+
+  function fileToShareSlug(file) {
+    if (!file) return "";
+    return String(file)
+      .toLowerCase()
+      .replace(/\.html$/i, "")
+      .replace(/ü/g, "u")
+      .replace(/ı/g, "i")
+      .replace(/ş/g, "s")
+      .replace(/ğ/g, "g")
+      .replace(/ç/g, "c")
+      .replace(/ö/g, "o");
+  }
+
+  function shareSlugToFile(slug) {
+    if (!slug) return null;
+    let clean = "";
+    try {
+      clean = decodeURIComponent(String(slug)).trim().toLowerCase().replace(/\.html$/i, "");
+    } catch {
+      clean = String(slug).trim().toLowerCase().replace(/\.html$/i, "");
+    }
+    if (!clean) return null;
+    if (ROUTE_INTEL[`${clean}.html`]) return `${clean}.html`;
+    if (SHARE_ALIAS_TO_FILE[clean] && ROUTE_INTEL[SHARE_ALIAS_TO_FILE[clean]]) {
+      return SHARE_ALIAS_TO_FILE[clean];
+    }
+    const matchedKey = Object.keys(ROUTE_INTEL).find((k) => fileToShareSlug(k) === clean);
+    return matchedKey || null;
+  }
+
+  function buildTripShareUrl(list) {
+    const clean = (Array.isArray(list) ? list : []).filter((f) => ROUTE_INTEL[f]);
+    if (!clean.length) return "https://denizliyigeziyoruz.com.tr/nasilgiderim";
+    const slugs = clean.map(fileToShareSlug).filter(Boolean);
+    return `https://denizliyigeziyoruz.com.tr/nasilgiderim?rotam=${slugs.join(",")}`;
+  }
+
+  function buildMultiStopMapsUrl(list) {
+    const clean = (Array.isArray(list) ? list : []).filter((f) => ROUTE_INTEL[f]);
+    if (!clean.length) return "https://www.google.com/maps/search/?api=1&query=Denizli,Turkey";
+    if (clean.length === 1) {
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ROUTE_INTEL[clean[0]].mapsQuery)}&travelmode=transit`;
+    }
+    const capped = clean.slice(0, 10);
+    const first = ROUTE_INTEL[capped[0]];
+    const last = ROUTE_INTEL[capped[capped.length - 1]];
+    const mid = capped.slice(1, -1).map((f) => ROUTE_INTEL[f].mapsQuery);
+    const wpParam = mid.length ? `&waypoints=${encodeURIComponent(mid.join("|"))}` : "";
+    return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(first.mapsQuery)}&destination=${encodeURIComponent(last.mapsQuery)}${wpParam}&travelmode=driving`;
+  }
+
+  function copyTextRobust(text) {
+    if (navigator.clipboard?.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch {}
+        ta.remove();
+      });
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch {}
+    ta.remove();
+    return Promise.resolve();
+  }
+
+  function shareTripLink(files, triggerBtn) {
+    const clean = (Array.isArray(files) ? files : getSavedTrip()).filter((f) => ROUTE_INTEL[f]);
+    if (!clean.length) return;
+    const shareUrl = buildTripShareUrl(clean);
+    const names = clean.slice(0, 4).map((f) => ROUTE_INTEL[f].name).join(" → ");
+    const shareTitle = `Denizli Gezi Planım (${clean.length} Durak)`;
+    const shareText = `Denizli'yi Geziyoruz rotama göz at: ${names}`;
+
+    const flashCopied = () => {
+      if (!triggerBtn) return;
+      const orig = triggerBtn.innerHTML;
+      triggerBtn.classList.add("is-done");
+      triggerBtn.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i> Link Kopyalandı`;
+      setTimeout(() => {
+        triggerBtn.classList.remove("is-done");
+        triggerBtn.innerHTML = orig;
+      }, 2000);
+    };
+
+    if (navigator.share) {
+      navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).catch(() => {
+        copyTextRobust(shareUrl).then(flashCopied);
+      });
+    } else {
+      copyTextRobust(shareUrl).then(flashCopied);
+    }
+  }
+
+  let activeTripNotice = "";
+
+  function clearSharedUrlQuery() {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("rotam")) {
+        url.searchParams.delete("rotam");
+        window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+      }
+    } catch {}
+  }
+
+  function openTripDrawer() {
+    ensureTripDrawer();
+    const drawer = document.getElementById("grTripDrawer");
+    const backdrop = document.getElementById("grTripBackdrop");
+    if (!drawer || !backdrop) return;
+    drawer.classList.add("is-open");
+    backdrop.classList.add("is-open");
+    drawer.setAttribute("aria-hidden", "false");
+    syncTripUI();
+  }
+
+  function closeTripDrawer() {
+    const drawer = document.getElementById("grTripDrawer");
+    const backdrop = document.getElementById("grTripBackdrop");
+    if (!drawer || !backdrop) return;
+    drawer.classList.remove("is-open");
+    backdrop.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden", "true");
+  }
+
+  function getSavedTripRaw() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(TRIP_STORAGE_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed.filter((f) => ROUTE_INTEL[f]) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function setSavedTripInternal(list, { clearNotice = true } = {}) {
+    const clean = Array.from(new Set(list.filter((f) => ROUTE_INTEL[f])));
+    if (clearNotice) activeTripNotice = "";
+    try {
+      localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify(clean));
+    } catch {}
+    clearSharedUrlQuery();
+    syncTripUI();
+    return clean;
+  }
+
+  function addRoutesToTrip(files, { replace = false, openDrawer = true, notice = "" } = {}) {
+    const valid = Array.from(new Set((Array.isArray(files) ? files : []).filter((f) => ROUTE_INTEL[f])));
+    if (!valid.length) return [];
+    const nextList = replace ? valid : Array.from(new Set([...getSavedTripRaw(), ...valid]));
+    activeTripNotice = notice || (replace
+      ? `Yapay Zeka önerisiyle ${valid.length} duraklık yeni plan oluşturuldu.`
+      : `Yapay Zeka önerisinden ${valid.length} durak Rotam'a eklendi.`);
+    setSavedTripInternal(nextList, { clearNotice: false });
+    if (openDrawer) openTripDrawer();
+    return nextList;
+  }
+
+  // Global paylaşım (ai-chatbot.js de aynı Denizli semt & Rotam motorunu kullanabilsin!)
   window.BERABER_GEZELIM_INTEL = {
     hubs: DENIZLI_HUBS,
     routes: ROUTE_INTEL,
     haversineKm,
-    findNearestHub
+    findNearestHub,
+    fileToShareSlug,
+    shareSlugToFile,
+    buildTripShareUrl,
+    buildMultiStopMapsUrl,
+    shareTripLink,
+    getSavedTrip: getSavedTripRaw,
+    setSavedTrip: (list) => setSavedTripInternal(list),
+    addRoutesToTrip,
+    openTripDrawer,
+    closeTripDrawer
   };
 
   function enhanceRouteDetailPage(file) {
@@ -1199,20 +1385,11 @@
   };
 
   function getSavedTrip() {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(TRIP_STORAGE_KEY) || "[]");
-      return Array.isArray(parsed) ? parsed.filter((f) => ROUTE_INTEL[f]) : [];
-    } catch {
-      return [];
-    }
+    return getSavedTripRaw();
   }
 
   function setSavedTrip(list) {
-    const clean = Array.from(new Set(list.filter((f) => ROUTE_INTEL[f])));
-    try {
-      localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify(clean));
-    } catch {}
-    syncTripUI();
+    setSavedTripInternal(list);
   }
 
   function toggleTripRoute(file) {
@@ -1253,6 +1430,7 @@
 
   function buildTripShareText(list) {
     const totalHours = list.reduce((sum, f) => sum + (ROUTE_DURATION_HOURS[f] || 1.5), 0);
+    const shareUrl = buildTripShareUrl(list);
     const lines = [
       `🗺️ *Denizli Gezi Planım* (${list.length} Durak · ~${totalHours.toFixed(1).replace(".0", "")} Saat)`,
       ""
@@ -1262,10 +1440,10 @@
       const busText = r.lines.map((l) => l.label).join(" / ");
       lines.push(`${idx + 1}. *${r.name}*`);
       lines.push(`   🚌 ${busText}`);
-      lines.push(`   🔗 https://denizliyigeziyoruz.com.tr/${encodeURI(f)}`);
     });
     lines.push("");
-    lines.push("✨ Denizli'yi Geziyoruz ile planlandı: https://denizliyigeziyoruz.com.tr");
+    lines.push("📲 Rotayı sitede canlı aç & kendi listene ekle:");
+    lines.push(shareUrl);
     return lines.join("\n");
   }
 
@@ -1289,14 +1467,21 @@
         </div>
         <button type="button" class="trip-drawer-close" id="grTripClose" aria-label="Planı kapat">×</button>
       </div>
+      <div class="trip-drawer-notice" id="grTripNotice" style="display:none;"></div>
       <div class="trip-drawer-summary" id="grTripSummary" style="display:none;"></div>
       <div class="trip-drawer-body" id="grTripBody"></div>
       <div class="trip-drawer-foot" id="grTripFoot" style="display:none;">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="trip-wa-btn" id="grTripWaBtn">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true" style="font-size:1rem;"></i> WhatsApp'ta Paylaş
-        </a>
+        <div class="trip-foot-primary">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="trip-wa-btn" id="grTripWaBtn">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true" style="font-size:1rem;"></i> WhatsApp'ta Paylaş
+          </a>
+          <button type="button" class="trip-share-btn" id="grTripShareLinkBtn">
+            <i class="fa-solid fa-link" aria-hidden="true"></i> Linki Paylaş
+          </button>
+        </div>
         <div class="trip-foot-row">
-          <button type="button" class="trip-sec-btn" id="grTripSortBtn"><i class="fa-solid fa-route" aria-hidden="true"></i> Akıllı Sırala</button>
+          <button type="button" class="trip-sec-btn" id="grTripSortBtn"><i class="fa-solid fa-route" aria-hidden="true"></i> Sırala</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="trip-sec-btn" id="grTripMapsBtn"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Harita</a>
           <button type="button" class="trip-sec-btn" id="grTripCopyBtn"><i class="fa-regular fa-copy" aria-hidden="true"></i> Kopyala</button>
           <button type="button" class="trip-sec-btn" id="grTripClearBtn"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Temizle</button>
         </div>
@@ -1306,23 +1491,24 @@
     document.body.appendChild(backdrop);
     document.body.appendChild(drawer);
 
-    const setDrawerOpen = (open) => {
-      drawer.classList.toggle("is-open", open);
-      backdrop.classList.toggle("is-open", open);
-      drawer.setAttribute("aria-hidden", String(!open));
-      if (open) syncTripUI();
-    };
-
-    backdrop.addEventListener("click", () => setDrawerOpen(false));
-    drawer.querySelector("#grTripClose").addEventListener("click", () => setDrawerOpen(false));
+    backdrop.addEventListener("click", closeTripDrawer);
+    drawer.querySelector("#grTripClose").addEventListener("click", closeTripDrawer);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawer.classList.contains("is-open")) setDrawerOpen(false);
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) closeTripDrawer();
     });
 
     const headerBtn = document.getElementById("tripHeaderBtn");
     if (headerBtn) {
-      headerBtn.addEventListener("click", () => setDrawerOpen(!drawer.classList.contains("is-open")));
+      headerBtn.addEventListener("click", () => {
+        if (drawer.classList.contains("is-open")) closeTripDrawer();
+        else openTripDrawer();
+      });
     }
+
+    drawer.querySelector("#grTripShareLinkBtn").addEventListener("click", () => {
+      const btn = drawer.querySelector("#grTripShareLinkBtn");
+      shareTripLink(getSavedTrip(), btn);
+    });
 
     drawer.querySelector("#grTripSortBtn").addEventListener("click", () => {
       const sorted = smartSortTrip(getSavedTrip());
@@ -1334,11 +1520,11 @@
       if (!list.length) return;
       const text = buildTripShareText(list);
       const btn = drawer.querySelector("#grTripCopyBtn");
-      navigator.clipboard?.writeText(text).then(() => {
+      copyTextRobust(text).then(() => {
         const orig = btn.innerHTML;
         btn.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i> Kopyalandı`;
         setTimeout(() => { btn.innerHTML = orig; }, 1800);
-      }).catch(() => {});
+      });
     });
 
     drawer.querySelector("#grTripClearBtn").addEventListener("click", () => {
@@ -1362,10 +1548,21 @@
         : `<i class="fa-regular fa-bookmark" aria-hidden="true"></i> Rotama Ekle`;
     });
 
+    const noticeEl = document.getElementById("grTripNotice");
+    if (noticeEl) {
+      if (activeTripNotice && list.length > 0) {
+        noticeEl.style.display = "flex";
+        noticeEl.innerHTML = `<i class="fa-solid fa-sparkles" aria-hidden="true"></i> <span>${activeTripNotice}</span>`;
+      } else {
+        noticeEl.style.display = "none";
+      }
+    }
+
     const body = document.getElementById("grTripBody");
     const summary = document.getElementById("grTripSummary");
     const foot = document.getElementById("grTripFoot");
     const waBtn = document.getElementById("grTripWaBtn");
+    const mapsBtn = document.getElementById("grTripMapsBtn");
     if (!body || !summary || !foot) return;
 
     if (list.length === 0) {
@@ -1374,7 +1571,7 @@
       body.innerHTML = `
         <div class="trip-empty-state">
           <span class="geo-transit-eyebrow" style="justify-content:center;">HENÜZ DURAK SEÇMEDİN</span>
-          <p>Beğendiğin Denizli rotalarında <strong>"Rotama Ekle"</strong> butonuna bas; toplam gezi süreni, otobüs hatlarını ve WhatsApp paylaşım planını anında çıkaralım.</p>
+          <p>Beğendiğin Denizli rotalarında <strong>"Rotama Ekle"</strong> butonuna bas veya sağ alttaki <strong>Gezi Asistanı</strong>'ndan rota önerisi iste; tek tıkla planına ekleyip linkle arkadaşlarına paylaş!</p>
           <button type="button" class="geo-locate-btn" id="grTripSampleBtn" style="width:100%;">
             <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Örnek 1 Günlük Denizli Planı Yükle
           </button>
@@ -1435,6 +1632,9 @@
     foot.style.display = "flex";
     if (waBtn) {
       waBtn.href = `https://wa.me/?text=${encodeURIComponent(buildTripShareText(list))}`;
+    }
+    if (mapsBtn) {
+      mapsBtn.href = buildMultiStopMapsUrl(list);
     }
   }
 
@@ -1573,11 +1773,29 @@
     targetEl.insertAdjacentElement(position, strip);
   }
 
+  function hydrateSharedTripFromUrl() {
+    try {
+      const rawParam = new URLSearchParams(window.location.search).get("rotam");
+      if (!rawParam) return;
+      const matched = Array.from(
+        new Set(rawParam.split(",").map((s) => shareSlugToFile(s)).filter(Boolean))
+      );
+      if (!matched.length) return;
+      activeTripNotice = `Arkadaşından paylaşılan ${matched.length} duraklık Denizli rotası yüklendi!`;
+      try {
+        localStorage.setItem(TRIP_STORAGE_KEY, JSON.stringify(matched));
+      } catch {}
+      syncTripUI();
+      setTimeout(() => openTripDrawer(), 380);
+    } catch {}
+  }
+
   function init() {
     const file = getCurrentFile();
     enhanceRouteDetailPage(file);
     enhanceNasilGiderimHub(file);
     wireTripButtons(file);
+    hydrateSharedTripFromUrl();
     mountLiveWeather(file);
   }
 
