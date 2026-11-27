@@ -2537,8 +2537,22 @@ body.gr-subpage .accordion-button[aria-expanded="true"] span,
     width: min(100% - 2rem, var(--container-max)) !important;
   }
 
+  header.site-header,
   .site-header {
-    padding: 1rem 1.25rem;
+    padding: 0.9rem 1rem !important;
+    gap: 0.55rem;
+  }
+
+  .brand-mark {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    gap: 0.45rem;
+    flex-shrink: 0;
   }
 
   .hud-coords {
